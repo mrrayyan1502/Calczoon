@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { Suspense } from 'react';
 import { Link } from 'react-router-dom';
@@ -13,7 +13,7 @@ const LoanBlog = () => {
     "@type": "BlogPosting",
     "mainEntityOfPage": {
       "@type": "WebPage",
-      "@id": "https://calczoon.com/blog/how-loan-calculator-saves-money"
+      "@id": "https://calczoon.com/blog/loan-calculator-guide"
     },
     "headline": "How Our Loan Calculator Helps You Save Money",
     "description": "Discover how using a loan calculator can empower you to make smarter borrowing decisions, compare offers, and potentially save thousands in interest.",
@@ -30,15 +30,16 @@ const LoanBlog = () => {
         "url": "https://calczoon.com/calczoon-logo.png"
       }
     },
-    "datePublished": "2023-10-31"
+    "datePublished": "2023-10-31",
+      "dateModified": "2026-11-14"
   };
 
   return (
     <>
       <Seo
-        title="How Our Loan Calculator Helps You Save Money"
+        title="How Loan Amortization Reduces Total Interest Costs"
         description="Discover how using a loan calculator can empower you to make smarter borrowing decisions, compare offers, and potentially save thousands in interest."
-        canonicalUrl="/blog/how-loan-calculator-saves-money"
+        canonicalUrl="/blog/loan-calculator-guide"
         schema={blogSchema}
       />
       <Suspense fallback={<div/>}>
@@ -62,7 +63,7 @@ const LoanBlog = () => {
                         transition={{ delay: 0.3, duration: 0.5 }}
                         className="text-4xl md:text-6xl font-bold text-center text-white p-4"
                     >
-                        How a Loan Calculator Can Save You Money
+                        How Loan Amortization & Extra Payments Reduce Total Interest
                     </motion.h1>
                 </div>
             </div>
@@ -84,7 +85,7 @@ const LoanBlog = () => {
                 
                 <section>
                     <h2 className="text-3xl font-bold text-primary mb-4 flex items-center"><HandCoins className="mr-3" />3. See the Impact of Extra Payments</h2>
-                    <p className="text-slate-300 mb-6">What if you paid an extra $100 per month on your mortgage? Our <Link to="/financial/mortgage-payoff-calculator" className="text-primary hover:underline font-semibold">Mortgage Payoff Calculator</Link> shows you exactly how much faster you'll be debt-free and the total interest you'll save. This can be a powerful strategy to build equity and free up your cash flow years sooner than planned.</p>
+                    <p className="text-slate-300 mb-6">What if you paid an extra $100 per month on your mortgage? Our <Link to="/financial/mortgage-calculator" className="text-primary hover:underline font-semibold">Mortgage Calculator</Link> shows you exactly how much faster you'll be debt-free and the total interest you'll save. This can be a powerful strategy to build equity and free up your cash flow years sooner than planned.</p>
                 </section>
 
                 <div className="text-center border-t border-slate-700 pt-10">

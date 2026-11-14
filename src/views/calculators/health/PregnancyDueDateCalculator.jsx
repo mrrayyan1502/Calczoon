@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { calculatePregnancyDueDate } from '@/lib/engines/health';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
@@ -24,98 +25,25 @@ const PregnancyDueDateCalculator = () => {
 
   const calculateDueDate = (e) => {
     if (e) e.preventDefault();
-    
-    let baseDate = null;
-    let daysToAdd = 280;
-    const cycle = parseInt(cycleLength, 10) || 28;
 
-    if (calculationMethod === 'lmp') {
-      if (!lmp) {
-        setResult({ error: "Please enter the first day of your last menstrual period (LMP)." });
-        return;
-      }
-      baseDate = new Date(lmp);
-      // Naegele's rule adjusted for cycle length: 280 days + (cycle - 28)
-      daysToAdd = 280 + (cycle - 28);
-    } else if (calculationMethod === 'conception') {
-      if (!conceptionDate) {
-        setResult({ error: "Please enter your documented conception or ovulation date." });
-        return;
-      }
-      baseDate = new Date(conceptionDate);
-      daysToAdd = 266; // 38 weeks from conception
-    } else if (calculationMethod === 'ivf') {
-      if (!conceptionDate) {
-        setResult({ error: "Please enter your embryo transfer date." });
-        return;
-      }
-      baseDate = new Date(conceptionDate);
-      daysToAdd = ivfType === 'day5' ? 261 : 263; // 266 minus embryo age
-    }
+    const calcResult = calculatePregnancyDueDate({
+      method: calculationMethod,
+      lmp,
+      conceptionDate,
+      cycleLength,
+      ivfType,
+    });
 
-    if (!baseDate || isNaN(baseDate.getTime())) {
-      setResult({ error: "Please provide a valid calendar date." });
+    if (calcResult.error) {
+      setResult({ error: calcResult.error });
       return;
     }
 
-    // Calculate Estimated Due Date (EDD)
-    const dueDate = new Date(baseDate.getTime());
-    dueDate.setDate(dueDate.getDate() + daysToAdd);
-
-    // Calculate Gestational Age
-    const today = new Date();
-    // Theoretical LMP date for gestational age calculation
-    const theoreticalLmp = new Date(dueDate.getTime());
-    theoreticalLmp.setDate(theoreticalLmp.getDate() - 280);
-
-    const diffTime = today.getTime() - theoreticalLmp.getTime();
-    const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
-    
-    let gestationalWeeks = Math.floor(diffDays / 7);
-    let gestationalDays = diffDays % 7;
-    if (gestationalWeeks < 0) gestationalWeeks = 0;
-    if (gestationalDays < 0) gestationalDays = 0;
-
-    let trimester = 'First Trimester';
-    if (gestationalWeeks >= 28) {
-      trimester = 'Third Trimester';
-    } else if (gestationalWeeks >= 13) {
-      trimester = 'Second Trimester';
-    }
-
-    // Milestones
-    const endFirstTrimester = new Date(theoreticalLmp.getTime());
-    endFirstTrimester.setDate(endFirstTrimester.getDate() + 91); // 13 weeks
-
-    const anatomyScan = new Date(theoreticalLmp.getTime());
-    anatomyScan.setDate(anatomyScan.getDate() + 140); // 20 weeks
-
-    const viabilityThreshold = new Date(theoreticalLmp.getTime());
-    viabilityThreshold.setDate(viabilityThreshold.getDate() + 168); // 24 weeks
-
-    const fullTerm = new Date(theoreticalLmp.getTime());
-    fullTerm.setDate(fullTerm.getDate() + 259); // 37 weeks
-
-    const formatDate = (d) => d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
-
-    const newResult = {
-      dueDate: formatDate(dueDate),
-      gestationalWeeks,
-      gestationalDays,
-      trimester,
-      milestones: {
-        endFirstTrimester: formatDate(endFirstTrimester),
-        anatomyScan: formatDate(anatomyScan),
-        viabilityThreshold: formatDate(viabilityThreshold),
-        fullTerm: formatDate(fullTerm)
-      }
-    };
-
-    setResult(newResult);
+    setResult(calcResult);
     saveCalculation({
       type: 'Pregnancy Due Date',
       inputs: { method: calculationMethod, cycleLength },
-      result: { DueDate: newResult.dueDate, Trimester: newResult.trimester }
+      result: { DueDate: calcResult.dueDate, Trimester: calcResult.trimester }
     });
   };
 
@@ -195,7 +123,7 @@ const PregnancyDueDateCalculator = () => {
           <div className="lg:col-span-2">
             <Card className="bg-slate-900 border-slate-800 shadow-xl">
               <CardHeader>
-                <CardTitle className="text-white text-xl">Dating Calculation Inputs</CardTitle>
+                <CardTitle as="h2" className="text-white text-xl">Dating Calculation Inputs</CardTitle>
                 <CardDescription className="text-slate-400">Choose your calculation method and enter relevant dates</CardDescription>
               </CardHeader>
 

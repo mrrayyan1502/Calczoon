@@ -1,5 +1,6 @@
 'use client';
 
+import { calculateDateDifference as calculateDateDifferenceEngine } from '@/lib/engines/lifestyle';
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
@@ -22,66 +23,18 @@ const DateCalculator = () => {
 
   const calculateDifference = (e) => {
     e.preventDefault();
-    
-    if (!startDate || !endDate) {
-      setResult({ error: "Please select both dates." });
+    const res = calculateDateDifferenceEngine({ startDate, endDate });
+
+    if (res.error) {
+      setResult({ error: res.error });
       return;
     }
 
-    const start = new Date(startDate);
-    const end = new Date(endDate);
-    
-    // Normalize to UTC midnight to avoid Daylight Saving Time hour shifts
-    const utcStart = Date.UTC(start.getFullYear(), start.getMonth(), start.getDate());
-    const utcEnd = Date.UTC(end.getFullYear(), end.getMonth(), end.getDate());
-    
-    const diffTime = Math.abs(utcEnd - utcStart);
-    const diffDays = Math.round(diffTime / (1000 * 60 * 60 * 24));
-    
-    const diffWeeks = Math.floor(diffDays / 7);
-    const remainingDays = diffDays % 7;
-    
-    // Exact calendar breakdown
-    let s = start < end ? start : end;
-    let eDate = start < end ? end : start;
-
-    let startY = s.getFullYear();
-    let startM = s.getMonth();
-    let startD = s.getDate();
-    let endY = eDate.getFullYear();
-    let endM = eDate.getMonth();
-    let endD = eDate.getDate();
-
-    let diffYears = endY - startY;
-    let diffMonths = endM - startM;
-    let diffMonthDays = endD - startD;
-
-    if (diffMonthDays < 0) {
-      diffMonths--;
-      // Days in previous month
-      const prevMonth = new Date(endY, endM, 0);
-      diffMonthDays += prevMonth.getDate();
-    }
-    if (diffMonths < 0) {
-      diffYears--;
-      diffMonths += 12;
-    }
-
-    const newResult = {
-      totalDays: diffDays,
-      inclusiveDays: diffDays + 1,
-      weeks: diffWeeks,
-      remainingDays: remainingDays,
-      years: diffYears,
-      months: diffMonths,
-      monthDays: diffMonthDays,
-    };
-    
-    setResult(newResult);
+    setResult(res);
     saveCalculation({
       type: 'Date Difference',
       inputs: { startDate, endDate },
-      result: { Difference: `${diffDays} days (${diffYears}y ${diffMonths}m ${diffMonthDays}d)` }
+      result: { Difference: `${res.totalDays} days (${res.years}y ${res.months}m ${res.monthDays}d)` }
     });
   };
 
@@ -148,7 +101,7 @@ const DateCalculator = () => {
           <div className="lg:col-span-2">
             <Card className="bg-slate-800/40 backdrop-blur-md border-slate-700/60 shadow-xl rounded-2xl overflow-hidden">
               <CardHeader className="bg-slate-800/20 border-b border-slate-700/30">
-                <CardTitle className="text-white">Calculate Date Difference</CardTitle>
+                <CardTitle as="h2" className="text-white">Calculate Date Difference</CardTitle>
                 <CardDescription>Select start date and end date to measure elapsed duration</CardDescription>
               </CardHeader>
               <CardContent className="p-6">

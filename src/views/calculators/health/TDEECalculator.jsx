@@ -18,7 +18,10 @@ const TDEECalculator = () => {
     const handleCalculation = (data) => {
         setResult(data);
         if (data) {
-          saveCalculation({ type: 'TDEE', inputs: data.inputs, result: { TDEE: data.tdee.maintenance.toFixed(0) } });
+          const tdeeVal = typeof data.tdee === 'object' && data.tdee?.maintenance !== undefined
+            ? data.tdee.maintenance
+            : data.tdee;
+          saveCalculation({ type: 'TDEE', inputs: data.inputs || {}, result: { TDEE: String(tdeeVal) } });
         }
     };
     
@@ -87,7 +90,7 @@ const TDEECalculator = () => {
                         <TDEE_CalculatorForm onCalculate={handleCalculation} />
                         {result && (
                           <>
-                            <TDEE_Results result={result} />
+                            <TDEE_Results results={result} result={result} />
                             <div className="w-full p-4 rounded-xl bg-gradient-to-r from-emerald-950/40 to-slate-900/60 border border-emerald-500/30 flex items-start gap-3 text-left">
                               <div className="text-xs text-slate-300 leading-relaxed">
                                 <strong className="text-emerald-400 block mb-1">Recommended Fitness Resource: Caloric Deficit &amp; Protein Intake</strong>

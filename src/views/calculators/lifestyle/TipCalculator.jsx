@@ -1,5 +1,6 @@
 'use client';
 
+import { calculateTip as calculateTipEngine } from '@/lib/engines/lifestyle';
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
@@ -24,33 +25,30 @@ const TipCalculator = () => {
 
   const calculateTip = (e) => {
     e.preventDefault();
-    
-    const bill = parseFloat(billAmount);
-    const tipPercent = customTip ? parseFloat(customTip) : parseFloat(tipPercentage);
-    const people = parseInt(numberOfPeople, 10);
+    const res = calculateTipEngine({
+      billAmount,
+      tipPercentage,
+      customTip,
+      numberOfPeople,
+    });
 
-    if (isNaN(bill) || isNaN(tipPercent) || isNaN(people) || bill <= 0 || tipPercent < 0 || people < 1) {
-      setResult({ error: "Please enter valid positive numbers. Number of people must be at least 1." });
+    if (res.error) {
+      setResult({ error: res.error });
       return;
     }
 
-    const tipAmount = bill * (tipPercent / 100);
-    const totalAmount = bill + tipAmount;
-    const perPerson = totalAmount / people;
-    const tipPerPerson = tipAmount / people;
-
     const newResult = {
-      tipAmount: tipAmount.toFixed(2),
-      totalAmount: totalAmount.toFixed(2),
-      perPerson: perPerson.toFixed(2),
-      tipPerPerson: tipPerPerson.toFixed(2),
-      billPerPerson: (bill / people).toFixed(2)
+      tipAmount: res.tipAmountFormatted,
+      totalAmount: res.totalAmountFormatted,
+      perPerson: res.perPersonFormatted,
+      tipPerPerson: res.tipPerPersonFormatted,
+      billPerPerson: res.billPerPersonFormatted,
     };
     
     setResult(newResult);
     saveCalculation({
       type: 'Tip',
-      inputs: { billAmount, tipPercentage: tipPercent, numberOfPeople },
+      inputs: { billAmount, tipPercentage: customTip || tipPercentage, numberOfPeople },
       result: { Total: `$${newResult.totalAmount}`, PerPerson: `$${newResult.perPerson}` }
     });
   };
@@ -131,7 +129,7 @@ const TipCalculator = () => {
           <div className="lg:col-span-2">
             <Card className="bg-slate-800/40 backdrop-blur-md border-slate-700/60 shadow-xl rounded-2xl overflow-hidden">
               <CardHeader className="bg-slate-800/20 border-b border-slate-700/30">
-                <CardTitle className="text-white">Calculate Tip & Split Bill</CardTitle>
+                <CardTitle as="h2" className="text-white">Calculate Tip & Split Bill</CardTitle>
                 <CardDescription>Enter subtotal, gratuity percentage, and number of guests</CardDescription>
               </CardHeader>
               <CardContent className="p-6">
@@ -168,7 +166,7 @@ const TipCalculator = () => {
                     <div className="pt-2">
                       <Input
                         type="number"
-                        placeholder="Or enter custom tip % (e.g., 22)"
+                        id="customTip" aria-label="Custom tip percentage" placeholder="Or enter custom tip % (e.g., 22)"
                         value={customTip}
                         onChange={(e) => {
                           setCustomTip(e.target.value);

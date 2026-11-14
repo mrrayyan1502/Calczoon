@@ -1,5 +1,6 @@
 'use client';
 
+import { calculateStatistics as calculateStatisticsEngine } from '@/lib/engines/math';
 import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
@@ -21,86 +22,32 @@ const StatisticsCalculator = () => {
 
   const calculateStatistics = (e) => {
     e.preventDefault();
-    if (!numbers.trim()) {
-      setResult({ error: "Please enter a dataset of numbers." });
+    const res = calculateStatisticsEngine(numbers);
+
+    if (res.error) {
+      setResult({ error: res.error });
       return;
     }
-
-    const numArray = numbers
-      .split(/[,\s\n\t]+/)
-      .map((num) => parseFloat(num.trim()))
-      .filter((num) => !isNaN(num));
-
-    if (numArray.length < 2) {
-      setResult({ error: "Please enter at least 2 valid numbers separated by commas or spaces." });
-      return;
-    }
-
-    const sortedArray = [...numArray].sort((a, b) => a - b);
-    const n = numArray.length;
-    const sum = numArray.reduce((acc, num) => acc + num, 0);
-    const mean = sum / n;
-
-    // Median
-    let median;
-    if (n % 2 === 0) {
-      const mid1 = sortedArray[n / 2 - 1];
-      const mid2 = sortedArray[n / 2];
-      median = (mid1 + mid2) / 2;
-    } else {
-      median = sortedArray[Math.floor(n / 2)];
-    }
-
-    // Mode
-    const frequencyMap = {};
-    numArray.forEach((num) => {
-      frequencyMap[num] = (frequencyMap[num] || 0) + 1;
-    });
-    let maxFreq = 0;
-    for (const key in frequencyMap) {
-      if (frequencyMap[key] > maxFreq) {
-        maxFreq = frequencyMap[key];
-      }
-    }
-
-    const modes = [];
-    if (maxFreq > 1) {
-      for (const key in frequencyMap) {
-        if (frequencyMap[key] === maxFreq) {
-          modes.push(parseFloat(key));
-        }
-      }
-    }
-
-    const range = sortedArray[n - 1] - sortedArray[0];
-    
-    // Sample Variance (Bessel's correction n - 1)
-    const sumSquaredDiffs = numArray.reduce((acc, num) => acc + Math.pow(num - mean, 2), 0);
-    const sampleVariance = sumSquaredDiffs / (n - 1);
-    const sampleStdDev = Math.sqrt(sampleVariance);
-
-    // Population Variance (divide by n)
-    const popVariance = sumSquaredDiffs / n;
-    const popStdDev = Math.sqrt(popVariance);
 
     const newResult = {
-      count: n,
-      sum: sum,
-      mean: mean.toFixed(4),
-      median: median.toLocaleString(undefined, { maximumFractionDigits: 4 }),
-      mode: modes.length > 0 && modes.length < n ? modes.join(', ') : 'No unique mode',
-      range: range.toLocaleString(undefined, { maximumFractionDigits: 4 }),
-      sampleStdDev: sampleStdDev.toFixed(4),
-      popStdDev: popStdDev.toFixed(4),
-      sampleVariance: sampleVariance.toFixed(4),
-      min: sortedArray[0],
-      max: sortedArray[n - 1],
+      count: res.count,
+      sum: res.sum,
+      mean: res.meanFormatted,
+      median: res.medianFormatted,
+      mode: res.mode,
+      modes: res.modes,
+      range: res.rangeFormatted,
+      sampleStdDev: res.sampleStdDevFormatted,
+      popStdDev: res.popStdDevFormatted,
+      sampleVariance: res.sampleVarianceFormatted,
+      min: res.min,
+      max: res.max,
     };
 
     setResult(newResult);
     saveCalculation({
       type: 'Descriptive Statistics',
-      inputs: { 'Data Count': n, 'Sample Input': numbers.slice(0, 40) + '...' },
+      inputs: { 'Data Count': res.count, 'Sample Input': numbers.slice(0, 40) + '...' },
       result: { Mean: newResult.mean, Median: newResult.median, 'Sample Std Dev': newResult.sampleStdDev }
     });
   };
@@ -155,7 +102,7 @@ const StatisticsCalculator = () => {
           <div className="lg:col-span-2">
             <Card className="bg-slate-800/50 border-slate-700">
               <CardHeader className="text-center">
-                <CardTitle className="text-white text-xl">Enter Dataset Values</CardTitle>
+                <CardTitle as="h2" className="text-white text-xl">Enter Dataset Values</CardTitle>
                 <CardDescription className="text-slate-300">
                   Input numbers separated by commas, spaces, or line breaks (e.g., 12, 15, 18, 22, 25, 30).
                 </CardDescription>

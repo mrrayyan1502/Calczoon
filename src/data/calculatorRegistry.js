@@ -1,10 +1,11 @@
-// 1. Health & Fitness Calculators (6)
+// 1. Health & Fitness Calculators (7)
 import BMICalculator from '@/views/calculators/health/BMICalculator';
 import TDEECalculator from '@/views/calculators/health/TDEECalculator';
 import MacroCalculator from '@/views/calculators/health/MacroCalculator';
 import BodyFatCalculator from '@/views/calculators/health/BodyFatCalculator';
 import CaloriesBurnedCalculator from '@/views/calculators/health/CaloriesBurnedCalculator';
 import WaterIntakeCalculator from '@/views/calculators/health/WaterIntakeCalculator';
+import PregnancyDueDateCalculator from '@/views/calculators/health/PregnancyDueDateCalculator';
 
 // 2. Financial Calculators (7)
 import MortgageCalculator from '@/views/calculators/financial/MortgageCalculator';
@@ -32,94 +33,101 @@ import FuelCostCalculator from '@/views/calculators/other/FuelCostCalculator';
 
 export const healthCalculators = {
   'bmi-calculator': {
-    title: 'Free BMI Calculator: Check Body Mass Index Online 2026',
+    title: 'BMI Calculator: Check Body Mass Index Online',
     description: 'Calculate your Body Mass Index (BMI) instantly. Understand your weight category with our free, easy-to-use BMI checker for men and women.',
     canonicalUrl: 'https://calczoon.com/health/bmi-calculator',
     category: 'Health & Fitness',
     component: BMICalculator,
   },
   'tdee-calculator': {
-    title: 'Free TDEE Calculator: Calculate Total Daily Energy Expenditure',
+    title: 'TDEE Calculator: Total Daily Energy Expenditure',
     description: 'Calculate your Total Daily Energy Expenditure (TDEE) and BMR. Learn your maintenance calories to lose weight, gain muscle, or maintain.',
     canonicalUrl: 'https://calczoon.com/health/tdee-calculator',
     category: 'Health & Fitness',
     component: TDEECalculator,
   },
   'macro-calculator': {
-    title: 'Free Macro Calculator: Plan Daily Protein, Carbs & Fats',
+    title: 'Macro Calculator: Daily Protein, Carbs & Fats',
     description: 'Calculate your optimal macronutrient breakdown for cutting, bulking, or maintaining weight based on your body and fitness goals.',
     canonicalUrl: 'https://calczoon.com/health/macro-calculator',
     category: 'Health & Fitness',
     component: MacroCalculator,
   },
   'body-fat-calculator': {
-    title: 'Free Body Fat Calculator: U.S. Navy Circumference Method',
+    title: 'Body Fat Calculator: US Navy Circumference Method',
     description: 'Estimate your body fat percentage and lean body mass accurately using waist, neck, hip, and height measurements.',
     canonicalUrl: 'https://calczoon.com/health/body-fat-calculator',
     category: 'Health & Fitness',
     component: BodyFatCalculator,
   },
   'calories-burned-calculator': {
-    title: 'Calories Burned Calculator: Exercise & Activity Calorie Tracker',
+    title: 'Calories Burned Calculator: Exercise & MET Tracker',
     description: 'Estimate calories burned across running, cycling, swimming, walking, and gym workouts based on your weight and duration.',
     canonicalUrl: 'https://calczoon.com/health/calories-burned-calculator',
     category: 'Health & Fitness',
     component: CaloriesBurnedCalculator,
   },
   'water-intake-calculator': {
-    title: 'Daily Water Intake Calculator: Hydration Requirement Tool',
+    title: 'Water Intake Calculator: Daily Hydration Needs',
     description: 'Calculate your optimal daily water intake based on body weight, daily activity level, and climate conditions.',
     canonicalUrl: 'https://calczoon.com/health/water-intake-calculator',
     category: 'Health & Fitness',
     component: WaterIntakeCalculator,
   },
+  'pregnancy-due-date-calculator': {
+    title: 'Pregnancy Due Date Calculator: Naegele\'s Rule',
+    description: 'Calculate your estimated due date, gestational age, and trimester milestones using Naegele\'s rule, conception date, or IVF embryo transfer.',
+    canonicalUrl: 'https://calczoon.com/health/pregnancy-due-date-calculator',
+    category: 'Health & Fitness',
+    component: PregnancyDueDateCalculator,
+  },
 };
 
 export const financialCalculators = {
   'mortgage-calculator': {
-    title: 'Free Mortgage Calculator: Monthly Principal & Interest Estimates',
+    title: 'Mortgage Calculator: Monthly Principal & Interest',
     description: 'Calculate your monthly mortgage payments, total interest, property taxes, home insurance, and complete amortization schedule.',
     canonicalUrl: 'https://calczoon.com/financial/mortgage-calculator',
     category: 'Financial',
     component: MortgageCalculator,
   },
   'loan-calculator': {
-    title: 'Free Loan Calculator: EMI, Interest & Amortization Schedule',
+    title: 'Loan Calculator: Monthly EMI & Loan Interest',
     description: 'Calculate monthly loan EMI payments, total borrowing costs, and payoff schedules for personal, student, and business loans.',
     canonicalUrl: 'https://calczoon.com/financial/loan-calculator',
     category: 'Financial',
     component: LoanCalculator,
   },
   'compound-interest-calculator': {
-    title: 'Compound Interest Calculator: Daily, Monthly & Annual Growth',
+    title: 'Compound Interest Calculator: Investment Growth',
     description: 'Calculate how regular investments and compound interest multiply your wealth over 5, 10, 20, or 30 years.',
     canonicalUrl: 'https://calczoon.com/financial/compound-interest-calculator',
     category: 'Financial',
     component: CompoundInterestCalculator,
   },
   'currency-converter': {
-    title: 'Live Currency Converter: Real-Time Global Exchange Rates',
+    title: 'Currency Converter: Real-Time Global Exchange Rates',
     description: 'Convert USD, EUR, GBP, CAD, INR, PKR and 150+ world currencies instantly with up-to-date foreign exchange rates.',
     canonicalUrl: 'https://calczoon.com/financial/currency-converter',
     category: 'Financial',
     component: CurrencyConverter,
   },
   'savings-calculator': {
-    title: 'Savings Goal Calculator: Plan Monthly Deposits & Interest Growth',
+    title: 'Savings Goal Calculator: Plan Deposits & Interest',
     description: 'Calculate how much you need to save each month with compound interest to achieve your financial milestones.',
     canonicalUrl: 'https://calczoon.com/financial/savings-calculator',
     category: 'Financial',
     component: SavingsCalculator,
   },
   'retirement-calculator': {
-    title: 'Retirement Savings Calculator: Project Nest Egg & Monthly Income',
+    title: 'Retirement Savings Calculator: Project Your Nest Egg',
     description: 'Determine if you are on track for retirement. Project your future nest egg, inflation impact, and sustainable withdrawal rates.',
     canonicalUrl: 'https://calczoon.com/financial/retirement-calculator',
     category: 'Financial',
     component: RetirementCalculator,
   },
   'sip-calculator': {
-    title: 'SIP Calculator: Systematic Investment Plan Return Estimator',
+    title: 'SIP Calculator: Investment Returns & SIP Analysis',
     description: 'Calculate expected returns and maturity value for monthly mutual fund SIP contributions with compounding interest.',
     canonicalUrl: 'https://calczoon.com/financial/sip-calculator',
     category: 'Financial',
@@ -129,35 +137,35 @@ export const financialCalculators = {
 
 export const mathCalculators = {
   'percentage-calculator': {
-    title: 'Free Percentage Calculator: Calculate Discounts, Increase & Ratio',
+    title: 'Percentage Calculator: Percent Off, Change & Ratio',
     description: 'Solve any percentage problem instantly: find what percent X is of Y, percentage increase or decrease, and sales discounts.',
     canonicalUrl: 'https://calczoon.com/math/percentage-calculator',
     category: 'Math & Science',
     component: PercentageCalculator,
   },
   'fraction-calculator': {
-    title: 'Fraction Calculator: Add, Subtract, Multiply & Divide Fractions',
+    title: 'Fraction Calculator: Add, Subtract & Simplify',
     description: 'Solve fractions with step-by-step arithmetic, mixed numbers, simplify common denominators, and decimal conversion.',
     canonicalUrl: 'https://calczoon.com/math/fraction-calculator',
     category: 'Math & Science',
     component: FractionCalculator,
   },
   'scientific-calculator': {
-    title: 'Online Scientific Calculator: Advanced Math, Trig & Logarithms',
+    title: 'Scientific Calculator Online: Advanced Math & Trig',
     description: 'Comprehensive web scientific calculator with sine, cosine, tangent, square roots, factorials, logarithms, and constants.',
     canonicalUrl: 'https://calczoon.com/math/scientific-calculator',
     category: 'Math & Science',
     component: ScientificCalculator,
   },
   'triangle-calculator': {
-    title: 'Triangle Calculator: Calculate Sides, Angles, Area & Perimeter',
+    title: 'Triangle Calculator: Solve Triangle Area & Sides',
     description: 'Solve triangles using Heron’s formula, SSS, SAS, ASA, Pythagorean theorem, and right-triangle trigonometry with step-by-step proofs.',
     canonicalUrl: 'https://calczoon.com/math/triangle-calculator',
     category: 'Math & Science',
     component: TriangleCalculator,
   },
   'statistics-calculator': {
-    title: 'Statistics Calculator: Mean, Median, Mode, Variance & Std Dev',
+    title: 'Statistics Calculator: Mean, Median, Mode & Std Dev',
     description: 'Analyze sample and population data sets instantly. Calculate standard deviation, variance, range, and quartiles.',
     canonicalUrl: 'https://calczoon.com/math/statistics-calculator',
     category: 'Math & Science',
@@ -167,42 +175,42 @@ export const mathCalculators = {
 
 export const lifestyleCalculators = {
   'age-calculator': {
-    title: 'Age Calculator: Calculate Exact Age in Years, Months & Days',
+    title: 'Age Calculator: Exact Age in Years, Months & Days',
     description: 'Find your precise age down to the day, hours, and minutes from your date of birth, with upcoming birthday countdown.',
     canonicalUrl: 'https://calczoon.com/lifestyle/age-calculator',
     category: 'Lifestyle & Everyday',
     component: AgeCalculator,
   },
   'discount-calculator': {
-    title: 'Discount Calculator: Calculate Percentage Off & Sale Savings',
+    title: 'Discount Calculator: Calculate Percent Off & Savings',
     description: 'Find final discounted price and total dollar savings with single or double stacked sales promotions and local taxes.',
     canonicalUrl: 'https://calczoon.com/lifestyle/discount-calculator',
     category: 'Lifestyle & Everyday',
     component: DiscountCalculator,
   },
   'tip-calculator': {
-    title: 'Free Tip Calculator: Bill Splitting & Tip Percentage',
+    title: 'Tip Calculator: Restaurant & Dinner Bill Splitter',
     description: 'Easily calculate tip amounts and split restaurant or service bills equally among friends with custom percentages.',
     canonicalUrl: 'https://calczoon.com/lifestyle/tip-calculator',
     category: 'Lifestyle & Everyday',
     component: TipCalculator,
   },
   'date-calculator': {
-    title: 'Date Calculator: Days Between Dates & Add/Subtract Days',
+    title: 'Date Calculator: Days Between Dates & Calendar Math',
     description: 'Calculate exact calendar duration between two dates in years, months, and days, or add/subtract business days.',
     canonicalUrl: 'https://calczoon.com/lifestyle/date-calculator',
     category: 'Lifestyle & Everyday',
     component: DateCalculator,
   },
   'unit-converter': {
-    title: 'Unit Converter: Convert Length, Weight, Temperature & Volume',
+    title: 'Unit Converter: Length, Weight, Temp & Volume',
     description: 'Fast, accurate conversions between metric and imperial systems: meters, feet, kilograms, pounds, Celsius, and Fahrenheit.',
     canonicalUrl: 'https://calczoon.com/lifestyle/unit-converter',
     category: 'Lifestyle & Everyday',
     component: UnitConverter,
   },
   'fuel-cost-calculator': {
-    title: 'Fuel Cost Calculator: Road Trip Gas Price & Mileage Estimator',
+    title: 'Fuel Cost Calculator: Gas Price & Trip Mileage',
     description: 'Calculate total gas expenses and cost per person for road trips based on travel distance, vehicle MPG, and fuel prices.',
     canonicalUrl: 'https://calczoon.com/lifestyle/fuel-cost-calculator',
     category: 'Lifestyle & Everyday',
@@ -210,7 +218,7 @@ export const lifestyleCalculators = {
   },
 };
 
-// Top 24 Curated Calculators
+// Top 25 Curated Calculators
 export const allCalculators = {
   ...financialCalculators,
   ...healthCalculators,

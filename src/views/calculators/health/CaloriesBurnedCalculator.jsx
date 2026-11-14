@@ -1,5 +1,6 @@
 'use client';
 
+import { calculateCaloriesBurned as calculateCaloriesBurnedEngine } from '@/lib/engines/health';
 import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
@@ -49,35 +50,24 @@ const CaloriesBurnedCalculator = () => {
     setError('');
     setResult(null);
 
-    const weightVal = parseFloat(weight);
-    const durationVal = parseFloat(duration);
+    const res = calculateCaloriesBurnedEngine({
+      activity,
+      weight,
+      unit,
+      duration,
+    });
 
-    if (isNaN(weightVal) || weightVal <= 0) {
-      setError('Please enter a valid positive weight.');
+    if (res.error) {
+      setError(res.error);
       return;
     }
-
-    if (isNaN(durationVal) || durationVal <= 0) {
-      setError('Please enter a valid positive duration in minutes.');
-      return;
-    }
-
-    let weightInKg = weightVal;
-    if (unit === 'lbs') {
-      weightInKg = weightVal * 0.453592;
-    }
-
-    const met = metValues[activity]?.value || 7.0;
-    // Standard Clinical Formula: Calories Burned/minute = (MET * Weight in kg * 3.5) / 200
-    const calPerMinute = (met * weightInKg * 3.5) / 200;
-    const totalCaloriesBurned = Math.round(calPerMinute * durationVal);
 
     const newResult = {
-      calories: totalCaloriesBurned,
-      calPerMin: calPerMinute.toFixed(1),
-      activityLabel: metValues[activity].label,
-      metValue: met,
-      durationMin: durationVal,
+      calories: res.calories,
+      calPerMin: res.calPerMin,
+      activityLabel: res.activityLabel,
+      metValue: res.metValue,
+      durationMin: res.durationMin,
     };
 
     setResult(newResult);
@@ -171,7 +161,7 @@ const CaloriesBurnedCalculator = () => {
                     <div className="space-y-2 md:col-span-2">
                       <Label htmlFor="activity" className="text-slate-200">Select Physical Activity</Label>
                       <Select value={activity} onValueChange={setActivity}>
-                        <SelectTrigger className="w-full bg-slate-900 border-slate-700 text-white">
+                        <SelectTrigger id="activity" aria-label="Select Physical Activity" className="w-full bg-slate-900 border-slate-700 text-white">
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent className="bg-slate-900 border-slate-700 text-slate-100 max-h-64">
@@ -250,7 +240,7 @@ const CaloriesBurnedCalculator = () => {
           <aside className="lg:col-span-1 space-y-6">
             <Card className="bg-slate-800/50 border-slate-700">
               <CardHeader>
-                <CardTitle className="text-white text-lg flex items-center gap-2">
+                <CardTitle as="h2" className="text-white text-lg flex items-center gap-2">
                   <Zap className="w-5 h-5 text-rose-400" /> MET Intensity Guide
                 </CardTitle>
               </CardHeader>

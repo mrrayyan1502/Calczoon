@@ -1,5 +1,6 @@
 'use client';
 
+import { calculateSavings as calculateSavingsEngine } from '@/lib/engines/financial';
 import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
@@ -32,40 +33,32 @@ const SavingsCalculator = () => {
 
   const calculateSavings = (e) => {
     e.preventDefault();
-    const P = parseFloat(initialDeposit) || 0;
-    const C = parseFloat(monthlyContribution) || 0;
-    const annualRate = parseFloat(interestRate);
-    const t = parseFloat(years);
+    const res = calculateSavingsEngine({
+      initialDeposit,
+      monthlyContribution,
+      annualRate: interestRate,
+      years,
+    });
 
-    if (isNaN(annualRate) || isNaN(t) || annualRate < 0 || t <= 0) {
-      setResult({ error: "Please enter a valid interest rate and a time period greater than 0." });
+    if (res.error) {
+      setResult({ error: res.error });
       return;
     }
 
-    const r = annualRate / 100 / 12; // Monthly rate
-    const n = t * 12; // Total monthly periods
-
-    const futureValueOfP = P * Math.pow(1 + r, n);
-    const futureValueOfC = r > 0 ? C * ((Math.pow(1 + r, n) - 1) / r) : C * n;
-    const futureValue = futureValueOfP + futureValueOfC;
-
-    const totalPrincipal = P + (C * n);
-    const totalInterest = futureValue - totalPrincipal;
-
     const newResult = {
-      futureValue: futureValue.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
-      totalPrincipal: totalPrincipal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
-      totalInterest: totalInterest.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
-      timeYears: t,
+      futureValue: res.futureValueFormatted,
+      totalPrincipal: res.totalPrincipalFormatted,
+      totalInterest: res.totalInterestFormatted,
+      timeYears: res.timeYears,
     };
     setResult(newResult);
     saveCalculation({
       type: 'Savings Goal',
       inputs: {
-        'Initial Deposit': `${getCurrencySymbol()}${P.toLocaleString()}`,
-        'Monthly Deposit': `${getCurrencySymbol()}${C.toLocaleString()}`,
-        'Annual Rate': `${annualRate}%`,
-        'Time Horizon': `${t} Years`,
+        'Initial Deposit': `${getCurrencySymbol()}${(parseFloat(initialDeposit) || 0).toLocaleString()}`,
+        'Monthly Deposit': `${getCurrencySymbol()}${(parseFloat(monthlyContribution) || 0).toLocaleString()}`,
+        'Annual Rate': `${interestRate}%`,
+        'Time Horizon': `${years} Years`,
       },
       result: {
         'Future Value': `${getCurrencySymbol()}${newResult.futureValue}`,
@@ -264,7 +257,7 @@ const SavingsCalculator = () => {
           <aside className="lg:col-span-1 space-y-6">
             <Card className="bg-slate-800/50 border-slate-700">
               <CardHeader>
-                <CardTitle className="text-white text-lg flex items-center gap-2">
+                <CardTitle as="h2" className="text-white text-lg flex items-center gap-2">
                   <TrendingUp className="w-5 h-5 text-emerald-400" /> Current Yield Benchmarks
                 </CardTitle>
               </CardHeader>

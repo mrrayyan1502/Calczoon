@@ -1,6 +1,7 @@
-﻿'use client';
+'use client';
 
-import React, { useState } from 'react';
+import { calculateTDEE as calculateTDEEEngine } from '@/lib/engines/health';
+﻿import React, { useState } from 'react';
 import { useToast } from '@/components/ui/use-toast';
 import { Calculator } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -40,7 +41,8 @@ const CalculatorInput = ({ id, label, value, onChange, placeholder, type = "numb
   </div>
 );
 
-const TDEE_CalculatorForm = ({ setResults }) => {
+const TDEE_CalculatorForm = ({ setResults, onCalculate }) => {
+  const notifyResults = setResults || onCalculate;
   const { toast } = useToast();
   const [unit, setUnit] = useState('metric');
   const [gender, setGender] = useState('male');
@@ -61,73 +63,39 @@ const TDEE_CalculatorForm = ({ setResults }) => {
   };
 
   const calculateTDEE = () => {
-    const ageNum = parseFloat(age);
-    const weightNum = parseFloat(weight);
-    const bodyFatNum = parseFloat(bodyFat);
-    let heightNumCm;
+    const res = calculateTDEEEngine({
+      age,
+      gender,
+      weight,
+      heightCm,
+      heightFt,
+      heightIn,
+      activityLevel,
+      formula,
+      bodyFat,
+      unit,
+    });
 
-    if (unit === 'metric') {
-      heightNumCm = parseFloat(heightCm);
-    } else {
-      const ft = parseFloat(heightFt) || 0;
-      const inches = parseFloat(heightIn) || 0;
-      heightNumCm = (ft * 12 + inches) * 2.54;
-    }
-    
-    if (isNaN(ageNum) || ageNum <= 0 || isNaN(weightNum) || weightNum <=0 || isNaN(heightNumCm) || heightNumCm <= 0) {
-       toast({ title: "Invalid Input", description: "Please fill all required fields with valid numbers.", variant: "destructive" });
-       return;
-    }
-    
-    if (formula === 'katch' && (isNaN(bodyFatNum) || bodyFatNum <= 0 || bodyFatNum >= 100)) {
-      toast({ title: "Missing Body Fat %", description: "Katch-McArdle requires a valid body fat percentage.", variant: "destructive" });
+    if (res.error) {
+      const isMissingBodyFat = formula === 'katch' && res.error.includes('body fat');
+      toast({
+        title: isMissingBodyFat ? "Missing Body Fat %" : "Invalid Input",
+        description: res.error,
+        variant: "destructive",
+      });
       return;
     }
 
-    const weightKg = unit === 'imperial' ? weightNum * 0.453592 : weightNum;
-    
-    let bmr;
-    
-    switch (formula) {
-      case 'harris':
-        bmr = gender === 'male'
-          ? 88.362 + (13.397 * weightKg) + (4.799 * heightNumCm) - (5.677 * ageNum)
-          : 447.593 + (9.247 * weightKg) + (3.098 * heightNumCm) - (4.330 * ageNum);
-        break;
-      case 'katch':
-        const leanBodyMass = weightKg * (1 - (bodyFatNum / 100));
-        bmr = 370 + (21.6 * leanBodyMass);
-        break;
-      case 'mifflin':
-      default:
-        bmr = gender === 'male'
-          ? (10 * weightKg) + (6.25 * heightNumCm) - (5 * ageNum) + 5
-          : (10 * weightKg) + (6.25 * heightNumCm) - (5 * ageNum) - 161;
-    }
-
-    const tdee = bmr * parseFloat(activityLevel);
-
-    const calculatedResults = {
-      bmr: Math.round(bmr),
-      tdee: Math.round(tdee),
-      mildWeightLoss: Math.round(tdee - 250),
-      weightLoss: Math.round(tdee - 500),
-      extremeWeightLoss: Math.round(tdee - 1000),
-      mildWeightGain: Math.round(tdee + 250),
-      weightGain: Math.round(tdee + 500),
-      extremeWeightGain: Math.round(tdee + 1000)
-    };
-
-    setResults(calculatedResults);
-    saveCalculation('TDEE Calculator', calculatedResults, `TDEE: ${calculatedResults.tdee} kcal`);
-    toast({ title: "Calculation Complete!", description: `Your estimated TDEE is ${calculatedResults.tdee} calories/day.` });
+    if (notifyResults) notifyResults(res);
+    saveCalculation('TDEE Calculator', res, `TDEE: ${res.tdee} kcal`);
+    toast({ title: "Calculation Complete!", description: `Your estimated TDEE is ${res.tdee} calories/day.` });
   };
 
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5 }}>
       <Card className="bg-slate-800/50 border-slate-700 backdrop-blur">
         <CardHeader>
-          <CardTitle className="text-2xl text-white flex items-center gap-2">
+          <CardTitle as="h2" className="text-2xl text-white flex items-center gap-2">
             <Calculator className="w-6 h-6 text-emerald-400" /> Enter Your Details
           </CardTitle>
           <CardDescription className="text-slate-300">

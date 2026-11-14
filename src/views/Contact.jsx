@@ -47,7 +47,7 @@ const Contact = () => {
       <Seo
         title="Contact Us - CalcZoon Support & Editorial Team"
         description="Get in touch with CalcZoon. Reach our support and editorial team with inquiries, formula questions, calculator suggestions, or feedback. We respond within 24-48 hours."
-        canonical="https://calczoon.com/contact"
+        canonicalUrl="https://calczoon.com/contact"
       />
       <motion.div
         initial={{ opacity: 0, y: 20 }}

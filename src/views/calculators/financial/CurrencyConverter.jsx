@@ -33,6 +33,9 @@ const COMMON_CURRENCIES = {
   SAR: "Saudi Riyal (SAR)"
 };
 
+import { resolveFallbackExchangeRate, FALLBACK_BASE_RATES } from '@/lib/engines/financial';
+export { resolveFallbackExchangeRate, FALLBACK_BASE_RATES };
+
 const CurrencyConverter = () => {
   const [amount, setAmount] = useState('100');
   const [fromCurrency, setFromCurrency] = useState('USD');
@@ -52,7 +55,13 @@ const CurrencyConverter = () => {
     }
 
     if (fromCurrency === toCurrency) {
-      setResult({ amount: val.toFixed(2), rate: '1.0000', fromAmount: val.toFixed(2) });
+      setResult({
+        amount: val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
+        rate: '1.0000',
+        fromAmount: val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
+        isFallback: false,
+        rateSource: 'Identical currency parity (1:1)'
+      });
       setError('');
       return;
     }
@@ -71,7 +80,9 @@ const CurrencyConverter = () => {
       setResult({
         amount: convertedValue.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
         fromAmount: val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
-        rate: singleUnitRate
+        rate: singleUnitRate,
+        isFallback: false,
+        rateSource: 'European Central Bank (live mid-market)'
       });
 
       saveCalculation({
@@ -81,26 +92,22 @@ const CurrencyConverter = () => {
       });
     } catch (err) {
       console.error("Currency API Error:", err);
-      // Fallback calculation using standard recent central bank cross-rates
-      const fallbackRates = {
-        'USD_EUR': 0.92, 'EUR_USD': 1.087,
-        'USD_GBP': 0.79, 'GBP_USD': 1.265,
-        'USD_JPY': 152.4, 'JPY_USD': 0.00656,
-        'USD_CAD': 1.36, 'CAD_USD': 0.735,
-        'USD_AUD': 1.53, 'AUD_USD': 0.654,
-        'USD_INR': 83.5, 'INR_USD': 0.012,
-        'EUR_GBP': 0.858, 'GBP_EUR': 1.165,
-      };
-      const key = `${fromCurrency}_${toCurrency}`;
-      const revKey = `${toCurrency}_${fromCurrency}`;
-      let rate = fallbackRates[key] || (fallbackRates[revKey] ? (1 / fallbackRates[revKey]) : 1.0);
-      const convertedValue = val * rate;
-
-      setResult({
-        amount: convertedValue.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
-        fromAmount: val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
-        rate: rate.toFixed(4)
-      });
+      const fallbackRate = resolveFallbackExchangeRate(fromCurrency, toCurrency);
+      
+      if (fallbackRate === null) {
+        setError(`Live exchange rates are currently unavailable, and no reliable fallback rate exists for ${fromCurrency} to ${toCurrency}. Please verify your connection or try another currency pair.`);
+        setResult(null);
+      } else {
+        const convertedValue = val * fallbackRate;
+        const formattedRate = fallbackRate < 0.01 ? fallbackRate.toFixed(6) : fallbackRate.toFixed(4);
+        setResult({
+          amount: convertedValue.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
+          fromAmount: val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
+          rate: formattedRate,
+          isFallback: true,
+          rateSource: 'Estimated historical central bank cross-rate (offline fallback)'
+        });
+      }
     } finally {
       setLoading(false);
     }
@@ -154,7 +161,7 @@ const CurrencyConverter = () => {
           <div className="lg:col-span-2">
             <Card className="bg-slate-800/40 backdrop-blur-md border-slate-700/60 shadow-xl rounded-2xl overflow-hidden">
               <CardHeader className="bg-slate-800/20 border-b border-slate-700/30">
-                <CardTitle className="text-white text-xl">Foreign Exchange Conversion</CardTitle>
+                <CardTitle as="h2" className="text-white text-xl">Foreign Exchange Conversion</CardTitle>
                 <CardDescription className="text-slate-300">
                   Input your transaction amount and select currencies to retrieve live mid-market valuations.
                 </CardDescription>
@@ -247,8 +254,26 @@ const CurrencyConverter = () => {
                       {result.amount} <span className="text-3xl text-white">{toCurrency}</span>
                     </p>
                     <p className="text-xs text-slate-400 pt-1 font-mono">
-                      Mid-market rate: 1 {fromCurrency} = {result.rate} {toCurrency}
+                      Exchange rate: 1 {fromCurrency} = {result.rate} {toCurrency}
                     </p>
+
+                    {result.isFallback ? (
+                      <div className="w-full p-4 rounded-xl bg-amber-950/40 border border-amber-500/40 text-amber-200 text-xs text-left my-3 space-y-1">
+                        <div className="flex items-center gap-2 font-semibold text-amber-300">
+                          <ShieldAlert className="w-4 h-4 text-amber-400 shrink-0" />
+                          <span>Offline / Estimated Fallback Rate Active</span>
+                        </div>
+                        <p className="text-amber-200/90 leading-relaxed">
+                          Live market data from the European Central Bank is currently unreachable. The calculation above uses an approximate historical reference cross-rate. Please do not use this estimated rate for time-sensitive financial transactions.
+                        </p>
+                      </div>
+                    ) : (
+                      <div className="flex items-center justify-center gap-1.5 text-xs text-emerald-400/90 pt-1">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                        <span>Live mid-market rate via European Central Bank</span>
+                      </div>
+                    )}
+
                     <div className="w-full p-4 rounded-xl bg-gradient-to-r from-emerald-950/40 to-slate-900/60 border border-emerald-500/30 flex items-start gap-3 text-left my-3">
                       <div className="text-xs text-slate-300 leading-relaxed">
                         <strong className="text-emerald-400 block mb-1">Recommended Forex Strategy: Minimize Conversion Drag</strong>

@@ -1,11 +1,8 @@
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import { allCalculators } from '@/data/calculatorRegistry';
-import { getCalculatorSchemas } from '@/data/calculatorSchemas';
 
 export async function generateStaticParams() {
-  return Object.keys(allCalculators).map((slug) => ({
-    slug,
-  }));
+  return [];
 }
 
 export async function generateMetadata({ params }) {
@@ -43,18 +40,5 @@ export default function DirectCalculatorPage({ params }) {
     notFound();
   }
 
-  const Component = calc.component;
-  const schemas = getCalculatorSchemas(params.slug);
-
-  return (
-    <>
-      {schemas && schemas.length > 0 && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas) }}
-        />
-      )}
-      <Component />
-    </>
-  );
+  permanentRedirect(calc.canonicalUrl);
 }

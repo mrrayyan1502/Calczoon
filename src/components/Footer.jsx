@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Twitter, Linkedin, Github, Home, Heart, Calculator, Info, Mail, Shield, Scale, AlertTriangle, FileText, Map, Rss } from 'lucide-react';
+import { Home, Heart, Calculator, Info, Mail, Shield, Scale, AlertTriangle, FileText, Map, Rss } from 'lucide-react';
 
 const Footer = () => {
     const year = new Date().getFullYear();
@@ -47,12 +47,6 @@ const Footer = () => {
         }
     ];
 
-    const socialLinks = [
-        { href: "https://twitter.com/calczoon", icon: Twitter, 'aria-label': 'Twitter' },
-        { href: "https://www.linkedin.com/company/calczoon/", icon: Linkedin, 'aria-label': 'LinkedIn' },
-        { href: "https://github.com/calczoon", icon: Github, 'aria-label': 'GitHub' },
-    ];
-
     return (
         <footer className="bg-slate-950/80 border-t border-slate-800 text-slate-300 backdrop-blur-sm">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -64,19 +58,12 @@ const Footer = () => {
                             <span className="font-bold text-lg text-white">CalcZoon</span>
                         </Link>
                         <p className="text-xs text-slate-400 leading-relaxed">
-                            Fast, free, and mathematically verified online calculators for finance, health, math, and everyday decision making.
+                            Fast, free online calculators for finance, health, math, and everyday decision making. Built using established mathematical formulas and published scientific references.
                         </p>
                         <div className="text-xs text-slate-400 space-y-0.5">
                             <p><strong>CalcZoon</strong> (Independent Web Utilities Portal)</p>
                             <p><strong>Location:</strong> United Kingdom</p>
                             <p><strong>Contact:</strong> <a href="mailto:calczy2025@gmail.com" className="hover:text-primary transition-colors">calczy2025@gmail.com</a></p>
-                        </div>
-                        <div className="flex space-x-4 pt-1">
-                            {socialLinks.map((social, index) => (
-                                <a key={index} href={social.href} target="_blank" rel="noopener noreferrer" aria-label={social['aria-label']} className="text-slate-400 hover:text-primary transition-colors">
-                                    <social.icon className="h-4 w-4" />
-                                </a>
-                            ))}
                         </div>
                     </div>
 

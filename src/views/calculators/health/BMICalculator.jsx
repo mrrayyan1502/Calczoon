@@ -1,5 +1,6 @@
 'use client';
 
+import { calculateBMI as calculateBMIEngine } from '@/lib/engines/health';
 import React, { useState } from 'react';
 import Seo from '@/components/Seo';
 import { Link } from 'react-router-dom';
@@ -26,45 +27,13 @@ const BMICalculator = () => {
 
   const calculateBMI = (e) => {
     e.preventDefault();
-    const weightNum = parseFloat(weight);
-    let heightM;
-
-    if (unit === 'metric') {
-      const heightCmNum = parseFloat(heightCm);
-      if (isNaN(weightNum) || isNaN(heightCmNum) || weightNum <= 0 || heightCmNum <= 0) {
-        toast({ title: "Invalid Input", description: "Please enter valid weight and height.", variant: "destructive" });
-        return;
-      }
-      heightM = heightCmNum / 100;
-    } else {
-      const ft = parseFloat(heightFt) || 0;
-      const inches = parseFloat(heightIn) || 0;
-      const totalInches = ft * 12 + inches;
-      if (isNaN(weightNum) || totalInches <= 0 || weightNum <= 0) {
-        toast({ title: "Invalid Input", description: "Please enter valid weight and height.", variant: "destructive" });
-        return;
-      }
-      heightM = totalInches * 0.0254;
+    const res = calculateBMIEngine({ weight, heightCm, heightFt, heightIn, unit });
+    if (res.error) {
+      toast({ title: "Invalid Input", description: res.error, variant: "destructive" });
+      return;
     }
 
-    const bmi = weightNum / (heightM * heightM);
-    let category, color;
-
-    if (bmi < 18.5) {
-      category = 'Underweight';
-      color = 'text-blue-400';
-    } else if (bmi >= 18.5 && bmi < 25) {
-      category = 'Normal weight';
-      color = 'text-emerald-400';
-    } else if (bmi >= 25 && bmi < 30) {
-      category = 'Overweight';
-      color = 'text-yellow-400';
-    } else {
-      category = 'Obesity';
-      color = 'text-red-400';
-    }
-    
-    const newResult = { bmi: bmi.toFixed(1), category, color };
+    const newResult = { bmi: res.bmiFormatted, category: res.category, color: res.color };
     setResult(newResult);
     saveCalculation({
         type: 'BMI',
@@ -147,7 +116,7 @@ const BMICalculator = () => {
           <div className="lg:col-span-2">
             <Card className="bg-slate-800/50 border-slate-700">
               <CardHeader>
-                <CardTitle>Enter Your Details</CardTitle>
+                <CardTitle as="h2">Enter Your Details</CardTitle>
               </CardHeader>
               <CardContent>
                 <form onSubmit={calculateBMI} className="space-y-6">

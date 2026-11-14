@@ -115,7 +115,8 @@ const SaveResultsForm = () => {
 };
 
 
-const TDEE_Results = ({ results }) => {
+const TDEE_Results = ({ results: propResults, result: propResult }) => {
+    const results = propResults || propResult;
     const { toast } = useToast();
 
     if (!results) {

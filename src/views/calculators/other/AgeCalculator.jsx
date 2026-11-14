@@ -1,5 +1,6 @@
 'use client';
 
+import { calculateAge as calculateAgeEngine } from '@/lib/engines/lifestyle';
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
@@ -22,68 +23,17 @@ const AgeCalculator = () => {
 
   const calculateAge = (e) => {
     e.preventDefault();
-    if (!birthDate) {
-      setResult({ error: "Please enter your birth date." });
+    const res = calculateAgeEngine({ birthDate, asOfDate });
+    if (res.error) {
+      setResult({ error: res.error });
       return;
     }
 
-    const bd = new Date(birthDate);
-    const ad = new Date(asOfDate);
-
-    if (isNaN(bd.getTime()) || isNaN(ad.getTime())) {
-      setResult({ error: "Invalid date format." });
-      return;
-    }
-
-    if (bd > ad) {
-      setResult({ error: "Birth date cannot be after the 'As of' reference date." });
-      return;
-    }
-
-    let years = ad.getFullYear() - bd.getFullYear();
-    let months = ad.getMonth() - bd.getMonth();
-    let days = ad.getDate() - bd.getDate();
-
-    if (days < 0) {
-      months--;
-      days += new Date(ad.getFullYear(), ad.getMonth(), 0).getDate();
-    }
-    if (months < 0) {
-      years--;
-      months += 12;
-    }
-
-    const utcBirth = Date.UTC(bd.getFullYear(), bd.getMonth(), bd.getDate());
-    const utcAsOf = Date.UTC(ad.getFullYear(), ad.getMonth(), ad.getDate());
-    const totalDays = Math.round((utcAsOf - utcBirth) / (1000 * 60 * 60 * 24));
-    const totalHours = totalDays * 24;
-    const estHeartbeats = Math.round(totalDays * 24 * 60 * 72); // ~72 bpm
-    const estBreaths = Math.round(totalDays * 24 * 60 * 16); // ~16 breaths/min
-
-    // Next birthday calculation
-    const currentYear = ad.getFullYear();
-    let nextBday = new Date(currentYear, bd.getMonth(), bd.getDate());
-    if (nextBday < ad) {
-      nextBday = new Date(currentYear + 1, bd.getMonth(), bd.getDate());
-    }
-    const daysToNextBday = Math.ceil((nextBday - ad) / (1000 * 60 * 60 * 24));
-
-    const newResult = {
-      years,
-      months,
-      days,
-      totalDays,
-      totalHours,
-      estHeartbeats,
-      estBreaths,
-      daysToNextBday
-    };
-    
-    setResult(newResult);
+    setResult(res);
     saveCalculation({
       type: 'Age',
       inputs: { birthDate, asOfDate },
-      result: { Age: `${years}y ${months}m ${days}d`, TotalDays: `${totalDays.toLocaleString()} days` }
+      result: { Age: `${res.years}y ${res.months}m ${res.days}d`, TotalDays: `${res.totalDays.toLocaleString()} days` }
     });
   };
   
@@ -157,7 +107,7 @@ const AgeCalculator = () => {
           <div className="lg:col-span-2">
             <Card className="bg-slate-800/40 backdrop-blur-md border-slate-700/60 shadow-xl rounded-2xl overflow-hidden">
               <CardHeader className="bg-slate-800/20 border-b border-slate-700/30">
-                <CardTitle className="text-white font-bold">Chronological Age Calculator</CardTitle>
+                <CardTitle as="h2" className="text-white font-bold">Chronological Age Calculator</CardTitle>
                 <CardDescription>Enter date of birth and reference date below</CardDescription>
               </CardHeader>
               <CardContent className="p-6">

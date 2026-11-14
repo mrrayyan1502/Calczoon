@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { Suspense } from 'react';
 import RelatedBlogs from '@/components/blog/RelatedBlogs';
@@ -15,7 +15,7 @@ const FinancialBlog = () => {
     "@type": "BlogPosting",
     "mainEntityOfPage": {
       "@type": "WebPage",
-      "@id": "https://calczoon.com/blog/top-financial-calculators-2025"
+      "@id": "https://calczoon.com/blog/top-financial-calculators-for-financial-planning"
     },
     "headline": "Top Financial Calculators You Should Be Using in 2025",
     "description": "Take control of your finances with Calczoon's essential financial calculators for budgeting, savings, investments, and loans. Make smarter financial decisions in 2025.",
@@ -32,7 +32,8 @@ const FinancialBlog = () => {
         "url": "https://calczoon.com/calczoon-logo.png"
       }
     },
-    "datePublished": "2023-10-31"
+    "datePublished": "2023-10-31",
+      "dateModified": "2026-11-14"
   };
 
   return (
@@ -40,7 +41,7 @@ const FinancialBlog = () => {
       <Seo
         title="Top Financial Calculators You Should Be Using in 2025"
         description="Take control of your finances with Calczoon's essential financial calculators for budgeting, savings, investments, and loans. Make smarter financial decisions in 2025."
-        canonicalUrl="/blog/top-financial-calculators-2025"
+        canonicalUrl="/blog/top-financial-calculators-for-financial-planning"
         schema={blogSchema}
       />
       <Suspense fallback={<div/>}>
@@ -79,7 +80,7 @@ const FinancialBlog = () => {
                     <p className="text-slate-300 mb-6">Understanding the true cost of borrowing is the first step toward responsible debt management. Our calculators demystify the numbers.</p>
                     <div className="space-y-4">
                         <p><strong className="text-white">Loan Calculator:</strong> Before committing to a personal or auto loan, use this tool to see your monthly payments and the total interest you'll pay over the life of the loan. <Link to="/financial/loan-calculator" className="text-primary hover:underline">Try it now</Link>.</p>
-                        <p><strong className="text-white">Mortgage Payoff Calculator:</strong> Discover how making extra payments can shave years off your mortgage and save you thousands in interest. A must-use for homeowners. <Link to="/financial/mortgage-payoff-calculator" className="text-primary hover:underline">Plan your payoff</Link>.</p>
+                        <p><strong className="text-white">Mortgage Calculator:</strong> Discover how making extra payments can shave years off your mortgage and save you thousands in interest. A must-use for homeowners. <Link to="/financial/mortgage-calculator" className="text-primary hover:underline">Plan your payoff</Link>.</p>
                     </div>
                 </section>
 
@@ -96,7 +97,7 @@ const FinancialBlog = () => {
                     <h2 className="text-3xl font-bold text-primary mb-4 flex items-center"><Shield className="mr-3" />Financial Health Check</h2>
                     <p className="text-slate-300 mb-6">Get a clear picture of your financial standing to qualify for loans and manage your budget effectively.</p>
                     <div className="space-y-4">
-                         <p><strong className="text-white">Debt-to-Income (DTI) Ratio Calculator:</strong> Lenders use this key metric to assess your borrowing risk. Know your DTI before you apply for a mortgage or large loan to improve your chances of approval. <Link to="/financial/debt-to-income-ratio-calculator" className="text-primary hover:underline">Check your DTI</Link>.</p>
+                         <p><strong className="text-white">Debt-to-Income (DTI) Ratio Calculator:</strong> Lenders use this key metric to assess your borrowing risk. Know your DTI before you apply for a mortgage or large loan to improve your chances of approval. <Link to="/financial/loan-calculator" className="text-primary hover:underline">Check your DTI</Link>.</p>
                     </div>
                 </section>
 

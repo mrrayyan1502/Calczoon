@@ -1,5 +1,6 @@
 'use client';
 
+import { calculateWaterIntake as calculateWaterIntakeEngine } from '@/lib/engines/health';
 import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
@@ -26,43 +27,21 @@ const WaterIntakeCalculator = () => {
     setError('');
     setResult(null);
 
-    const weightValue = parseFloat(weight);
-    if (isNaN(weightValue) || weightValue <= 0) {
-      setError('Please enter a valid positive weight.');
+    const res = calculateWaterIntakeEngine({
+      weight,
+      unit,
+      activityLevel,
+    });
+
+    if (res.error) {
+      setError(res.error);
       return;
     }
 
-    let weightInKg = weightValue;
-    if (unit === 'lbs') {
-      weightInKg = weightValue * 0.453592;
-    }
-
-    // Base calculation: 35ml per kg of body weight (Institute of Medicine standard guideline)
-    let baseIntake = weightInKg * 35;
-
-    // Adjust for physical activity expenditure
-    switch (activityLevel) {
-      case 'light':
-        baseIntake += 350; // ~12 oz
-        break;
-      case 'moderate':
-        baseIntake += 700; // ~24 oz
-        break;
-      case 'active':
-        baseIntake += 1050; // ~35 oz
-        break;
-      default: // sedentary
-        break;
-    }
-
-    const intakeLiters = (baseIntake / 1000).toFixed(2);
-    const intakeOunces = (baseIntake * 0.033814).toFixed(1);
-    const glassesEstimate = Math.round(baseIntake / 250); // standard 250 ml glass
-
     const newResult = {
-      liters: intakeLiters,
-      ounces: intakeOunces,
-      glasses: glassesEstimate,
+      liters: res.litersFormatted,
+      ounces: res.ounces,
+      glasses: res.glasses,
     };
     setResult(newResult);
     saveCalculation({
@@ -75,11 +54,11 @@ const WaterIntakeCalculator = () => {
   const faqItems = [
     {
       question: "Why is the traditional '8 glasses a day' rule outdated?",
-      answer: "The '8x8 rule' (eight 8-ounce glasses daily, ~1.9 liters) is a general rule of thumb from the 1940s that disregards individual differences. Fluid needs vary drastically based on body mass, muscle percentage, sweat rate, ambient climate, and activity. A 50 kg sedentary person and a 95 kg construction worker require vastly different amounts of water. The weight-based formula (30–35 ml/kg) provides a personalized, scientifically backed baseline."
+      answer: "The '8x8 rule' (eight 8-ounce glasses daily, ~1.9 liters) is a general rule of thumb from the 1940s that disregards individual differences. Fluid needs vary drastically based on body mass, muscle percentage, sweat rate, ambient climate, and activity. A 50 kg sedentary person and a 95 kg construction worker require vastly different amounts of water. The weight-based rule of thumb (30–35 ml/kg) provides a practical, individualized starting estimate, though daily fluid needs vary with climate, diet, and metabolism."
     },
     {
       question: "Does this calculation include water obtained from solid food?",
-      answer: "No, this calculator specifically estimates your recommended fluid intake from drinking water and hydrating beverages. According to the National Academy of Medicine (NAM), approximately 20% to 25% of your total daily water comes from food (particularly fruits, vegetables, soups, and yogurt). The remaining 75% to 80% must come directly from fluid consumption."
+      answer: "No, this calculator specifically estimates your recommended fluid intake from drinking water and hydrating beverages. According to the National Academies of Sciences, Engineering, and Medicine (NASEM, formerly NAM/IOM), approximately 20% to 25% of total daily water intake typically comes from moisture in food (such as fruits, vegetables, and soups). The remaining 75% to 80% is obtained from beverages. Note that NASEM sets general population Adequate Intake benchmarks (3.7 L/day for adult men, 2.7 L/day for adult women across all sources combined), rather than endorsing a single mathematical equation."
     },
     {
       question: "Do tea and coffee count towards my daily hydration goal?",
@@ -212,7 +191,7 @@ const WaterIntakeCalculator = () => {
           <aside className="lg:col-span-1 space-y-6">
             <Card className="bg-slate-800/50 border-slate-700">
               <CardHeader>
-                <CardTitle className="text-white text-lg flex items-center gap-2">
+                <CardTitle as="h2" className="text-white text-lg flex items-center gap-2">
                   <Activity className="w-5 h-5 text-cyan-400" /> Hydration Benchmarks
                 </CardTitle>
               </CardHeader>
@@ -260,18 +239,18 @@ const WaterIntakeCalculator = () => {
               Mathematical Formulas & Activity Multipliers
             </h2>
             <p>
-              Rather than using an arbitrary one-size-fits-all figure, our calculator employs the clinical standard adopted by sports medicine institutions and the National Academy of Medicine:
+              Rather than relying on a rigid one-size-fits-all figure, this calculator uses a widely recognized clinical dietetic estimation rule of thumb (35 ml per kg of body weight) to approximate baseline beverage needs, while referencing broader population hydration guidelines from the National Academies of Sciences, Engineering, and Medicine (NASEM):
             </p>
             <div className="grid md:grid-cols-2 gap-4 my-4">
               <div className="bg-slate-900/60 p-5 rounded-xl border border-slate-800 font-mono text-sm space-y-2">
-                <p className="text-cyan-400 font-bold uppercase tracking-wider text-xs">Metric Baseline Equation</p>
-                <p className="text-white text-base font-semibold">Water (ml) = Body Weight (kg) × 35 ml</p>
-                <p className="text-slate-400 text-xs">Baseline metabolic turnover for thermoregulation and renal clearance.</p>
+                <p className="text-cyan-400 font-bold uppercase tracking-wider text-xs">Metric Baseline Rule of Thumb</p>
+                <p className="text-white text-base font-semibold">Estimated Water (ml) = Body Weight (kg) × 35 ml</p>
+                <p className="text-slate-400 text-xs">A practical dietary estimation rule of thumb for baseline fluid turnover; individual needs vary.</p>
               </div>
               <div className="bg-slate-900/60 p-5 rounded-xl border border-slate-800 font-mono text-sm space-y-2">
-                <p className="text-sky-400 font-bold uppercase tracking-wider text-xs">Imperial Baseline Equation</p>
-                <p className="text-white text-base font-semibold">Water (fl oz) = Body Weight (lbs) × 0.54 fl oz</p>
-                <p className="text-slate-400 text-xs">Converts imperial body mass into fluid ounces of daily water.</p>
+                <p className="text-sky-400 font-bold uppercase tracking-wider text-xs">Imperial Baseline Rule of Thumb</p>
+                <p className="text-white text-base font-semibold">Estimated Water (fl oz) = Body Weight (lbs) × 0.54 fl oz</p>
+                <p className="text-slate-400 text-xs">Approximates baseline daily beverage intake in fluid ounces based on body mass.</p>
               </div>
             </div>
             <div className="bg-slate-900/40 p-5 rounded-xl border border-slate-800 space-y-3">
@@ -413,7 +392,7 @@ const WaterIntakeCalculator = () => {
           <div className="space-y-4">
             <h2 className="text-2xl md:text-3xl font-bold text-white">Daily Hydration Benchmark Table Across Body Weights &amp; Activity Levels</h2>
             <p className="text-sm text-slate-400">
-              The clinical hydration benchmark table below demonstrates recommended baseline daily fluid requirements across various body weights and exercise durations based on clinical guidelines from the National Academy of Medicine (NAM).
+              The hydration benchmark table below illustrates estimated baseline daily fluid requirements across various body weights and exercise durations based on the 35 ml/kg dietetic rule of thumb, presented alongside general population intake references from the National Academies of Sciences, Engineering, and Medicine (NASEM).
             </p>
             <div className="overflow-x-auto border border-slate-800 rounded-2xl shadow-xl">
               <table className="w-full text-left text-xs sm:text-sm border-collapse bg-slate-950">
@@ -457,7 +436,7 @@ const WaterIntakeCalculator = () => {
               Clinical References & Related Health Tools
             </h3>
             <ul className="text-xs text-slate-400 space-y-1.5">
-              <li>• Institute of Medicine (US) Dietary Reference Intakes for Water, Potassium, Sodium, Chloride, and Sulfate. National Academies Press (2005).</li>
+              <li>• National Academies of Sciences, Engineering, and Medicine / Institute of Medicine (US). <em>Dietary Reference Intakes for Water, Potassium, Sodium, Chloride, and Sulfate.</em> National Academies Press (2005). (Establishes population Adequate Intake benchmarks of 3.7 L/day for adult men and 2.7 L/day for adult women from all dietary sources combined; does not endorse a specific 35 ml/kg formula).</li>
               <li>• Sawka MN, et al. American College of Sports Medicine position stand: Exercise and fluid replacement. <em>Medicine & Science in Sports & Exercise</em>, 39(2):377-390 (2007).</li>
               <li>• Armstrong LE. Assessing hydration status: the elusive gold standard. <em>Journal of the American College of Nutrition</em>, 26(sup5):575S-584S (2007).</li>
             </ul>
@@ -474,7 +453,7 @@ const WaterIntakeCalculator = () => {
             </div>
           </div>
 
-          <Disclaimer text="The figures generated by this calculator are intended for educational and general wellness informational purposes only. Individuals with congestive heart failure, chronic kidney disease (CKD), or severe liver cirrhosis must consult their attending physician regarding strict clinical fluid restriction guidelines." />
+          <Disclaimer text="The figures generated by this calculator are intended for educational and general wellness informational purposes only. This tool provides an approximate estimation rule of thumb (35 ml/kg) and must not be interpreted as a personalized medical prescription or clinical fluid guideline. Individual hydration requirements vary significantly based on environmental heat, metabolic rate, sweat loss, and health status. Individuals with congestive heart failure, chronic kidney disease (CKD), or severe liver cirrhosis must consult their attending physician regarding strict clinical fluid restriction guidelines." />
         </section>
       </div>
     </>

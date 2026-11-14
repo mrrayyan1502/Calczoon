@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { Suspense } from 'react';
 import RelatedBlogs from '@/components/blog/RelatedBlogs';
@@ -14,7 +14,7 @@ const CompoundInterestBlog = () => {
     "@type": "BlogPosting",
     "mainEntityOfPage": {
       "@type": "WebPage",
-      "@id": "https://calczoon.com/blog/how-to-calculate-compound-interest"
+      "@id": "https://calczoon.com/blog/compound-interest-guide"
     },
     "headline": "How to Calculate Compound Interest Easily",
     "description": "Unlock the power of compound interest. This guide breaks down the formula and shows you how to project your investment growth with our free calculator.",
@@ -40,7 +40,7 @@ const CompoundInterestBlog = () => {
       <Seo
         title="How to Calculate Compound Interest Easily | Calczoon"
         description="Unlock the power of compound interest. This guide breaks down the formula and shows you how to project your investment growth with our free calculator."
-        canonicalUrl="/blog/how-to-calculate-compound-interest"
+        canonicalUrl="/blog/compound-interest-guide"
         schema={blogSchema}
       />
       <Suspense fallback={<div/>}>
@@ -78,7 +78,7 @@ const CompoundInterestBlog = () => {
 
                 <section>
                     <h2 className="text-2xl font-bold text-primary mb-4 flex items-center"><Brain className="mr-3" />What is Compound Interest?</h2>
-                    <p className="text-slate-300 mb-6">Compound interest is the interest you earn on both your initial investment (the principal) and the accumulated interest from previous periods. It's "interest on your interest," and it's what makes a sum of money grow at an accelerating rate over time. Unlike <Link to="/financial/simple-interest-calculator" className="text-primary hover:underline">simple interest</Link>, which is calculated only on the principal amount, compounding allows your earnings to generate their own earnings.</p>
+                    <p className="text-slate-300 mb-6">Compound interest is the interest you earn on both your initial investment (the principal) and the accumulated interest from previous periods. It's "interest on your interest," and it's what makes a sum of money grow at an accelerating rate over time. Unlike simple linear interest, which is calculated only on the principal amount, compounding allows your earnings to generate their own earnings over time. You can model this accelerating growth with our <Link to="/financial/compound-interest-calculator" className="text-primary hover:underline">Compound Interest Calculator</Link>.</p>
                 </section>
 
                 <section>

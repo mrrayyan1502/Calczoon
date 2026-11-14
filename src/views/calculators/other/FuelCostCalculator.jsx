@@ -1,5 +1,6 @@
 'use client';
 
+import { calculateFuelCost as calculateFuelCostEngine } from '@/lib/engines/lifestyle';
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
@@ -36,42 +37,25 @@ const FuelCostCalculator = () => {
 
   const calculateFuelCost = (e) => {
     e.preventDefault();
-    const d = parseFloat(distance);
-    const fe = parseFloat(fuelEfficiency);
-    const fp = parseFloat(fuelPrice);
-    const numPassengers = parseInt(passengers, 10) || 1;
+    const res = calculateFuelCostEngine({
+      distance,
+      fuelEfficiency,
+      fuelPrice,
+      passengers,
+      distanceUnit,
+      efficiencyUnit,
+    });
 
-    if (isNaN(d) || isNaN(fe) || isNaN(fp) || d <= 0 || fe <= 0 || fp <= 0 || numPassengers < 1) {
-      setResult({ error: "Please enter valid positive numbers for all fields." });
+    if (res.error) {
+      setResult({ error: res.error });
       return;
     }
 
-    let litersNeeded;
-    let distanceInKm = distanceUnit === 'miles' ? d * 1.60934 : d;
-    let efficiencyInLp100km;
-    
-    if (efficiencyUnit === 'mpg') {
-      efficiencyInLp100km = 235.215 / fe;
-    } else { // l/100km
-      efficiencyInLp100km = fe;
-    }
-
-    litersNeeded = (distanceInKm / 100) * efficiencyInLp100km;
-
-    let pricePerLiter = fp;
-    if (efficiencyUnit === 'mpg') { // price was entered per gallon
-      pricePerLiter = fp / 3.78541;
-    }
-
-    const totalCost = litersNeeded * pricePerLiter;
-    const costPerPerson = totalCost / numPassengers;
-    const gallonsNeeded = litersNeeded * 0.264172;
-    
     const newResult = {
-      totalCost: totalCost.toFixed(2),
-      costPerPerson: costPerPerson.toFixed(2),
-      fuelNeededLiters: litersNeeded.toFixed(2),
-      fuelNeededGallons: gallonsNeeded.toFixed(2),
+      totalCost: res.totalCostFormatted,
+      costPerPerson: res.costPerPersonFormatted,
+      fuelNeededLiters: res.fuelNeededLiters,
+      fuelNeededGallons: res.fuelNeededGallons,
     };
     
     setResult(newResult);
@@ -154,7 +138,7 @@ const FuelCostCalculator = () => {
           <div className="lg:col-span-2">
             <Card className="bg-slate-800/40 backdrop-blur-md border-slate-700/60 shadow-xl rounded-2xl overflow-hidden">
               <CardHeader className="bg-slate-800/20 border-b border-slate-700/30">
-                <CardTitle className="text-white">Trip Fuel & Gas Estimator</CardTitle>
+                <CardTitle as="h2" className="text-white">Trip Fuel & Gas Estimator</CardTitle>
                 <CardDescription>Enter travel distance, vehicle fuel economy, and gas station prices</CardDescription>
               </CardHeader>
               <CardContent className="p-6">
@@ -174,7 +158,7 @@ const FuelCostCalculator = () => {
                           className="bg-slate-900 border-slate-700 rounded-r-none text-white focus:ring-emerald-500"
                         />
                         <select
-                          value={distanceUnit}
+                          id="distanceUnit" aria-label="Distance unit" value={distanceUnit}
                           onChange={(e) => setDistanceUnit(e.target.value)}
                           className="p-2 bg-slate-800 border border-slate-700 rounded-r-xl text-white h-10 text-sm focus:outline-none"
                         >
@@ -198,7 +182,7 @@ const FuelCostCalculator = () => {
                           className="bg-slate-900 border-slate-700 rounded-r-none text-white focus:ring-emerald-500"
                         />
                         <select
-                          value={efficiencyUnit}
+                          id="efficiencyUnit" aria-label="Fuel efficiency unit" value={efficiencyUnit}
                           onChange={(e) => setEfficiencyUnit(e.target.value)}
                           className="p-2 bg-slate-800 border border-slate-700 rounded-r-xl text-white h-10 text-sm focus:outline-none"
                         >
@@ -214,7 +198,7 @@ const FuelCostCalculator = () => {
                       <Label htmlFor="fuelPrice" className="text-slate-300 font-medium">Gas / Petrol Price</Label>
                       <div className="flex items-center">
                         <select
-                          value={currency}
+                          id="currency" aria-label="Currency" value={currency}
                           onChange={(e) => setCurrency(e.target.value)}
                           className="p-2 bg-slate-800 border border-slate-700 rounded-l-xl text-white h-10 text-sm focus:outline-none"
                         >

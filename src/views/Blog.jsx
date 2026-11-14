@@ -1,93 +1,269 @@
-﻿'use client';
+'use client';
 
-import React from 'react';
+import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Card, CardContent } from '@/components/ui/card';
-import { ArrowRight, Dumbbell, HeartPulse, Target, BrainCircuit, Banknote, DollarSign, Calculator, Percent, Divide, Sigma, PiggyBank, TrendingUp, Sun, Moon, Calendar, GraduationCap, HardHat, Fuel } from 'lucide-react';
+import { 
+  ArrowRight, 
+  Dumbbell, 
+  HeartPulse, 
+  Target, 
+  BrainCircuit, 
+  Banknote, 
+  DollarSign, 
+  Calculator, 
+  Percent, 
+  Divide, 
+  Sigma, 
+  PiggyBank, 
+  TrendingUp, 
+  Calendar, 
+  Fuel, 
+  Flame, 
+  Droplet, 
+  Baby, 
+  Receipt, 
+  ShoppingBag, 
+  Briefcase, 
+  GraduationCap 
+} from 'lucide-react';
 import Seo from '@/components/Seo';
 
-const blogPosts = [
+const ALL_BLOG_POSTS = [
+  // Health & Fitness (8)
   {
-    title: 'How to Use a TDEE Calculator for Weight Loss',
-    link: '/blog/tdee-calculator-guide',
-    description: 'Calculate your TDEE to create a sustainable weight loss plan. Our guide breaks down the science.',
-    category: 'Health',
-    icon: <Dumbbell className="w-5 h-5" />,
-    imgSrc: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&q=85&fm=jpg&crop=entropy&cs=srgb"
+    slug: 'macro-calculator-guide',
+    title: 'A Comprehensive Guide to Using a Macro Calculator for Fitness Goals',
+    description: 'Learn how to calculate and balance your macronutrients (protein, carbs, fats) to optimize muscle gain, fat loss, and athletic performance.',
+    category: 'Health & Fitness',
+    icon: Target,
   },
   {
-    title: 'What Is BMI? A Guide to Using a BMI Calculator',
-    link: '/blog/bmi-calculator-guide',
-    description: 'Understand what Body Mass Index means for your health and how to use our free BMI calculator.',
-    category: 'Health',
-    icon: <HeartPulse className="w-5 h-5" />,
-    imgSrc: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&q=85&fm=jpg&crop=entropy&cs=srgb"
+    slug: 'understanding-bmi',
+    title: 'Understanding BMI: History, Science, and Health Implications',
+    description: 'Explore the origins of the Body Mass Index, clinical strengths, limitations, and how to accurately interpret your personal score.',
+    category: 'Health & Fitness',
+    icon: HeartPulse,
   },
   {
-    title: 'A Beginner\'s Guide to Using a Macro Calculator',
-    link: '/blog/macro-calculator-guide',
-    description: 'Discover how to use a macro calculator to set your protein, carb, and fat intake for your goals.',
-    category: 'Health',
-    icon: <Target className="w-5 h-5" />,
-    imgSrc: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-4.0.3&q=85&fm=jpg&crop=entropy&cs=srgb"
+    slug: 'tdee-calculator-guide',
+    title: 'How to Use a TDEE Calculator for Sustainable Weight Loss',
+    description: 'Demystify Total Daily Energy Expenditure. Learn how basal metabolic rate and activity levels determine your daily calorie requirements.',
+    category: 'Health & Fitness',
+    icon: Dumbbell,
+  },
+    {
+    slug: 'body-fat-percentage-guide',
+    title: 'What Is Body Fat Percentage and How Is It Measured?',
+    description: 'Compare the U.S. Navy circumference method with DEXA scans. Understand healthy body fat ranges for men and women.',
+    category: 'Health & Fitness',
+    icon: BrainCircuit,
   },
   {
-    title: 'Understanding Your Body Fat Percentage',
-    link: '/blog/body-fat-percentage-guide',
-    description: 'Learn why body fat percentage is a crucial health metric and how our calculator provides an accurate estimate.',
-    category: 'Health',
-    icon: <BrainCircuit className="w-5 h-5" />,
-    imgSrc: "https://images.unsplash.com/photo-1579758629938-03607ccdbaba?ixlib=rb-4.0.3&q=85&fm=jpg&crop=entropy&cs=srgb"
+    slug: 'calories-burned-guide',
+    title: 'How Many Calories Do You Really Burn During Exercise?',
+    description: 'Learn how MET values, body weight, and duration impact caloric burn during running, cycling, swimming, and weight lifting.',
+    category: 'Health & Fitness',
+    icon: Flame,
   },
   {
-    title: 'How to Save Thousands on Your Mortgage',
-    link: '/blog/mortgage-payoff-guide',
-    description: 'Discover strategies for paying off your mortgage faster. Our calculator shows how extra payments can save you thousands.',
-    category: 'Finance',
-    icon: <Banknote className="w-5 h-5" />,
-    imgSrc: "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?ixlib=rb-4.0.3&q=85&fm=jpg&crop=entropy&cs=srgb"
+    slug: 'water-intake-guide',
+    title: 'How Much Water Should You Drink Daily? Science-Backed Hydration',
+    description: 'Calculate optimal fluid intake based on body weight, climate, and exercise level for physical and cognitive health.',
+    category: 'Health & Fitness',
+    icon: Droplet,
   },
   {
-    title: 'A Guide to Calculating Loan Payments and Interest',
-    link: '/blog/loan-calculator-guide',
-    description: 'Before you borrow, understand the true cost. Our guide and calculator help you compare loan options.',
-    category: 'Finance',
-    icon: <DollarSign className="w-5 h-5" />,
-    imgSrc: "https://images.unsplash.com/photo-1579621970795-87facc2f976d?ixlib=rb-4.0.3&q=85&fm=jpg&crop=entropy&cs=srgb"
+    slug: 'pregnancy-health-guide',
+    title: 'Pregnancy Due Date & Trimester Milestones: Week-by-Week Guide',
+    description: 'Understand Naegele’s rule, conception calculations, and key developmental markers throughout the three trimesters.',
+    category: 'Health & Fitness',
+    icon: Baby,
+  },
+
+  // Financial (14)
+  {
+    slug: 'sip-calculator-guide',
+    title: 'How to Build Long-Term Wealth with a SIP Calculator',
+    description: 'Understand the power of compound interest and systematic investment plans (SIP). Discover how small monthly contributions grow exponentially.',
+    category: 'Financial',
+    icon: TrendingUp,
   },
   {
-    title: 'Mastering the Triangle Area Calculator',
-    link: '/blog/triangle-area-guide',
-    description: 'A comprehensive guide to calculating the area of any triangle, with formulas and practical examples.',
-    category: 'Math',
-    icon: <Calculator className="w-5 h-5" />,
-    imgSrc: "https://images.unsplash.com/photo-1541873676-a18131494184?ixlib=rb-4.0.3&q=85&fm=jpg&crop=entropy&cs=srgb"
+    slug: 'financial-wellness-guide',
+    title: 'Mastering Personal Finance: Essential Calculators for Budgeting',
+    description: 'A step-by-step roadmap to achieving financial freedom, managing debt-to-income ratios, and building an automated savings strategy.',
+    category: 'Financial',
+    icon: DollarSign,
   },
   {
-    title: 'The Ultimate Guide to Percentage Calculations',
-    link: '/blog/percentage-calculator-guide',
-    description: 'From discounts to data analysis, master percentages with our easy-to-use calculator and guide.',
-    category: 'Math',
-    icon: <Percent className="w-5 h-5" />,
-    imgSrc: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&q=85&fm=jpg&crop=entropy&cs=srgb"
+    slug: 'top-financial-calculators-for-financial-planning',
+    title: 'Top Financial Calculators Every Modern Saver Needs in 2026',
+    description: 'Discover the top financial calculation tools that simplify loan amortizations, retirement projections, and investment returns.',
+    category: 'Financial',
+    icon: Banknote,
   },
   {
-    title: 'Simplify Your Life with the Fraction Calculator',
-    link: '/blog/fraction-calculator-guide',
-    description: 'Add, subtract, multiply, and divide fractions effortlessly. This guide makes fraction math simple.',
-    category: 'Math',
-    icon: <Divide className="w-5 h-5" />,
-    imgSrc: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?ixlib=rb-4.0.3&q=85&fm=jpg&crop=entropy&cs=srgb"
-  }
+    slug: 'loan-calculator-guide',
+    title: 'How a Loan EMI Calculator Saves You Thousands on Interest',
+    description: 'Uncover amortization schedules, prepayments, and loan terms to minimize total borrowing costs on personal and car loans.',
+    category: 'Financial',
+    icon: DollarSign,
+  },
+  {
+    slug: 'compound-interest-guide',
+    title: 'The Magic of Compound Interest: Grow Your Savings Faster',
+    description: 'Learn Albert Einstein’s eighth wonder of the world. Real-world compounding formulas and wealth accumulation strategies.',
+    category: 'Financial',
+    icon: TrendingUp,
+  },
+  {
+    slug: 'mortgage-payoff-guide',
+    title: 'How Extra Mortgage Payments Can Cut Years Off Your Home Loan',
+    description: 'See how bi-weekly payments and small principal additions dramatically reduce lifetime interest payments on your home loan.',
+    category: 'Financial',
+    icon: Banknote,
+  },
+  {
+    slug: 'savings-goal-guide',
+    title: 'How to Calculate and Achieve Your Personal Savings Goals',
+    description: 'Calculate how much to save monthly for emergency funds, down payments, or dream vacations using compound growth.',
+    category: 'Financial',
+    icon: PiggyBank,
+  },
+  {
+    slug: 'retirement-planning-guide',
+    title: 'Retirement Planning Guide: How Much Do You Need to Retire comfortably?',
+    description: 'Use the 4% rule, projected living expenses, and inflation assumptions to build a foolproof retirement nest egg.',
+    category: 'Financial',
+    icon: PiggyBank,
+  },
+  {
+    slug: 'freelancer-tax-guide',
+    title: 'Freelancer and Self-Employment Tax Guide: Estimating Your Liability',
+    description: 'Understand self-employment tax, deductible expenses, quarterly estimated payments, and net profit calculations.',
+    category: 'Financial',
+    icon: Receipt,
+  },
+  {
+    slug: 'debt-to-income-guide',
+    title: 'Understanding Debt-to-Income Ratio (DTI) for Mortgages and Loans',
+    description: 'Learn why lenders evaluate front-end and back-end DTI ratios and actionable steps to lower your score before applying.',
+    category: 'Financial',
+    icon: DollarSign,
+  },
+  {
+    slug: 'crypto-profit-guide',
+    title: 'How to Calculate Cryptocurrency Profit, Loss, and Capital Gains',
+    description: 'Calculate return on investment, realized gains, cost basis, and trading fees for Bitcoin, Ethereum, and altcoins.',
+    category: 'Financial',
+    icon: TrendingUp,
+  },
+  {
+    slug: 'vat-tax-guide',
+    title: 'Understanding Value-Added Tax (VAT): Domestic and International Rates',
+    description: 'Calculate gross price, net price, and input tax credits across UK, European, and international tax frameworks.',
+    category: 'Financial',
+    icon: Receipt,
+  },
+  {
+    slug: 'investment-roi-guide-advanced',
+    title: 'Advanced Investment Analysis: ROI, IRR, and NPV Explained',
+    description: 'Deep dive into financial valuation metrics for entrepreneurs, real estate investors, and portfolio managers.',
+    category: 'Financial',
+    icon: TrendingUp,
+  },
+  {
+    slug: 'salary-negotiation-guide',
+    title: 'Salary Negotiation Guide: Converting Hourly, Monthly, and Annual Pay',
+    description: 'Evaluate total compensation, benefits packages, bonus structures, and cost-of-living adjustments when negotiating.',
+    category: 'Financial',
+    icon: Briefcase,
+  },
+
+  // Math & Science (5)
+  {
+    slug: 'simplifying-complex-math',
+    title: 'Simplifying Complex Math: Everyday Applications of Algebra & Geometry',
+    description: 'Make numbers intuitive. From percentages and fractions to trigonometry, explore how online math solvers save time.',
+    category: 'Math & Science',
+    icon: Calculator,
+  },
+  {
+    slug: 'triangle-area-guide',
+    title: 'How to Calculate the Area of Any Triangle with Step-by-Step Proofs',
+    description: 'Master Heron’s formula, base and height calculations, and equilateral triangle geometry with clear examples.',
+    category: 'Math & Science',
+    icon: Calculator,
+  },
+  {
+    slug: 'percentage-calculator-guide',
+    title: 'Everyday Percentage Calculations: Discounts, Increases, and Changes',
+    description: 'Quick mental math tricks and formulas to calculate percentage increase, decrease, discounts, and sales tax effortlessly.',
+    category: 'Math & Science',
+    icon: Percent,
+  },
+  {
+    slug: 'fraction-calculator-guide',
+    title: 'Adding, Subtracting, Multiplying, and Dividing Fractions Explained',
+    description: 'A friendly guide to common denominators, improper fractions, and mixed numbers with step-by-step solutions.',
+    category: 'Math & Science',
+    icon: Divide,
+  },
+  {
+    slug: 'statistics-calculator-guide',
+    title: 'Understanding Statistics: Mean, Median, Mode, Variance, and Deviation',
+    description: 'Master core statistical metrics for data analysis, research studies, and academic coursework with interactive examples.',
+    category: 'Math & Science',
+    icon: Sigma,
+  },
+
+  // Lifestyle & Everyday (3)
+  {
+    slug: 'age-calculator-guide',
+    title: 'Calculating Exact Age in Years, Months, Days, and Hours',
+    description: 'Discover the calendrical mathematics of leap years, planetary rotations, and calculating precise age milestones.',
+    category: 'Lifestyle',
+    icon: Calendar,
+  },
+  {
+    slug: 'fuel-cost-guide',
+    title: 'How to Calculate Fuel Costs for Road Trips and Daily Commutes',
+    description: 'Calculate fuel consumption based on distance, vehicle MPG, and current gas prices to budget road trips effectively.',
+    category: 'Lifestyle',
+    icon: Fuel,
+  },
+  {
+    slug: 'discount-shopping-guide',
+    title: 'Smart Shopping: How to Calculate Stacked Discounts and Real Savings',
+    description: 'Master combined percentage sales, coupon codes, and clearance markdowns to determine real savings before checkout.',
+    category: 'Lifestyle',
+    icon: ShoppingBag,
+  },
+];
+
+const CATEGORIES = [
+  'All',
+  'Financial',
+  'Health & Fitness',
+  'Math & Science',
+  'Lifestyle'
 ];
 
 const Blog = () => {
+  const [selectedCategory, setSelectedCategory] = useState('All');
+
+  const filteredPosts = useMemo(() => {
+    if (selectedCategory === 'All') return ALL_BLOG_POSTS;
+    return ALL_BLOG_POSTS.filter((post) => post.category === selectedCategory);
+  }, [selectedCategory]);
+
   return (
     <>
       <Seo
-        title="Blog - Tips, Guides & Insights | Calczoon"
-        description="Explore the Calczoon Blog for expert insights, practical guides, and tips on using our free online calculators to manage your finances, health, and more."
+        title="Blog - Tips, Guides & Insights | CalcZoon"
+        description="Explore the CalcZoon Blog for expert insights, practical mathematical guides, and tips on using our free online calculators to manage finances, health, and everyday calculations."
         canonicalUrl="/blog"
       />
       <div className="container mx-auto px-4 py-12">
@@ -95,43 +271,82 @@ const Blog = () => {
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="text-center mb-16"
+          className="text-center mb-12"
         >
           <h1 className="text-4xl md:text-5xl font-extrabold text-white mb-4">The CalcZoon Blog</h1>
           <p className="text-lg text-slate-300 max-w-3xl mx-auto">
-            Practical guides, financial tips, and health insights to help you make sense of the numbers and improve your daily life.
+            Practical mathematical guides, financial formulas, and evidence-based health insights to help you make informed decisions.
           </p>
         </motion.div>
+
+        {/* Category Filter Tabs */}
+        <div className="flex flex-wrap items-center justify-center gap-2 mb-10">
+          {CATEGORIES.map((cat) => {
+            const count = cat === 'All' 
+              ? ALL_BLOG_POSTS.length 
+              : ALL_BLOG_POSTS.filter((p) => p.category === cat).length;
+            const isActive = selectedCategory === cat;
+            return (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setSelectedCategory(cat)}
+                className={`px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-200 ${
+                  isActive
+                    ? 'bg-primary text-slate-950 shadow-md shadow-primary/20 scale-105'
+                    : 'bg-slate-800/80 text-slate-300 hover:bg-slate-700 hover:text-white border border-slate-700/60'
+                }`}
+              >
+                {cat} ({count})
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Articles Count Status */}
+        <div className="text-slate-400 text-sm text-center mb-8">
+          Showing {filteredPosts.length} of {ALL_BLOG_POSTS.length} educational guides
+        </div>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {blogPosts.map((post, index) => (
-            <motion.div
-              key={post.link}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.5, delay: index * 0.05 }}
-            >
-              <Link to={post.link} className="block h-full group">
-                <Card className="bg-slate-800/40 border-slate-700/50 h-full overflow-hidden hover:border-primary/50 transition-all duration-300 flex flex-col">
-                  <div className="aspect-video overflow-hidden">
-                    <img src={post.imgSrc} alt={post.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"  width="800" height="400" loading="lazy" />
-                  </div>
-                  <CardContent className="p-6 flex flex-col flex-grow">
-                    <div className="flex items-center text-sm text-primary mb-2">
-                        {post.icon}
-                        <span className="ml-2 font-semibold">{post.category}</span>
-                    </div>
-                    <h2 className="text-xl font-bold text-white mb-3 flex-grow">{post.title}</h2>
-                    <p className="text-slate-300 mb-4 text-sm">{post.description}</p>
-                    <div className="font-semibold text-primary flex items-center mt-auto group-hover:translate-x-1 transition-transform">
-                      Read Article <ArrowRight className="ml-2 h-4 w-4" />
-                    </div>
-                  </CardContent>
-                </Card>
-              </Link>
-            </motion.div>
-          ))}
+        {/* Articles Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <AnimatePresence mode="popLayout">
+            {filteredPosts.map((post, index) => {
+              const Icon = post.icon;
+              return (
+                <motion.div
+                  key={post.slug}
+                  layout
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.95 }}
+                  transition={{ duration: 0.25, delay: index * 0.02 }}
+                >
+                  <Link to={`/blog/${post.slug}`} className="block h-full group">
+                    <Card className="bg-slate-800/40 border-slate-700/60 h-full overflow-hidden hover:border-primary/50 hover:bg-slate-800/70 transition-all duration-300 flex flex-col">
+                      <CardContent className="p-6 flex flex-col flex-grow">
+                        <div className="flex items-center justify-between text-xs text-primary mb-3">
+                          <div className="flex items-center font-semibold bg-primary/10 px-2.5 py-1 rounded-md">
+                            <Icon className="w-3.5 h-3.5 mr-1.5" />
+                            <span>{post.category}</span>
+                          </div>
+                        </div>
+                        <h2 className="text-xl font-bold text-white mb-3 group-hover:text-primary transition-colors line-clamp-2">
+                          {post.title}
+                        </h2>
+                        <p className="text-slate-300 mb-6 text-sm line-clamp-3 leading-relaxed">
+                          {post.description}
+                        </p>
+                        <div className="font-semibold text-primary text-sm flex items-center mt-auto pt-4 border-t border-slate-700/50 group-hover:translate-x-1 transition-transform">
+                          Read Guide <ArrowRight className="ml-2 h-4 w-4" />
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </Link>
+                </motion.div>
+              );
+            })}
+          </AnimatePresence>
         </div>
       </div>
     </>

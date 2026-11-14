@@ -1,5 +1,6 @@
 'use client';
 
+import { calculateTriangleArea as calculateTriangleAreaEngine } from '@/lib/engines/math';
 import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
@@ -37,56 +38,43 @@ const TriangleCalculator = () => {
 
   const calculateWithBaseHeight = (e) => {
     e.preventDefault();
-    const b = parseFloat(base);
-    const h = parseFloat(height);
-    if (isNaN(b) || isNaN(h) || b <= 0 || h <= 0) {
-      setResult({ error: "Please enter valid positive numbers for base and height." });
+    const res = calculateTriangleAreaEngine({ base, height });
+    if (res.error) {
+      setResult({ error: res.error });
       return;
     }
-    const area = 0.5 * b * h;
     const newResult = {
-      area: area.toLocaleString(undefined, { maximumFractionDigits: 4 }),
-      inputs: { base: b, height: h },
+      area: res.areaFormatted,
+      inputs: { base: parseFloat(base), height: parseFloat(height) },
       type: 'baseHeight'
     };
     setResult(newResult);
     saveCalculation({
       type: 'Triangle Area (Base/Height)',
-      inputs: { Base: b, Height: h },
+      inputs: { Base: base, Height: height },
       result: { Area: `${newResult.area} sq units` }
     });
   };
 
   const calculateWithSides = (e) => {
     e.preventDefault();
-    const a = parseFloat(sideA);
-    const b = parseFloat(sideB);
-    const c = parseFloat(sideC);
-    if (isNaN(a) || isNaN(b) || isNaN(c) || a <= 0 || b <= 0 || c <= 0) {
-      setResult({ error: "Please enter valid positive numbers for all three sides." });
+    const res = calculateTriangleAreaEngine({ sideA, sideB, sideC });
+    if (res.error) {
+      setResult({ error: res.error });
       return;
     }
-    // Triangle Inequality Theorem
-    if (a + b <= c || a + c <= b || b + c <= a) {
-      setResult({ error: "Violation of Triangle Inequality Theorem: The sum of any two sides must strictly exceed the third side (a + b > c). These lengths cannot enclose a triangle." });
-      return;
-    }
-    const s = (a + b + c) / 2; // Semi-perimeter
-    const area = Math.sqrt(s * (s - a) * (s - b) * (s - c));
-    const perimeter = a + b + c;
-
     const newResult = {
-      area: area.toLocaleString(undefined, { maximumFractionDigits: 4 }),
-      s: s.toFixed(3),
-      perimeter: perimeter.toFixed(2),
-      inputs: { a, b, c },
+      area: res.areaFormatted,
+      s: res.s,
+      perimeter: res.perimeterFormatted,
+      inputs: { a: parseFloat(sideA), b: parseFloat(sideB), c: parseFloat(sideC) },
       type: 'heron'
     };
     setResult(newResult);
     saveCalculation({
       type: "Triangle Area (Heron's SSS)",
-      inputs: { 'Side A': a, 'Side B': b, 'Side C': c },
-      result: { Area: `${newResult.area} sq units`, Perimeter: `${perimeter} units` }
+      inputs: { 'Side A': sideA, 'Side B': sideB, 'Side C': sideC },
+      result: { Area: `${newResult.area} sq units`, Perimeter: `${res.perimeterFormatted} units` }
     });
   };
 
@@ -140,7 +128,7 @@ const TriangleCalculator = () => {
           <div className="lg:col-span-2">
             <Card className="bg-slate-800/50 border-slate-700">
               <CardHeader className="text-center">
-                <CardTitle className="text-white text-xl">Select Calculation Method</CardTitle>
+                <CardTitle as="h2" className="text-white text-xl">Select Calculation Method</CardTitle>
                 <CardDescription className="text-slate-300">
                   Choose between standard Base & Height or 3 Sides (Heron's Formula).
                 </CardDescription>

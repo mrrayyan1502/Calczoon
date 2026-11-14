@@ -24,7 +24,36 @@ const nextConfig = {
   },
   async redirects() {
     return [
-      // 17 Removed Calculators -> Redirect to Category or Best Alternative
+      // 25 Active Calculators -> Permanent 301 Redirect from Root to Category Canonical
+      { source: '/bmi-calculator', destination: '/health/bmi-calculator', permanent: true },
+      { source: '/tdee-calculator', destination: '/health/tdee-calculator', permanent: true },
+      { source: '/macro-calculator', destination: '/health/macro-calculator', permanent: true },
+      { source: '/body-fat-calculator', destination: '/health/body-fat-calculator', permanent: true },
+      { source: '/calories-burned-calculator', destination: '/health/calories-burned-calculator', permanent: true },
+      { source: '/water-intake-calculator', destination: '/health/water-intake-calculator', permanent: true },
+      { source: '/pregnancy-due-date-calculator', destination: '/health/pregnancy-due-date-calculator', permanent: true },
+      { source: '/mortgage-calculator', destination: '/financial/mortgage-calculator', permanent: true },
+      { source: '/loan-calculator', destination: '/financial/loan-calculator', permanent: true },
+      { source: '/compound-interest-calculator', destination: '/financial/compound-interest-calculator', permanent: true },
+      { source: '/currency-converter', destination: '/financial/currency-converter', permanent: true },
+      { source: '/savings-calculator', destination: '/financial/savings-calculator', permanent: true },
+      { source: '/retirement-calculator', destination: '/financial/retirement-calculator', permanent: true },
+      { source: '/sip-calculator', destination: '/financial/sip-calculator', permanent: true },
+      { source: '/percentage-calculator', destination: '/math/percentage-calculator', permanent: true },
+      { source: '/fraction-calculator', destination: '/math/fraction-calculator', permanent: true },
+      { source: '/scientific-calculator', destination: '/math/scientific-calculator', permanent: true },
+      { source: '/triangle-calculator', destination: '/math/triangle-calculator', permanent: true },
+      { source: '/statistics-calculator', destination: '/math/statistics-calculator', permanent: true },
+      { source: '/age-calculator', destination: '/lifestyle/age-calculator', permanent: true },
+      { source: '/discount-calculator', destination: '/lifestyle/discount-calculator', permanent: true },
+      { source: '/tip-calculator', destination: '/lifestyle/tip-calculator', permanent: true },
+      { source: '/date-calculator', destination: '/lifestyle/date-calculator', permanent: true },
+      { source: '/unit-converter', destination: '/lifestyle/unit-converter', permanent: true },
+      { source: '/fuel-cost-calculator', destination: '/lifestyle/fuel-cost-calculator', permanent: true },
+      // Duplicate Directory Consolidation
+      { source: '/tools', destination: '/calculators', permanent: true },
+
+      // 16 Removed Calculators -> Redirect to Category or Best Alternative
       {
         source: '/auto-loan-calculator',
         destination: '/financial/loan-calculator',
@@ -133,16 +162,6 @@ const nextConfig = {
       {
         source: '/health/weight-loss-calculator',
         destination: '/health/tdee-calculator',
-        permanent: true,
-      },
-      {
-        source: '/pregnancy-due-date-calculator',
-        destination: '/health-fitness-calculators',
-        permanent: true,
-      },
-      {
-        source: '/health/pregnancy-due-date-calculator',
-        destination: '/health-fitness-calculators',
         permanent: true,
       },
       {
@@ -330,7 +349,12 @@ const nextConfig = {
       },
       {
         source: '/blog/what-is-bmi',
-        destination: '/blog/bmi-calculator-guide',
+        destination: '/blog/understanding-bmi',
+        permanent: true,
+      },
+      {
+        source: '/blog/bmi-calculator-guide',
+        destination: '/blog/understanding-bmi',
         permanent: true,
       },
       {

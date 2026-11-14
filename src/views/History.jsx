@@ -88,7 +88,7 @@ const History = () => {
                 <h3 className="mt-2 text-xl font-semibold text-slate-200">No History Yet</h3>
                 <p className="mt-1 text-sm text-slate-300">Your recent calculations will appear here after you use a tool.</p>
                 <Button asChild className="mt-6">
-                  <Link to="/tools">Explore Calculators</Link>
+                  <Link to="/calculators">Explore Calculators</Link>
                 </Button>
               </div>
             )}

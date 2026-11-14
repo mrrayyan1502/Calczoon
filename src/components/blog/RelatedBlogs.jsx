@@ -14,16 +14,15 @@ const allBlogs = [
   { path: '/blog/top-financial-calculators-for-financial-planning', title: 'Top Financial Calculators', category: 'financial', icon: TrendingUp },
   { path: '/blog/mortgage-payoff-guide', title: 'Mortgage Payoff Guide', category: 'financial', icon: TrendingUp },
   { path: '/blog/savings-goal-guide', title: 'How to Reach Savings Goals', category: 'financial', icon: TrendingUp },
-  { path: '/blog/investment-roi-guide', title: 'Understanding ROI', category: 'financial', icon: TrendingUp },
+  { path: '/blog/retirement-planning-guide', title: 'Retirement Planning Guide', category: 'financial', icon: TrendingUp },
   
   // Health
   { path: '/blog/understanding-bmi', title: 'Understanding BMI', category: 'health', icon: HeartPulse },
-  { path: '/blog/bmi-calculator-guide', title: 'BMI Calculator Guide', category: 'health', icon: HeartPulse },
   { path: '/blog/macro-calculator-guide', title: 'Macro Calculator Guide', category: 'health', icon: HeartPulse },
   { path: '/blog/tdee-calculator-guide', title: 'TDEE & Metabolism Guide', category: 'health', icon: HeartPulse },
   { path: '/blog/body-fat-percentage-guide', title: 'Body Fat Percentage Guide', category: 'health', icon: HeartPulse },
   { path: '/blog/calories-burned-guide', title: 'Calories Burned Guide', category: 'health', icon: HeartPulse },
-  { path: '/blog/sleep-cycle-guide', title: 'Sleep Cycle & Health', category: 'health', icon: HeartPulse },
+  { path: '/blog/water-intake-guide', title: 'Daily Water Intake Guide', category: 'health', icon: HeartPulse },
   
   // Math
   { path: '/blog/simplifying-complex-math', title: 'Simplifying Complex Math', category: 'math', icon: Calculator },
@@ -34,8 +33,7 @@ const allBlogs = [
   
   // Lifestyle / Other
   { path: '/blog/age-calculator-guide', title: 'Age & Time Guide', category: 'lifestyle', icon: GraduationCap },
-  { path: '/blog/gpa-calculator-guide', title: 'GPA & Academic Success', category: 'lifestyle', icon: GraduationCap },
-  { path: '/blog/concrete-calculator-guide', title: 'Concrete Volume Guide', category: 'lifestyle', icon: BookOpen },
+  { path: '/blog/discount-shopping-guide', title: 'Smart Shopping & Discounts', category: 'lifestyle', icon: BookOpen },
   { path: '/blog/fuel-cost-guide', title: 'Fuel Efficiency & Costs', category: 'lifestyle', icon: BookOpen },
 ];
 

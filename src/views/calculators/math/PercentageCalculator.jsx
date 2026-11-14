@@ -1,5 +1,6 @@
 'use client';
 
+import { calculatePercentage as calculatePercentageEngine } from '@/lib/engines/math';
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
@@ -36,34 +37,28 @@ const PercentageCalculator = () => {
 
   const calculate1 = (e) => {
     e.preventDefault();
-    const percent = parseFloat(p1);
-    const value = parseFloat(x1);
-    if (!isNaN(percent) && !isNaN(value)) {
-      const res = (percent / 100) * value;
-      setResult1(res.toFixed(2));
-      saveCalculation({ type: 'Percentage', inputs: { p1, x1 }, result: { Result: res.toFixed(2) } });
+    const res = calculatePercentageEngine('p_of_x', { p: p1, x: x1 });
+    if (!res.error) {
+      setResult1(res.resultFormatted);
+      saveCalculation({ type: 'Percentage', inputs: { p1, x1 }, result: { Result: res.resultFormatted } });
     }
   };
   
   const calculate2 = (e) => {
     e.preventDefault();
-    const valX = parseFloat(x2);
-    const valY = parseFloat(y2);
-    if (!isNaN(valX) && !isNaN(valY) && valY !== 0) {
-      const res = (valX / valY) * 100;
-      setResult2(res.toFixed(2));
-      saveCalculation({ type: 'Percentage', inputs: { x2, y2 }, result: { Result: `${res.toFixed(2)}%` } });
+    const res = calculatePercentageEngine('x_is_what_percent_of_y', { x: x2, y: y2 });
+    if (!res.error) {
+      setResult2(res.resultFormatted);
+      saveCalculation({ type: 'Percentage', inputs: { x2, y2 }, result: { Result: `${res.resultFormatted}%` } });
     }
   };
 
   const calculate3 = (e) => {
     e.preventDefault();
-    const valX = parseFloat(x3);
-    const valY = parseFloat(y3);
-    if (!isNaN(valX) && !isNaN(valY) && valX !== 0) {
-      const res = ((valY - valX) / valX) * 100;
-      setResult3(res.toFixed(2));
-      saveCalculation({ type: 'Percentage Change', inputs: { x3, y3 }, result: { Result: `${res.toFixed(2)}%` } });
+    const res = calculatePercentageEngine('percentage_change', { x: x3, y: y3 });
+    if (!res.error) {
+      setResult3(res.resultFormatted);
+      saveCalculation({ type: 'Percentage Change', inputs: { x3, y3 }, result: { Result: `${res.resultFormatted}%` } });
     }
   };
 
@@ -123,7 +118,7 @@ const PercentageCalculator = () => {
           <div className="lg:col-span-2">
             <Card className="bg-slate-800/40 backdrop-blur-md border-slate-700/60 shadow-xl rounded-2xl overflow-hidden">
               <CardHeader className="bg-slate-800/20 border-b border-slate-700/30">
-                <CardTitle className="text-white">Percentage Calculations</CardTitle>
+                <CardTitle as="h2" className="text-white">Percentage Calculations</CardTitle>
                 <CardDescription>Select conversion mode using the tabs below</CardDescription>
               </CardHeader>
               <CardContent className="p-6">
@@ -137,9 +132,9 @@ const PercentageCalculator = () => {
                   <TabsContent value="p_of_x" className="pt-6">
                     <form onSubmit={calculate1} className="space-y-6">
                       <div className="flex items-center gap-4 bg-slate-900/30 p-4 rounded-xl border border-slate-700/40">
-                        <Input type="number" step="any" value={p1} onChange={(e) => setP1(e.target.value)} placeholder="20" required className="bg-slate-900 border-slate-700 rounded-xl" />
-                        <Label className="whitespace-nowrap text-slate-300 font-medium">% of</Label>
-                        <Input type="number" step="any" value={x1} onChange={(e) => setX1(e.target.value)} placeholder="150" required className="bg-slate-900 border-slate-700 rounded-xl" />
+                        <Input id="percentageVal" aria-label="Percentage value" type="number" step="any" value={p1} onChange={(e) => setP1(e.target.value)} placeholder="20" required className="bg-slate-900 border-slate-700 rounded-xl" />
+                        <Label htmlFor="baseVal" className="whitespace-nowrap text-slate-300 font-medium">% of</Label>
+                        <Input id="baseVal" aria-label="Base value" type="number" step="any" value={x1} onChange={(e) => setX1(e.target.value)} placeholder="150" required className="bg-slate-900 border-slate-700 rounded-xl" />
                       </div>
                       <Button type="submit" className="w-full bg-gradient-to-r from-emerald-500 to-sky-500 hover:from-emerald-600 hover:to-sky-600 text-white font-bold py-3 rounded-xl shadow-lg transition-all duration-300">
                         Calculate Percentage
@@ -162,9 +157,9 @@ const PercentageCalculator = () => {
                   <TabsContent value="x_is_what_p_of_y" className="pt-6">
                     <form onSubmit={calculate2} className="space-y-6">
                       <div className="flex items-center gap-4 bg-slate-900/30 p-4 rounded-xl border border-slate-700/40">
-                        <Input type="number" step="any" value={x2} onChange={(e) => setX2(e.target.value)} placeholder="30" required className="bg-slate-900 border-slate-700 rounded-xl" />
-                        <Label className="whitespace-nowrap text-slate-300 font-medium">is what % of</Label>
-                        <Input type="number" step="any" value={y2} onChange={(e) => setY2(e.target.value)} placeholder="150" required className="bg-slate-900 border-slate-700 rounded-xl" />
+                        <Input id="partVal" aria-label="Part value" type="number" step="any" value={x2} onChange={(e) => setX2(e.target.value)} placeholder="30" required className="bg-slate-900 border-slate-700 rounded-xl" />
+                        <Label htmlFor="wholeVal" className="whitespace-nowrap text-slate-300 font-medium">is what % of</Label>
+                        <Input id="wholeVal" aria-label="Whole value" type="number" step="any" value={y2} onChange={(e) => setY2(e.target.value)} placeholder="150" required className="bg-slate-900 border-slate-700 rounded-xl" />
                       </div>
                       <Button type="submit" className="w-full bg-gradient-to-r from-emerald-500 to-sky-500 hover:from-emerald-600 hover:to-sky-600 text-white font-bold py-3 rounded-xl shadow-lg transition-all duration-300">
                         Calculate Percentage
@@ -187,10 +182,10 @@ const PercentageCalculator = () => {
                   <TabsContent value="change" className="pt-6">
                     <form onSubmit={calculate3} className="space-y-6">
                       <div className="flex items-center gap-4 bg-slate-900/30 p-4 rounded-xl border border-slate-700/40">
-                        <Label className="whitespace-nowrap text-slate-300 font-medium">From</Label>
-                        <Input type="number" step="any" value={x3} onChange={(e) => setX3(e.target.value)} placeholder="150" required className="bg-slate-900 border-slate-700 rounded-xl" />
-                        <Label className="whitespace-nowrap text-slate-300 font-medium">to</Label>
-                        <Input type="number" step="any" value={y3} onChange={(e) => setY3(e.target.value)} placeholder="180" required className="bg-slate-900 border-slate-700 rounded-xl" />
+                        <Label htmlFor="fromVal" className="whitespace-nowrap text-slate-300 font-medium">From</Label>
+                        <Input id="fromVal" aria-label="Initial value" type="number" step="any" value={x3} onChange={(e) => setX3(e.target.value)} placeholder="150" required className="bg-slate-900 border-slate-700 rounded-xl" />
+                        <Label htmlFor="toVal" className="whitespace-nowrap text-slate-300 font-medium">to</Label>
+                        <Input id="toVal" aria-label="Final value" type="number" step="any" value={y3} onChange={(e) => setY3(e.target.value)} placeholder="180" required className="bg-slate-900 border-slate-700 rounded-xl" />
                       </div>
                       <Button type="submit" className="w-full bg-gradient-to-r from-emerald-500 to-sky-500 hover:from-emerald-600 hover:to-sky-600 text-white font-bold py-3 rounded-xl shadow-lg transition-all duration-300">
                         Calculate Change

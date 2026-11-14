@@ -7,13 +7,40 @@ import { Calculator, TrendingUp, ShieldCheck, Target, Clock, ArrowRight } from '
 import { Link } from 'react-router-dom';
 
 const SipCalculatorGuide = () => {
+  const blogSchema = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://calczoon.com/blog/sip-calculator-guide"
+    },
+    "headline": "How SIP Investing Works: Systematic Compounding Guide",
+    "description": "Learn how Systematic Investment Plans (SIPs) can help you build long-term wealth, beat inflation, and achieve financial freedom using the power of compounding.",
+    "image": "https://calczoon.com/og-preview.png",
+    "author": {
+      "@type": "Organization",
+      "name": "CalcZoon"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "CalcZoon",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://calczoon.com/logo.png"
+      }
+    },
+    "datePublished": "2023-10-31",
+    "dateModified": "2026-11-14"
+  };
+
   return (
     <div className="max-w-4xl mx-auto px-4 py-8">
       <Seo 
-        title="Complete Guide to SIPs: How to Build Wealth Systematically" 
+        title="How SIP Investing Works: Systematic Compounding Guide" 
         description="Learn how Systematic Investment Plans (SIPs) can help you build long-term wealth, beat inflation, and achieve financial freedom using the power of compounding." 
         canonicalUrl="/blog/sip-calculator-guide"
-      />
+        schema={blogSchema}
+            />
       
       <article className="prose prose-invert lg:prose-xl max-w-none">
         <header className="mb-10 text-center">

@@ -1,5 +1,6 @@
 'use client';
 
+import { calculateRetirement as calculateRetirementEngine } from '@/lib/engines/financial';
 import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
@@ -33,51 +34,36 @@ const RetirementCalculator = () => {
 
   const calculateRetirement = (e) => {
     e.preventDefault();
-    const age = parseInt(currentAge, 10);
-    const retAge = parseInt(retirementAge, 10);
-    const P = parseFloat(currentSavings) || 0;
-    const PMT = parseFloat(monthlyContribution) || 0;
-    const r = parseFloat(interestRate) / 100;
+    const res = calculateRetirementEngine({
+      currentAge,
+      retirementAge,
+      currentSavings,
+      monthlyContribution,
+      annualRate: interestRate,
+    });
 
-    if (isNaN(age) || isNaN(retAge) || isNaN(r) || age <= 0 || retAge <= age || r < 0) {
-      setResult({ error: "Please enter a valid current age, a higher retirement age, and an interest rate of 0% or higher." });
+    if (res.error) {
+      setResult({ error: res.error });
       return;
     }
 
-    const t = retAge - age;
-    const n = 12; // Monthly compounding
-    const nt = n * t;
-    const ratePerPeriod = r / n;
-
-    let futureValueOfP = P * Math.pow(1 + ratePerPeriod, nt);
-    let futureValueOfPMT = ratePerPeriod > 0
-      ? PMT * ((Math.pow(1 + ratePerPeriod, nt) - 1) / ratePerPeriod)
-      : PMT * nt;
-
-    const totalSavings = futureValueOfP + futureValueOfPMT;
-    const totalPrincipal = P + (PMT * nt);
-    const totalInterestEarned = totalSavings - totalPrincipal;
-    // Safe annual withdrawal based on Trinity study 4% rule
-    const safeAnnualWithdrawal = totalSavings * 0.04;
-    const safeMonthlyIncome = safeAnnualWithdrawal / 12;
-
     const newResult = {
-      totalSavings: totalSavings.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
-      totalPrincipal: totalPrincipal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
-      interestEarned: totalInterestEarned.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
-      safeAnnualWithdrawal: safeAnnualWithdrawal.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 0 }),
-      safeMonthlyIncome: safeMonthlyIncome.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 0 }),
-      investmentYears: t,
+      totalSavings: res.totalSavingsFormatted,
+      totalPrincipal: res.totalPrincipalFormatted,
+      interestEarned: res.interestEarnedFormatted,
+      safeAnnualWithdrawal: res.safeAnnualWithdrawalFormatted,
+      safeMonthlyIncome: res.safeMonthlyIncomeFormatted,
+      investmentYears: res.investmentYears,
     };
 
     setResult(newResult);
     saveCalculation({
       type: 'Retirement Savings',
       inputs: {
-        'Current Age': age,
-        'Retirement Age': retAge,
-        'Starting Balance': `${getCurrencySymbol()}${P.toLocaleString()}`,
-        'Monthly Deposit': `${getCurrencySymbol()}${PMT.toLocaleString()}`,
+        'Current Age': currentAge,
+        'Retirement Age': retirementAge,
+        'Starting Balance': `${getCurrencySymbol()}${(parseFloat(currentSavings) || 0).toLocaleString()}`,
+        'Monthly Deposit': `${getCurrencySymbol()}${(parseFloat(monthlyContribution) || 0).toLocaleString()}`,
         'Expected Return': `${interestRate}%`,
       },
       result: {
@@ -301,7 +287,7 @@ const RetirementCalculator = () => {
           <aside className="lg:col-span-1 space-y-6">
             <Card className="bg-slate-800/50 border-slate-700">
               <CardHeader>
-                <CardTitle className="text-white text-lg flex items-center gap-2">
+                <CardTitle as="h2" className="text-white text-lg flex items-center gap-2">
                   <TrendingUp className="w-5 h-5 text-emerald-400" /> Savings Milestones
                 </CardTitle>
               </CardHeader>

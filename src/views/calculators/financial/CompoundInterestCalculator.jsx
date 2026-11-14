@@ -1,5 +1,6 @@
 'use client';
 
+import { calculateCompoundInterest as calculateCompoundInterestEngine } from '@/lib/engines/financial';
 import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
@@ -31,31 +32,23 @@ const CompoundInterestCalculator = () => {
 
     const calculateCompoundInterest = (e) => {
         e.preventDefault();
-        const P = parseFloat(initialAmount) || 0;
-        const PMT = parseFloat(monthlyContribution) || 0;
-        const r = parseFloat(interestRate) / 100;
-        const t = parseFloat(years);
-        const n = parseInt(compoundFrequency);
+        const res = calculateCompoundInterestEngine({
+          initialAmount,
+          monthlyContribution,
+          interestRate,
+          years,
+          compoundFrequency,
+        });
 
-        if (isNaN(r) || isNaN(t) || t <= 0 || r < 0) {
-            setResult({ error: "Please enter a valid, positive interest rate and time period." });
+        if (res.error) {
+            setResult({ error: res.error });
             return;
         }
 
-        const nt = n * t;
-        const ratePerPeriod = r / n;
-
-        const futureValueOfP = P * Math.pow(1 + ratePerPeriod, nt);
-        const futureValueOfPMT = PMT * ((Math.pow(1 + ratePerPeriod, nt) - 1) / ratePerPeriod);
-        const totalAmount = futureValueOfP + futureValueOfPMT;
-
-        const totalPrincipal = P + (PMT * 12 * t);
-        const totalInterest = totalAmount - totalPrincipal;
-
         const newResult = {
-            totalAmount: totalAmount.toFixed(2),
-            totalPrincipal: totalPrincipal.toFixed(2),
-            totalInterest: totalInterest.toFixed(2),
+            totalAmount: res.totalAmountFormatted,
+            totalPrincipal: res.totalPrincipalFormatted,
+            totalInterest: res.totalInterestFormatted,
         };
         setResult(newResult);
         saveCalculation({
@@ -91,7 +84,7 @@ const CompoundInterestCalculator = () => {
                     <CardHeader>
                         <div className="flex justify-between items-center">
                             <div>
-                                <CardTitle className="text-white text-2xl">Investment Growth Parameters</CardTitle>
+                                <CardTitle as="h2" className="text-white text-2xl">Investment Growth Parameters</CardTitle>
                                 <CardDescription className="text-slate-300">
                                     Input your starting capital, recurring monthly savings, and expected rate of return.
                                 </CardDescription>

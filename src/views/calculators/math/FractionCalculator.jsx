@@ -1,5 +1,6 @@
 'use client';
 
+import { calculateFraction as calculateFractionEngine } from '@/lib/engines/math';
 import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
@@ -23,85 +24,31 @@ const FractionCalculator = () => {
   const [operation, setOperation] = useState('add');
   const [result, setResult] = useState(null);
 
-  const gcd = (a, b) => (b === 0 ? a : gcd(b, a % b));
-
-  const simplifyFraction = (numerator, denominator) => {
-    if (denominator === 0) return { num: numerator, den: denominator };
-    const commonDivisor = gcd(Math.abs(numerator), Math.abs(denominator));
-    return { num: numerator / commonDivisor, den: denominator / commonDivisor };
-  };
 
   const calculateFraction = (e) => {
     e.preventDefault();
-    const n1 = parseInt(num1, 10);
-    const d1 = parseInt(den1, 10);
-    const n2 = parseInt(num2, 10);
-    const d2 = parseInt(den2, 10);
+    const res = calculateFractionEngine({ num1, den1, num2, den2, operation });
 
-    if (isNaN(n1) || isNaN(d1) || isNaN(n2) || isNaN(d2) || d1 === 0 || d2 === 0) {
-      setResult({ error: "Please enter valid integers. Denominators cannot be zero." });
+    if (res.error) {
+      setResult({ error: res.error });
       return;
     }
 
-    let resultNum, resultDen;
-    switch (operation) {
-      case 'add':
-        resultNum = n1 * d2 + n2 * d1;
-        resultDen = d1 * d2;
-        break;
-      case 'subtract':
-        resultNum = n1 * d2 - n2 * d1;
-        resultDen = d1 * d2;
-        break;
-      case 'multiply':
-        resultNum = n1 * n2;
-        resultDen = d1 * d2;
-        break;
-      case 'divide':
-        if (n2 === 0) {
-          setResult({ error: "Cannot divide by a zero fraction (division by zero is undefined)." });
-          return;
-        }
-        resultNum = n1 * d2;
-        resultDen = d1 * n2;
-        break;
-      default:
-        return;
-    }
-
-    if (resultDen < 0) {
-      resultNum = -resultNum;
-      resultDen = -resultDen;
-    }
-
-    const simplified = simplifyFraction(resultNum, resultDen);
-    const decimal = simplified.den !== 0 ? simplified.num / simplified.den : "Undefined";
-    
-    // Mixed fraction calculation
-    let mixedStr = null;
-    if (Math.abs(simplified.num) >= simplified.den && simplified.den !== 1) {
-      const whole = Math.trunc(simplified.num / simplified.den);
-      const rem = Math.abs(simplified.num % simplified.den);
-      if (rem !== 0) {
-        mixedStr = `${whole} ${rem}/${simplified.den}`;
-      }
-    }
-
     const newResult = {
-      numerator: simplified.num,
-      denominator: simplified.den,
-      mixed: mixedStr,
-      decimal: typeof decimal === 'number' ? decimal.toFixed(4) : decimal,
-      operation: operation,
-      rawNum: resultNum,
-      rawDen: resultDen,
+      numerator: res.numerator,
+      denominator: res.denominator,
+      mixed: res.mixed,
+      decimal: res.decimalFormatted,
+      operation: res.operation,
+      rawNum: res.rawNum,
+      rawDen: res.rawDen,
     };
 
     setResult(newResult);
     saveCalculation({
       type: 'Fraction',
       inputs: {
-        'Expression': `${n1}/${d1} ${operationSymbols[operation]} ${n2}/${d2}`
+        'Expression': `${num1}/${den1} ${operationSymbols[operation]} ${num2}/${den2}`
       },
       result: {
         'Simplified Fraction': `${newResult.numerator}/${newResult.denominator}`,
@@ -166,7 +113,7 @@ const FractionCalculator = () => {
           <div className="lg:col-span-2">
             <Card className="bg-slate-800/50 border-slate-700">
               <CardHeader className="text-center">
-                <CardTitle className="text-white text-xl">Fraction Arithmetic Operation</CardTitle>
+                <CardTitle as="h2" className="text-white text-xl">Fraction Arithmetic Operation</CardTitle>
                 <CardDescription className="text-slate-300">
                   Enter numerators and non-zero denominators for two fractions and choose an operator.
                 </CardDescription>
@@ -201,8 +148,10 @@ const FractionCalculator = () => {
 
                     {/* Operator */}
                     <div className="flex flex-col items-center">
-                      <Label className="text-xs text-slate-400 mb-1">Operator</Label>
+                      <Label htmlFor="operation" className="text-xs text-slate-400 mb-1">Operator</Label>
                       <select
+                        id="operation"
+                        aria-label="Arithmetic operator"
                         value={operation}
                         onChange={(e) => setOperation(e.target.value)}
                         className="text-2xl font-black bg-slate-900 text-emerald-400 p-3 rounded-xl border border-slate-700 focus:outline-none"

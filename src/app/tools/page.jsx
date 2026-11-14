@@ -1,13 +1,13 @@
-import Tools from '@/pages/Tools';
+import { permanentRedirect } from 'next/navigation';
 
 export const metadata = {
-  title: 'All Calculators: Free Online Tools for Every Need | CalcZoon',
-  description: 'Browse our complete collection of free, fast, and accurate online calculators. Find tools for finance, health, math, and general utility.',
-  alternates: {
-    canonical: 'https://calczoon.com/tools',
+  title: 'Calculators Directory | CalcZoon',
+  robots: {
+    index: false,
+    follow: true,
   },
 };
 
 export default function Page() {
-  return <Tools />;
+  permanentRedirect('/calculators');
 }

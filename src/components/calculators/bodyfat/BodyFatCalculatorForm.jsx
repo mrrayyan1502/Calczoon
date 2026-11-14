@@ -1,5 +1,6 @@
 'use client';
 
+import { calculateBodyFat as calculateBodyFatEngine } from '@/lib/engines/health';
 import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
@@ -47,52 +48,33 @@ const BodyFatCalculatorForm = ({ onCalculate }) => {
         }
         if (!validate()) return;
 
-        const heightCm = units === 'imperial' ? parseFloat(height) * 2.54 : parseFloat(height);
-        const neckCm = units === 'imperial' ? parseFloat(neck) * 2.54 : parseFloat(neck);
-        const waistCm = units === 'imperial' ? parseFloat(waist) * 2.54 : parseFloat(waist);
-        const weightKg = units === 'imperial' ? parseFloat(weight) * 0.453592 : parseFloat(weight);
+        const res = calculateBodyFatEngine({
+            gender,
+            units,
+            height,
+            neck,
+            waist,
+            hip,
+            weight,
+        });
 
-        let bodyFatPercentage;
-
-        if (gender === 'male') {
-            bodyFatPercentage = 86.010 * Math.log10(waistCm - neckCm) - 70.041 * Math.log10(heightCm) + 36.76;
-        } else {
-            const hipCm = units === 'imperial' ? parseFloat(hip) * 2.54 : parseFloat(hip);
-            bodyFatPercentage = 163.205 * Math.log10(waistCm + hipCm - neckCm) - 97.684 * Math.log10(heightCm) - 78.387;
-        }
-
-        if (bodyFatPercentage < 0 || !isFinite(bodyFatPercentage)) {
+        if (res.error) {
             toast({
                 variant: "destructive",
                 title: "Calculation Error",
-                description: "Please check your measurements. The values entered result in an invalid body fat percentage.",
+                description: res.error,
             });
             return;
         }
 
-        const fatMass = weightKg * (bodyFatPercentage / 100);
-        const leanMass = weightKg - fatMass;
-
-        let category = '';
-        if (gender === 'male') {
-            if (bodyFatPercentage < 6) category = 'Essential Fat';
-            else if (bodyFatPercentage < 14) category = 'Athletes';
-            else if (bodyFatPercentage < 18) category = 'Fitness';
-            else if (bodyFatPercentage < 25) category = 'Average';
-            else category = 'Obese';
-        } else {
-            if (bodyFatPercentage < 14) category = 'Essential Fat';
-            else if (bodyFatPercentage < 21) category = 'Athletes';
-            else if (bodyFatPercentage < 25) category = 'Fitness';
-            else if (bodyFatPercentage < 32) category = 'Average';
-            else category = 'Obese';
-        }
+        const fatMass = res.fatMass !== undefined ? res.fatMass : 0;
+        const leanMass = res.leanMass !== undefined ? res.leanMass : 0;
 
         onCalculate({
-            bodyFatPercentage,
+            bodyFatPercentage: res.bodyFatPercentage,
             fatMass: units === 'imperial' ? fatMass * 2.20462 : fatMass,
             leanMass: units === 'imperial' ? leanMass * 2.20462 : leanMass,
-            category,
+            category: res.category,
             units,
             inputs: { age, weight, height, neck, waist, hip, gender, method, units }
         });
@@ -117,7 +99,7 @@ const BodyFatCalculatorForm = ({ onCalculate }) => {
     return (
         <Card className="bg-slate-800/50 border-slate-700 backdrop-blur">
             <CardHeader>
-                <CardTitle className="text-2xl text-white flex items-center gap-2">
+                <CardTitle as="h2" className="text-2xl text-white flex items-center gap-2">
                     <BrainCircuit className="w-6 h-6 text-emerald-400" />
                     Estimate Your Body Fat
                 </CardTitle>

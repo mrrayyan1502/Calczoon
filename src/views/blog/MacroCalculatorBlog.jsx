@@ -86,7 +86,7 @@ const MacroCalculatorBlog = () => {
                         <h3 className="text-2xl font-bold text-white mb-4">Start Your Journey Today</h3>
                         <p className="text-slate-300 mb-6">Tracking macros can be a powerful way to achieve your weight loss goals without feeling deprived. Use these strategies and our free tools to build a healthier relationship with food.</p>
                         <Button asChild size="lg">
-                            <Link to="/tools">Explore All Health Tools</Link>
+                            <Link to="/health-fitness-calculators">Explore All Health Tools</Link>
                         </Button>
                     </div>
                 </div>

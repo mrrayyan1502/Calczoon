@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React from 'react';
 import RelatedBlogs from '@/components/blog/RelatedBlogs';
@@ -21,9 +21,35 @@ const BlogPost = () => {
     { question: "Can I be penalized for paying off my mortgage early?", answer: "Some loans have prepayment penalties, although they are less common today. Review your loan agreement or contact your lender to see if any penalties apply before making large lump-sum payments." }
   ];
 
+  const blogSchema = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": `https://calczoon.com${canonicalUrl}`
+    },
+    "headline": pageTitle,
+    "description": pageDescription,
+    "image": "https://calczoon.com/og-preview.png",
+    "author": {
+      "@type": "Organization",
+      "name": "CalcZoon"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "CalcZoon",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://calczoon.com/logo.png"
+      }
+    },
+    "datePublished": "2023-10-31",
+    "dateModified": "2026-11-14"
+  };
+
   return (
     <>
-      <Seo title={pageTitle} description={pageDescription} canonicalUrl={canonicalUrl} faqSchema={faqItems} />
+      <Seo title={pageTitle} description={pageDescription} canonicalUrl={canonicalUrl} schema={blogSchema} faqSchema={faqItems} />
       <div className="w-full max-w-4xl mx-auto py-12 px-4 sm:px-6 lg:px-8 text-slate-300">
         <motion.article initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
           <header className="mb-8 text-center">
@@ -32,7 +58,7 @@ const BlogPost = () => {
           </header>
 
           <div className="prose prose-lg prose-invert mx-auto">
-            <p>For most homeowners, a 30-year mortgage feels like a lifelong commitment. But what if you could become debt-free a decade earlier and save a fortune in the process? By making extra payments towards your principal, you can achieve exactly that. Our <Link to="/financial/mortgage-payoff-calculator" className="text-primary hover:underline">Mortgage Payoff Calculator</Link> is the perfect tool to visualize this powerful financial strategy.</p>
+            <p>For most homeowners, a 30-year mortgage feels like a lifelong commitment. But what if you could become debt-free a decade earlier and save a fortune in the process? By making extra payments towards your principal, you can achieve exactly that. Our <Link to="/financial/mortgage-calculator" className="text-primary hover:underline">Mortgage Calculator</Link> is the perfect tool to visualize this powerful financial strategy.</p>
 
             <h2 className="text-3xl font-bold text-white mt-12 mb-4">The Power of Principal-Only Payments</h2>
             <p>Every mortgage payment consists of two parts: principal and interest. In the early years of your loan, a large portion of your payment goes toward interest. When you make an extra payment and designate it as "principal-only," you directly reduce your loan balance. This has a snowball effect: a lower balance means less interest accrues in the following month, so more of your regular payment goes to the principal, and you pay off the loan even faster.</p>
@@ -66,7 +92,7 @@ const BlogPost = () => {
                 <ul className="list-none p-0 space-y-2">
                     <li><Link to="/financial/loan-calculator" className="text-primary hover:underline">Loan Calculator</Link>: For analyzing other debts like auto or personal loans.</li>
                     <li><Link to="/financial/savings-calculator" className="text-primary hover:underline">Savings Calculator</Link>: Plan for other financial goals simultaneously.</li>
-                    <li><Link to="/financial/investment-roi-calculator" className="text-primary hover:underline">Investment ROI Calculator</Link>: Compare potential returns from investing vs. paying down debt.</li>
+                    <li><Link to="/financial/compound-interest-calculator" className="text-primary hover:underline">Compound Interest Calculator</Link>: Compare potential returns from investing vs. paying down debt.</li>
                 </ul>
             </div>
           </div>

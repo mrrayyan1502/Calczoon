@@ -38,7 +38,7 @@ const NotFound = () => {
             </Link>
           </Button>
           <Button asChild variant="outline" size="lg" className="border-slate-700 text-slate-200 hover:text-white">
-            <Link to="/tools" className="flex items-center gap-2">
+            <Link to="/calculators" className="flex items-center gap-2">
               <Compass className="w-5 h-5" /> Browse All 24 Calculators
             </Link>
           </Button>

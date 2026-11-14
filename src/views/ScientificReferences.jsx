@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React from 'react';
 import { motion } from 'framer-motion';
@@ -9,46 +9,157 @@ import Seo from '@/components/Seo';
 const references = [
   {
     calculator: 'TDEE & BMR Calculators',
+    category: 'Health & Fitness',
     formulas: [
       {
         name: 'Mifflin-St Jeor Formula',
-        source: 'Mifflin, M. D., St Jeor, S. T., Hill, L. A., Scott, B. J., Daugherty, S. A., & Koh, Y. O. (1990). A new predictive equation for resting energy expenditure in healthy individuals. The American journal of clinical nutrition, 51(2), 241-247.',
+        methodType: 'Primary Peer-Reviewed Research',
+        source: 'Mifflin, M. D., St Jeor, S. T., Hill, L. A., Scott, B. J., Daugherty, S. A., & Koh, Y. O. (1990). A new predictive equation for resting energy expenditure in healthy individuals. The American Journal of Clinical Nutrition, 51(2), 241-247.',
         link: 'https://doi.org/10.1093/ajcn/51.2.241'
       },
       {
         name: 'Revised Harris-Benedict Formula',
-        source: 'Roza, A. M., & Shizgal, H. M. (1984). The Harris Benedict equation reevaluated: resting energy requirements and the body cell mass. The American journal of clinical nutrition, 40(1), 168-182.',
+        methodType: 'Primary Peer-Reviewed Research',
+        source: 'Roza, A. M., & Shizgal, H. M. (1984). The Harris Benedict equation reevaluated: resting energy requirements and the body cell mass. The American Journal of Clinical Nutrition, 40(1), 168-182.',
         link: 'https://doi.org/10.1093/ajcn/40.1.168'
       },
       {
         name: 'Katch-McArdle Formula',
-        source: 'Katch, F. I., & McArdle, W. D. (1973). Prediction of body density from simple anthropometric measurements in college-age men and women. Human biology, 45(3), 445-454.',
+        methodType: 'Primary Peer-Reviewed Research',
+        source: 'Katch, F. I., & McArdle, W. D. (1973). Prediction of body density from simple anthropometric measurements in college-age men and women. Human Biology, 45(3), 445-454.',
         link: 'https://www.jstor.org/stable/41463337'
       }
     ]
   },
   {
     calculator: 'BMI Calculator',
+    category: 'Health & Fitness',
     formulas: [
       {
-        name: 'Body Mass Index (BMI)',
-        source: 'World Health Organization. (2024). Body mass index - BMI. WHO.int.',
-        link: 'https://www.who.int/europe/news-room/fact-sheets/item/a-healthy-lifestyle---who-recommendations'
+        name: 'Body Mass Index (BMI Classification)',
+        methodType: 'Official Consensus Guideline',
+        source: 'World Health Organization (WHO). (2000). Obesity: Preventing and managing the global epidemic. Report of a WHO Consultation. WHO Technical Report Series 894. Geneva: World Health Organization.',
+        link: 'https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight'
       }
     ]
   },
   {
-    calculator: 'Loan & Interest Calculators',
+    calculator: 'Body Fat Calculator',
+    category: 'Health & Fitness',
     formulas: [
       {
-        name: 'Compound Interest',
-        source: 'Standard financial formula for calculating compound interest over time.',
-        link: 'https://www.investopedia.com/terms/c/compoundinterest.asp'
+        name: 'U.S. Navy Body Fat Estimation Method',
+        methodType: 'Primary Research & Defense Technical Report',
+        source: 'Hodgdon, J. A., & Beckett, M. B. (1984). Prediction of percent body fat for U.S. Navy men and women from body circumferences and height. Reports No. 84-29 and 84-11. Naval Health Research Center, San Diego, CA.',
+        link: 'https://apps.dtic.mil/sti/citations/ADA143899'
+      }
+    ]
+  },
+  {
+    calculator: 'Calories Burned Calculator',
+    category: 'Health & Fitness',
+    formulas: [
+      {
+        name: 'Compendium of Physical Activities (METs)',
+        methodType: 'Primary Peer-Reviewed Research',
+        source: 'Ainsworth, B. E., Haskell, W. L., Herrmann, S. D., Meckes, N., Bassett, D. R. Jr., Tudor-Locke, C., Greer, J. L., Vezina, J., Whitt-Glover, M. C., & Leon, A. S. (2011). 2011 Compendium of Physical Activities: a second update of codes and MET values. Medicine & Science in Sports & Exercise, 43(8), 1575-1581.',
+        link: 'https://doi.org/10.1249/MSS.0b013e31821ece12'
+      }
+    ]
+  },
+  {
+    calculator: 'Water Intake Calculator',
+    category: 'Health & Fitness',
+    formulas: [
+      {
+        name: 'Dietetic Baseline Rule of Thumb (35 ml/kg)',
+        methodType: 'Dietetic Estimation Rule of Thumb',
+        source: 'A widely used practical hydration heuristic (30–35 ml of fluid per kg of body weight) utilized in clinical nutrition and sports dietetics to approximate baseline daily fluid needs. Note: This rule of thumb is a practical estimation guideline and is NOT an official formula or universal prescription established by NASEM.',
+        link: 'https://en.wikipedia.org/wiki/Fluid_replacement'
       },
       {
-        name: 'Loan Amortization (Annuity Formula)',
-        source: 'Standard formula for calculating fixed periodic payments for an amortizing loan.',
-        link: 'https://www.investopedia.com/terms/a/amortization.asp'
+        name: 'Dietary Reference Intakes for Water (Population Benchmarks)',
+        methodType: 'Official Consensus Guideline',
+        source: 'National Academies of Sciences, Engineering, and Medicine (NASEM) / Institute of Medicine (IOM). (2005). Dietary Reference Intakes for Water, Potassium, Sodium, Chloride, and Sulfate. Washington, DC: The National Academies Press. Establishes general population Adequate Intake (AI) benchmarks of 3.7 L/day for adult men and 2.7 L/day for adult women (total water from all beverages and moisture in food combined); does not prescribe an individual mathematical formula or the 35 ml/kg equation.',
+        link: 'https://doi.org/10.17226/10925'
+      }
+    ]
+  },
+  {
+    calculator: 'Loan, Mortgage & Investment Calculators',
+    category: 'Financial',
+    formulas: [
+      {
+        name: 'Compound Interest & Annuity Growth',
+        methodType: 'Established Mathematical Method',
+        source: 'Classical compound interest formulation for lump sum principal growth and ordinary annuities: A = P(1 + r/n)^(nt) + PMT * [((1 + r/n)^(nt) - 1) / (r/n)].',
+        link: 'https://en.wikipedia.org/wiki/Compound_interest'
+      },
+      {
+        name: 'Fixed-Rate Loan Amortization (Annuity Formula)',
+        methodType: 'Established Mathematical Method',
+        source: 'Standard fixed-rate amortizing annuity equation calculating monthly principal and interest payments: M = P * [r(1 + r)^n] / [(1 + r)^n - 1].',
+        link: 'https://en.wikipedia.org/wiki/Amortization_calculator'
+      },
+      {
+        name: 'Systematic Investment Plan (Annuity Due)',
+        methodType: 'Established Mathematical Method',
+        source: 'Future value calculation for periodic advance payments compounded over monthly time horizons: M = P * [((1 + i)^n - 1) / i] * (1 + i).',
+        link: 'https://en.wikipedia.org/wiki/Annuity'
+      }
+    ]
+  },
+  {
+    calculator: 'Retirement Calculator',
+    category: 'Financial',
+    formulas: [
+      {
+        name: '4% Safe Withdrawal Rule & Portfolio Longevity',
+        methodType: 'Primary Peer-Reviewed Research',
+        source: 'Bengen, W. P. (1994). Determining withdrawal rates using historical data. Journal of Financial Planning, 7(4), 171-180. Followed by Cooley, P. L., Hubbard, C. M., & Walz, D. T. (1998). Retirement savings: Choosing a withdrawal rate that is sustainable. Journal of the American Association of Individual Investors, 20(2), 16-21 (The Trinity Study).',
+        link: 'https://www.retailinvestor.org/pdf/Bengen1.pdf'
+      }
+    ]
+  },
+  {
+    calculator: 'Triangle Calculator',
+    category: 'Math & Geometry',
+    formulas: [
+      {
+        name: "Heron's Formula for Triangle Area",
+        methodType: 'Established Mathematical Method',
+        source: "Heron of Alexandria (c. 60 AD). Metrica (Book I). Standard geometric method calculating the area of any triangle from its three side lengths without requiring perpendicular height: Area = sqrt(s(s-a)(s-b)(s-c)) where s = (a+b+c)/2.",
+        link: 'https://mathworld.wolfram.com/HeronsFormula.html'
+      },
+      {
+        name: 'Pythagorean Theorem & Triangle Inequality',
+        methodType: 'Established Mathematical Method',
+        source: "Euclid of Alexandria (c. 300 BC). Elements (Book I, Proposition 47 and Proposition 20). Geometric proof that in a right triangle a^2 + b^2 = c^2, and that any non-degenerate triangle satisfies a + b > c, a + c > b, b + c > a.",
+        link: 'https://mathworld.wolfram.com/PythagoreanTheorem.html'
+      }
+    ]
+  },
+  {
+    calculator: 'Statistics Calculator',
+    category: 'Math & Statistics',
+    formulas: [
+      {
+        name: "Bessel's Correction for Sample Variance & Standard Deviation",
+        methodType: 'Established Mathematical Method',
+        source: "Bessel, F. W. (1815); Pearson, K. (1894). Use of degrees of freedom n - 1 instead of n in the denominator when computing sample variance to eliminate negative bias in estimating the population variance from a finite sample.",
+        link: 'https://mathworld.wolfram.com/BesselsCorrection.html'
+      }
+    ]
+  },
+  {
+    calculator: 'Unit Converter',
+    category: 'Metrology & Physics',
+    formulas: [
+      {
+        name: 'Guide for the Use of the International System of Units (SI)',
+        methodType: 'Metrology Standard',
+        source: 'Thompson, A., & Taylor, B. N. (2008). NIST Special Publication 811: Guide for the Use of the International System of Units (SI). National Institute of Standards and Technology (NIST), Gaithersburg, MD.',
+        link: 'https://www.nist.gov/pml/special-publication-811'
       }
     ]
   }
@@ -58,8 +169,8 @@ const ScientificReferences = () => {
   return (
     <>
       <Seo
-        title="Scientific References - CalcZoon"
-        description="A comprehensive list of the scientific papers, studies, and established formulas used in CalcZoon's calculators. We are committed to transparency and accuracy."
+        title="Scientific & Mathematical References - CalcZoon"
+        description="A comprehensive, transparent list of the peer-reviewed papers, clinical guidelines, and standard mathematical methods powering CalcZoon calculators."
         canonical="https://calczoon.com/scientific-references"
       />
       <motion.div
@@ -71,24 +182,43 @@ const ScientificReferences = () => {
         <Card className="bg-slate-800/50 border-slate-700">
           <CardHeader className="text-center">
             <div className="inline-flex items-center justify-center w-16 h-16 mb-6 rounded-full bg-slate-800">
-                <BookOpen className="h-8 w-8 text-primary" />
+              <BookOpen className="h-8 w-8 text-primary" />
             </div>
-            <h1 className="text-3xl md:text-4xl font-bold text-primary">Scientific & Financial References</h1>
-            <p className="text-slate-300 text-lg mt-2">The Foundation of Our Calculators</p>
+            <h1 className="text-3xl md:text-4xl font-bold text-primary">Scientific & Mathematical References</h1>
+            <p className="text-slate-300 text-lg mt-2">The Methodological Foundation of Our Calculators</p>
           </CardHeader>
           <CardContent className="space-y-8 text-slate-200 leading-relaxed px-4 md:px-8 py-6">
-            <p>At CalcZoon, we are committed to providing accurate and reliable tools. Our calculators are built upon established, peer-reviewed scientific research and standard financial formulas. Below is a list of the primary sources and formulas that power our calculators.</p>
+            <p>
+              At CalcZoon, we prioritize mathematical accuracy and transparency. Our calculation models are built upon established, peer-reviewed scientific literature, consensus medical guidelines, and classical mathematical and metrology standards. Below is our directory of primary sources and foundational methodologies, clearly categorized by evidence type.
+            </p>
             
-            <div className="space-y-10">
+            <div className="space-y-8">
               {references.map((ref, index) => (
                 <div key={index} className="p-6 bg-slate-900/50 border border-slate-700 rounded-lg">
-                  <h2 className="text-2xl font-semibold text-white mb-4">{ref.calculator}</h2>
-                  <div className="space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <h2 className="text-2xl font-semibold text-white">{ref.calculator}</h2>
+                    <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+                      {ref.category}
+                    </span>
+                  </div>
+                  <div className="space-y-5">
                     {ref.formulas.map((formula, fIndex) => (
-                      <div key={fIndex} className="border-l-4 border-primary pl-4">
-                        <h3 className="font-semibold text-primary">{formula.name}</h3>
+                      <div key={fIndex} className="border-l-4 border-primary pl-4 space-y-1.5">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <h3 className="font-semibold text-primary">{formula.name}</h3>
+                          <span className="text-[11px] uppercase tracking-wider px-2 py-0.5 rounded bg-slate-800/80 text-emerald-400 border border-emerald-500/20 font-medium">
+                            {formula.methodType}
+                          </span>
+                        </div>
                         <p className="text-sm text-slate-300 italic">"{formula.source}"</p>
-                        <a href={formula.link} target="_blank" rel="noopener noreferrer" className="text-sm text-emerald-400 hover:underline">View Source</a>
+                        <a
+                          href={formula.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-sm text-sky-400 hover:text-sky-300 hover:underline inline-flex items-center gap-1"
+                        >
+                          View Verified Reference &rarr;
+                        </a>
                       </div>
                     ))}
                   </div>

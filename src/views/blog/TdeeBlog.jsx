@@ -14,7 +14,7 @@ const TdeeBlog = () => {
         "@type": "BlogPosting",
         "mainEntityOfPage": {
           "@type": "WebPage",
-          "@id": "https://calczoon.com/blog/how-to-use-tdee-calculator"
+          "@id": "https://calczoon.com/blog/tdee-calculator-guide"
         },
         "headline": "How to Use a TDEE Calculator for Effective Weight Loss",
         "description": "Unlock the secrets to weight management by understanding your Total Daily Energy Expenditure (TDEE). Use our free TDEE calculator online to reach your goals.",
@@ -31,13 +31,14 @@ const TdeeBlog = () => {
             "url": "https://calczoon.com/calczoon-logo.png"
           }
         },
-        "datePublished": "2025-11-19"
+        "datePublished": "2025-11-19",
+        "dateModified": "2026-11-14"
       };
     
     return (
         <>
             <Seo
-                title="How to Use a TDEE Calculator for Weight Loss"
+                title="TDEE & Energy Balance: How Daily Calories Are Burned"
                 description="Unlock the secrets to weight management by understanding your Total Daily Energy Expenditure (TDEE). Use our free TDEE calculator online to reach your goals."
                 canonicalUrl="/blog/tdee-calculator-guide"
                 schema={blogSchema}
@@ -66,7 +67,7 @@ const TdeeBlog = () => {
                           transition={{ delay: 0.3, duration: 0.5 }}
                           className="text-4xl md:text-5xl font-extrabold text-center text-white"
                       >
-                          How to Use a TDEE Calculator for Weight Loss
+                          Understanding TDEE & Energy Expenditure for Weight Management
                       </motion.h1>
                   </div>
               </div>

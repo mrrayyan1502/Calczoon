@@ -1,16 +1,58 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
-import { Calculator, BarChart2, DollarSign, Dumbbell, Globe, Tag, HeartPulse, Percent, Scale, TrendingUp } from 'lucide-react';
+import {
+  Calculator,
+  BarChart2,
+  DollarSign,
+  Dumbbell,
+  Globe,
+  Tag,
+  HeartPulse,
+  Percent,
+  Scale,
+  TrendingUp,
+  Target,
+  Search,
+  X,
+  ArrowRight
+} from 'lucide-react';
 import Seo from '@/components/Seo';
 import NewsletterCTA from '@/components/NewsletterCTA';
 import Faq from '@/components/Faq';
 import AboutSection from '@/components/AboutSection';
 import AccuracyStandardsSection from '@/components/AccuracyStandardsSection';
+
+const searchableCalculators = [
+  { name: 'Mortgage Calculator', category: 'Financial', path: '/financial/mortgage-calculator', description: 'Estimate monthly home payments, principal, interest, and taxes.', keywords: 'mortgage home loan payment property amortization' },
+  { name: 'Loan EMI Calculator', category: 'Financial', path: '/financial/loan-calculator', description: 'Calculate monthly loan EMI payments and total borrowing costs.', keywords: 'loan emi personal car auto borrowing schedule interest' },
+  { name: 'Compound Interest Calculator', category: 'Financial', path: '/financial/compound-interest-calculator', description: 'Project long-term compound growth on savings and investments.', keywords: 'compound interest savings wealth investment growth multiplier' },
+  { name: 'Live Currency Converter', category: 'Financial', path: '/financial/currency-converter', description: 'Real-time exchange rates for USD, EUR, GBP, INR, and 150+ currencies.', keywords: 'currency forex exchange rate usd eur gbp inr money' },
+  { name: 'Savings Goal Calculator', category: 'Financial', path: '/financial/savings-calculator', description: 'Plan monthly contributions needed to reach your savings target.', keywords: 'savings goal emergency fund target nest egg deposit' },
+  { name: 'Retirement Savings Calculator', category: 'Financial', path: '/financial/retirement-calculator', description: 'Forecast retirement nest egg, safe withdrawal rates, and income.', keywords: 'retirement pension 401k nest egg safe withdrawal' },
+  { name: 'SIP Investment Calculator', category: 'Financial', path: '/financial/sip-calculator', description: 'Calculate mutual fund returns on systematic monthly plans.', keywords: 'sip mutual fund investment monthly compounding return' },
+  { name: 'BMI Calculator', category: 'Health & Fitness', path: '/health/bmi-calculator', description: 'Check Body Mass Index and WHO adult weight classifications.', keywords: 'bmi body mass index weight height health normal obese' },
+  { name: 'TDEE & BMR Calculator', category: 'Health & Fitness', path: '/health/tdee-calculator', description: 'Calculate daily maintenance calories based on activity level.', keywords: 'tdee bmr maintenance calories daily energy expenditure' },
+  { name: 'Macro Calculator', category: 'Health & Fitness', path: '/health/macro-calculator', description: 'Calculate daily protein, carbohydrate, and fat targets.', keywords: 'macro macronutrients protein carbs fat diet cutting bulking' },
+  { name: 'Body Fat Calculator', category: 'Health & Fitness', path: '/health/body-fat-calculator', description: 'Estimate body fat percentage using U.S. Navy circumference method.', keywords: 'body fat percentage navy method lean mass circumference' },
+  { name: 'Calories Burned Calculator', category: 'Health & Fitness', path: '/health/calories-burned-calculator', description: 'Estimate calories burned across running, cycling, and workouts.', keywords: 'calories burned exercise workout running gym walking' },
+  { name: 'Water Intake Calculator', category: 'Health & Fitness', path: '/health/water-intake-calculator', description: 'Determine optimal daily fluid intake based on weight and activity.', keywords: 'water hydration daily intake fluid drink ounces liters' },
+  { name: 'Percentage Calculator', category: 'Math & Science', path: '/math/percentage-calculator', description: 'Calculate percentage increase, decrease, discounts, and proportions.', keywords: 'percentage percent discount ratio increase change fraction' },
+  { name: 'Fraction Calculator', category: 'Math & Science', path: '/math/fraction-calculator', description: 'Add, subtract, multiply, and divide fractions with step-by-step proofs.', keywords: 'fraction arithmetic denominator numerator mixed simplify' },
+  { name: 'Scientific Calculator', category: 'Math & Science', path: '/math/scientific-calculator', description: 'Online scientific math with trig functions, logs, and powers.', keywords: 'scientific trig sin cos tan log sqrt math powers' },
+  { name: 'Triangle Calculator', category: 'Math & Science', path: '/math/triangle-calculator', description: 'Solve sides, angles, area, and perimeter of any triangle.', keywords: 'triangle area heron pythagorean angles sides perimeter' },
+  { name: 'Statistics Calculator', category: 'Math & Science', path: '/math/statistics-calculator', description: 'Compute mean, median, mode, variance, and standard deviation.', keywords: 'statistics mean median mode standard deviation variance' },
+  { name: 'Age Calculator', category: 'Lifestyle', path: '/lifestyle/age-calculator', description: 'Find your exact age in years, months, days, and total hours.', keywords: 'age birthday exact birth date years months days' },
+  { name: 'Discount Calculator', category: 'Lifestyle', path: '/lifestyle/discount-calculator', description: 'Calculate percentage-off savings, sales tax, and final prices.', keywords: 'discount sale savings coupon clearance price off' },
+  { name: 'Tip & Bill Split Calculator', category: 'Lifestyle', path: '/lifestyle/tip-calculator', description: 'Calculate gratuity and split restaurant checks equally among friends.', keywords: 'tip bill split gratuity restaurant service dining' },
+  { name: 'Date Duration Calculator', category: 'Lifestyle', path: '/lifestyle/date-calculator', description: 'Calculate calendar duration and business days between dates.', keywords: 'date days between duration calendar business days' },
+  { name: 'Unit Converter', category: 'Lifestyle', path: '/lifestyle/unit-converter', description: 'Convert metric and imperial length, weight, volume, and temperature.', keywords: 'unit converter measurement metric imperial length weight' },
+  { name: 'Fuel Cost Calculator', category: 'Lifestyle', path: '/lifestyle/fuel-cost-calculator', description: 'Estimate road trip gas costs, fuel mileage, and cost per person.', keywords: 'fuel cost gas petrol road trip mpg mileage distance' }
+];
 
 const tools = [
   {
@@ -49,10 +91,10 @@ const tools = [
     category: "Financial"
   },
   {
-    icon: <Scale className="w-8 h-8 text-rose-400" />,
-    name: 'Ideal Weight Calculator',
-    description: 'Calculate your ideal body weight based on standard medical formulas.',
-    path: '/health/ideal-weight-calculator',
+    icon: <Target className="w-8 h-8 text-amber-400" />,
+    name: 'Macro Calculator',
+    description: 'Calculate daily protein, carbohydrate, and fat targets tailored to your fitness goals.',
+    path: '/health/macro-calculator',
     category: "Health & Fitness"
   },
   {
@@ -98,25 +140,25 @@ const tools = [
     category: "Lifestyle & Everyday"
   },
   {
-    icon: <Globe className="w-8 h-8 text-sky-400" />,
-    name: 'Time Zone Converter',
-    description: 'Convert dates and times across global time zones for easy meeting planning.',
-    path: '/lifestyle/time-zone-converter',
+    icon: <Scale className="w-8 h-8 text-sky-400" />,
+    name: 'Unit Converter',
+    description: 'Convert length, weight, volume, and temperature between metric and imperial systems.',
+    path: '/lifestyle/unit-converter',
     category: "Lifestyle & Everyday"
   },
   {
-    icon: <DollarSign className="w-8 h-8 text-cyan-400" />,
-    name: 'Auto Loan Calculator',
-    description: 'Estimate monthly car payments, interest, amortization, and trade-in deductions.',
-    path: '/financial/auto-loan-calculator',
+    icon: <TrendingUp className="w-8 h-8 text-emerald-400" />,
+    name: 'Compound Interest Calculator',
+    description: 'Project long-term compound growth and future value on investments and regular savings.',
+    path: '/financial/compound-interest-calculator',
     category: "Financial"
   },
   {
-    icon: <Percent className="w-8 h-8 text-amber-400" />,
-    name: 'VAT & Sales Tax Calculator',
-    description: 'Calculate gross, net, and VAT amounts for UK 20%, EU, and global tax rates.',
-    path: '/financial/vat-calculator',
-    category: "Financial"
+    icon: <Percent className="w-8 h-8 text-indigo-400" />,
+    name: 'Percentage Calculator',
+    description: 'Solve any percentage problem: discounts, sales tax, percentage increase, and ratios.',
+    path: '/math/percentage-calculator',
+    category: "Math & Science"
   }
 ];
 
@@ -147,6 +189,30 @@ const faqs = [
 
 const Home = () => {
   const [activeCategory, setActiveCategory] = useState("All");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [isSearchFocused, setIsSearchFocused] = useState(false);
+  const searchContainerRef = useRef(null);
+
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (searchContainerRef.current && !searchContainerRef.current.contains(event.target)) {
+        setIsSearchFocused(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  const searchResults = searchQuery.trim() === ""
+    ? []
+    : searchableCalculators.filter((calc) => {
+        const q = searchQuery.toLowerCase().trim();
+        return (
+          calc.name.toLowerCase().includes(q) ||
+          calc.category.toLowerCase().includes(q) ||
+          calc.keywords.toLowerCase().includes(q)
+        );
+      });
 
   const filteredTools = activeCategory === "All" 
     ? tools 
@@ -190,50 +256,137 @@ const Home = () => {
       />
 
       <div className="space-y-20 sm:space-y-32 relative overflow-hidden">
-        {/* Subtle Background glow */}
-        <div className="absolute top-[-10%] left-[20%] w-[30rem] h-[30rem] rounded-full bg-emerald-500/5 blur-[120px] pointer-events-none"></div>
-        <div className="absolute top-[20%] right-[10%] w-[25rem] h-[25rem] rounded-full bg-sky-500/5 blur-[120px] pointer-events-none"></div>
+        {/* Subtle Navy / Blue Background Glow */}
+        <div className="absolute top-[-15%] left-1/2 -translate-x-1/2 w-[42rem] h-[22rem] rounded-full bg-blue-600/10 blur-[140px] pointer-events-none"></div>
 
         {/* Hero Section */}
-        <section className="text-center pt-0 pb-10 relative">
+        <section className="text-center pt-2 pb-8 sm:pb-12 relative max-w-4xl mx-auto px-4">
           <motion.div
-            initial={{ opacity: 0, y: -20 }}
+            initial={{ opacity: 0, y: -15 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-bold uppercase tracking-widest mb-4"
+            transition={{ duration: 0.5 }}
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/25 text-blue-400 text-xs font-semibold tracking-wide mb-5"
           >
-            <Percent className="w-3.5 h-3.5" /> 100% Free & Easy Utilities
+            <Calculator className="w-3.5 h-3.5 text-blue-400" /> Free &amp; Practical Online Calculators
           </motion.div>
           
           <motion.h1
-            className="text-4xl sm:text-5xl md:text-7xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-sky-400 to-indigo-400 mb-4 leading-tight tracking-tight"
-            initial={{ opacity: 0, y: 20 }}
+            className="text-3xl sm:text-5xl md:text-6xl font-extrabold text-white tracking-tight leading-[1.15] mb-5"
+            initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.1 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
           >
-            Calculate, Simplify,<br className="hidden md:inline" /> Succeed.
+            Smarter Calculations.<br className="hidden sm:inline" />{' '}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-sky-300 to-blue-200">
+              Clearer Decisions.
+            </span>
           </motion.h1>
 
           <motion.p
-            className="max-w-2xl mx-auto text-lg md:text-xl text-slate-300 leading-relaxed font-medium"
-            initial={{ opacity: 0, y: 20 }}
+            className="max-w-2xl mx-auto text-base sm:text-lg text-slate-300 leading-relaxed font-normal"
+            initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
+            transition={{ duration: 0.5, delay: 0.2 }}
           >
-            Your ultimate destination for highly accurate, browser-based calculators. Plan investments, track fitness goals, and solve mathematical equations in real time.
+            CalcZoon provides fast, practical online calculators across finance, health, fitness, and everyday mathematics. Built using established mathematical formulas and published scientific references — free and accessible without signups.
           </motion.p>
           
+          {/* Prominent Functional Search Bar */}
           <motion.div
-            className="mt-6"
-            initial={{ opacity: 0, y: 20 }}
+            ref={searchContainerRef}
+            className="mt-8 max-w-2xl mx-auto relative z-30"
+            initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
+            transition={{ duration: 0.5, delay: 0.3 }}
           >
-            <Link to="/tools">
-              <Button size="lg" className="bg-gradient-to-r from-emerald-500 to-sky-500 hover:from-emerald-600 hover:to-sky-600 text-white font-bold py-4 px-10 rounded-full shadow-xl hover:shadow-emerald-500/10 transform hover:scale-105 transition-all duration-300">
-                Explore All Calculators
-              </Button>
-            </Link>
+            <div className="relative flex items-center bg-slate-900/90 backdrop-blur-md border border-slate-700/80 rounded-2xl shadow-xl shadow-slate-950/40 hover:border-slate-600 focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-500/20 transition-all">
+              <Search className="w-5 h-5 text-slate-400 ml-4 shrink-0" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                onFocus={() => setIsSearchFocused(true)}
+                placeholder="Search calculators (e.g. Mortgage, BMI, Compound Interest, Percentage)..."
+                className="w-full bg-transparent px-3.5 py-3.5 sm:py-4 text-sm sm:text-base text-white placeholder-slate-400 focus:outline-none"
+                aria-label="Search all calculators"
+                role="combobox"
+                aria-expanded={isSearchFocused && searchQuery.trim().length > 0}
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery('')}
+                  className="p-2 mr-2 text-slate-400 hover:text-white rounded-lg transition-colors"
+                  aria-label="Clear search query"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              )}
+            </div>
+
+            {/* Floating Search Results Dropdown */}
+            {isSearchFocused && searchQuery.trim().length > 0 && (
+              <div className="absolute top-full left-0 right-0 mt-2 bg-slate-900/95 backdrop-blur-xl border border-slate-700 rounded-2xl shadow-2xl overflow-hidden max-h-80 overflow-y-auto z-40 text-left">
+                {searchResults.length > 0 ? (
+                  <div className="p-2 space-y-1">
+                    <div className="px-3 py-1.5 text-[11px] font-semibold text-slate-400 uppercase tracking-wider border-b border-slate-800">
+                      {searchResults.length} {searchResults.length === 1 ? 'Calculator' : 'Calculators'} Found
+                    </div>
+                    {searchResults.map((calc) => (
+                      <Link
+                        key={calc.path}
+                        to={calc.path}
+                        onClick={() => {
+                          setIsSearchFocused(false);
+                          setSearchQuery('');
+                        }}
+                        className="flex items-center justify-between p-3 rounded-xl hover:bg-slate-800/90 transition-colors group"
+                      >
+                        <div className="pr-3">
+                          <div className="flex items-center gap-2 mb-0.5">
+                            <span className="font-semibold text-white group-hover:text-blue-400 transition-colors text-sm sm:text-base">
+                              {calc.name}
+                            </span>
+                            <span className="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-800 border border-slate-700 text-slate-300">
+                              {calc.category}
+                            </span>
+                          </div>
+                          <p className="text-xs text-slate-400 line-clamp-1">{calc.description}</p>
+                        </div>
+                        <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-blue-400 group-hover:translate-x-1 transition-all shrink-0" />
+                      </Link>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="p-6 text-center text-slate-400 text-sm">
+                    <p className="font-medium text-slate-300">No calculators found matching "{searchQuery}"</p>
+                    <p className="text-xs text-slate-400 mt-1">
+                      Try searching for Mortgage, BMI, Percentage, Loan, or Compound Interest.
+                    </p>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* Popular Quick-Access Pills */}
+            <div className="flex flex-wrap items-center justify-center gap-2 mt-4 text-xs">
+              <span className="text-slate-400 font-medium">Popular:</span>
+              <Link to="/financial/mortgage-calculator" className="px-2.5 py-1 rounded-lg bg-slate-800/80 hover:bg-blue-500/20 border border-slate-700/60 hover:border-blue-500/40 text-slate-300 hover:text-white transition-colors">Mortgage</Link>
+              <Link to="/health/bmi-calculator" className="px-2.5 py-1 rounded-lg bg-slate-800/80 hover:bg-blue-500/20 border border-slate-700/60 hover:border-blue-500/40 text-slate-300 hover:text-white transition-colors">BMI</Link>
+              <Link to="/financial/compound-interest-calculator" className="px-2.5 py-1 rounded-lg bg-slate-800/80 hover:bg-blue-500/20 border border-slate-700/60 hover:border-blue-500/40 text-slate-300 hover:text-white transition-colors">Compound Interest</Link>
+              <Link to="/health/tdee-calculator" className="px-2.5 py-1 rounded-lg bg-slate-800/80 hover:bg-blue-500/20 border border-slate-700/60 hover:border-blue-500/40 text-slate-300 hover:text-white transition-colors">TDEE</Link>
+              <Link to="/math/percentage-calculator" className="px-2.5 py-1 rounded-lg bg-slate-800/80 hover:bg-blue-500/20 border border-slate-700/60 hover:border-blue-500/40 text-slate-300 hover:text-white transition-colors">Percentage</Link>
+            </div>
+
+            {/* Direct Link to Master Directory */}
+            <div className="mt-5">
+              <Link
+                to="/calculators"
+                className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-400 hover:text-blue-400 transition-colors"
+              >
+                Browse all 24 active calculators <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
           </motion.div>
         </section>
 

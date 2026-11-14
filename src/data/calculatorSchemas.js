@@ -45,6 +45,15 @@ export const calculatorFaqs = {
     { q: "Can you drink too much water?", a: "Yes, drinking extreme volumes of plain water in a short time can dilute blood sodium levels, leading to a dangerous medical condition called hyponatremia." },
     { q: "What is the simplest way to check hydration?", a: "Observe the color of your urine. Pale straw or light lemonade color indicates optimal hydration, while dark yellow indicates you need to drink more." }
   ],
+  'pregnancy-due-date-calculator': [
+    { q: "How is an estimated due date (EDD) calculated using Naegele's Rule?", a: "Naegele's Rule adds 280 days (40 gestational weeks) to the first day of the last menstrual period (LMP), assuming a 28-day cycle with ovulation on day 14. Adjustments are made for shorter or longer cycles." },
+    { q: "What percentage of babies are born on their exact due date?", a: "Statistically, only about 4% to 5% of babies arrive on their exact calculated due date, but approximately 90% arrive within two weeks before or after (37 to 42 completed weeks)." },
+    { q: "Why does gestational age differ from embryonic post-conception age?", a: "Gestational age is measured from the onset of the last menstrual period, approximately two weeks prior to ovulation and conception. The biological fetus is therefore roughly two weeks younger than the gestational age." },
+    { q: "How does an early first-trimester ultrasound affect dating?", a: "First-trimester crown-rump length (CRL) ultrasonography is the most accurate clinical dating method. If it diverges from LMP dating by more than 5 to 7 days, ACOG recommends adopting the ultrasound date." },
+    { q: "How is the due date calculated for IVF pregnancies?", a: "For IVF embryo transfers, the due date is calculated directly from the transfer date: add 263 days for a Day-3 cleavage transfer, or 261 days for a Day-5 blastocyst transfer." },
+    { q: "What are the clinical definitions of preterm, term, and post-term?", a: "According to ACOG: Preterm is delivery prior to 37 completed weeks; Early Term is 37 weeks 0 days to 38 weeks 6 days; Full Term is 39 weeks 0 days to 40 weeks 6 days; Late Term is 41 weeks 0 days to 41 weeks 6 days; and Post-term is 42 weeks and beyond." },
+    { q: "How does menstrual cycle length affect due date calculation?", a: "In cycles longer than 28 days, ovulation occurs later than day 14. Adjusting the calculation (Parikh's formula) prevents artificially early due dates and unnecessary post-dates induction concerns." }
+  ],
   'mortgage-calculator': [
     { q: "What does P&I stand for in mortgage payments?", a: "P&I stands for Principal and Interest—the core portion of your monthly payment that repays the borrowed loan balance and lender interest charges." },
     { q: "What is Private Mortgage Insurance (PMI)?", a: "PMI is insurance required by lenders when your down payment is less than 20% on a conventional loan. It protects the lender in case of default." },

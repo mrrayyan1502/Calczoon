@@ -14,7 +14,7 @@ const BmiBlog = () => {
     "@type": "BlogPosting",
     "mainEntityOfPage": {
       "@type": "WebPage",
-      "@id": "https://calczoon.com/blog/what-is-bmi"
+      "@id": "https://calczoon.com/blog/bmi-calculator-guide"
     },
     "headline": "What is BMI and How to Use a BMI Calculator?",
     "description": "Learn what Body Mass Index (BMI) is, how it's calculated, and how to interpret your results using our free BMI calculator. Understand its role in assessing health.",
@@ -39,7 +39,7 @@ const BmiBlog = () => {
       <Seo
         title="What is BMI and How to Use a BMI Calculator? - Calczoon"
         description="Learn what Body Mass Index (BMI) is, how it's calculated, and how to interpret your results using our free BMI calculator. Understand its role in assessing health."
-        canonicalUrl="/blog/what-is-bmi"
+        canonicalUrl="/blog/bmi-calculator-guide"
         schema={blogSchema}
       />
       <Suspense fallback={<div/>}>

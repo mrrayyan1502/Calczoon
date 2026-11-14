@@ -1,5 +1,6 @@
 'use client';
 
+import { calculateMortgage as calculateMortgageEngine } from '@/lib/engines/financial';
 import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
@@ -32,29 +33,23 @@ const MortgageCalculator = () => {
 
   const calculateMortgage = (e) => {
     e.preventDefault();
-    const price = parseFloat(homePrice);
-    const down = parseFloat(downPayment) || 0;
-    const annualRate = parseFloat(interestRate);
-    const termYears = parseFloat(loanTerm);
+    const res = calculateMortgageEngine({
+      homePrice,
+      downPayment,
+      interestRate,
+      loanTermYears: loanTerm,
+    });
 
-    if (isNaN(price) || isNaN(annualRate) || isNaN(termYears) || price <= 0 || annualRate < 0 || termYears <= 0 || down < 0 || down >= price) {
-      setResult({ error: "Please enter valid positive numbers. Down payment cannot exceed home price." });
+    if (res.error) {
+      setResult({ error: res.error });
       return;
     }
 
-    const principal = price - down;
-    const i = annualRate / 100 / 12;
-    const n = termYears * 12;
-    
-    const M = i === 0 ? principal / n : principal * (i * Math.pow(1 + i, n)) / (Math.pow(1 + i, n) - 1);
-    const totalPayment = M * n;
-    const totalInterest = totalPayment - principal;
-
     const newResult = {
-      monthlyPayment: M.toFixed(2),
-      totalPayment: totalPayment.toFixed(2),
-      totalInterest: totalInterest.toFixed(2),
-      principalAmount: principal.toFixed(2)
+      monthlyPayment: res.monthlyPaymentFormatted,
+      totalPayment: res.totalPaymentFormatted,
+      totalInterest: res.totalInterestFormatted,
+      principalAmount: res.principalAmountFormatted,
     };
     
     setResult(newResult);
@@ -88,7 +83,7 @@ const MortgageCalculator = () => {
             <Card className="bg-slate-800/50 border-slate-700">
               <CardHeader>
                 <div className="flex justify-between items-center">
-                  <CardTitle className="text-white">Mortgage Details</CardTitle>
+                  <CardTitle as="h2" className="text-white">Mortgage Details</CardTitle>
                   <div className="flex gap-2">
                     {['USD', 'GBP', 'EUR'].map((curr) => (
                       <Button

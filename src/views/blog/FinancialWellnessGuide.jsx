@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { Suspense } from 'react';
 import RelatedBlogs from '@/components/blog/RelatedBlogs';
@@ -32,7 +32,8 @@ const FinancialWellnessGuide = () => {
                 "url": "https://calczoon.com/calczoon-logo.png"
             }
         },
-        "datePublished": "2023-10-31"
+        "datePublished": "2023-10-31",
+        "dateModified": "2026-11-14"
     };
 
     return (
@@ -80,9 +81,9 @@ const FinancialWellnessGuide = () => {
                           <h2 className="text-3xl font-bold text-primary mb-4 flex items-center"><Landmark className="mr-3" />Pillar 1: Smart Budgeting & Debt Management</h2>
                           <p className="text-slate-300 mb-6">The foundation of financial wellness is understanding where your money goes. A clear view of your income versus your expenses is critical.</p>
                           <div className="space-y-4 bg-slate-800/40 p-6 rounded-lg border border-slate-700">
-                              <p><strong className="text-white">Assess Your Financial Health:</strong> Before you can move forward, you need to know where you stand. Lenders use your Debt-to-Income (DTI) ratio to measure your ability to manage payments. A lower DTI is better. <Link to="/financial/debt-to-income-ratio-calculator" className="text-primary hover:underline font-semibold">Calculate your DTI Ratio now</Link>.</p>
+                              <p><strong className="text-white">Assess Your Financial Health:</strong> Before you can move forward, you need to know where you stand. Lenders assess your debt burden to measure your ability to manage payments. A lower debt load is better. <Link to="/financial-calculators" className="text-primary hover:underline font-semibold">Explore our Financial Calculators</Link>.</p>
                               <p><strong className="text-white">Tackle High-Interest Debt:</strong> High-interest debt, like from credit cards, can be a major barrier to financial wellness. If you're considering a loan to consolidate debt, our <Link to="/financial/loan-calculator" className="text-primary hover:underline font-semibold">Loan Calculator</Link> can help you understand the potential monthly payments and total cost.</p>
-                               <p><strong className="text-white">Pay Off Your Mortgage Faster:</strong> For homeowners, becoming mortgage-free is a huge milestone. Use the <Link to="/financial/mortgage-payoff-calculator" className="text-primary hover:underline font-semibold">Mortgage Payoff Calculator</Link> to see how extra payments could save you thousands and shorten your loan term.</p>
+                               <p><strong className="text-white">Plan Your Mortgage Strategy:</strong> For homeowners, managing home financing is a huge milestone. Use the <Link to="/financial/mortgage-calculator" className="text-primary hover:underline font-semibold">Mortgage Calculator</Link> to estimate monthly payments, loan terms, and total interest.</p>
                           </div>
                       </section>
 
@@ -91,8 +92,8 @@ const FinancialWellnessGuide = () => {
                           <p className="text-slate-300 mb-6">Building wealth is a marathon, not a sprint. These tools help you visualize your future growth and stay motivated.</p>
                           <div className="space-y-4 bg-slate-800/40 p-6 rounded-lg border border-slate-700">
                               <p><strong className="text-white">Visualize Your Growth:</strong> How much could your savings be worth in 5, 10, or 20 years? The <Link to="/financial/savings-calculator" className="text-primary hover:underline font-semibold">Savings Calculator</Link> shows you the power of compound interest and helps motivate you to stick to your savings plan.</p>
-                              <p><strong className="text-white">Understand Basic Returns:</strong> For simpler investments or savings accounts, the <Link to="/financial/simple-interest-calculator" className="text-primary hover:underline font-semibold">Simple Interest Calculator</Link> provides a straightforward look at your potential earnings over time.</p>
-                              <p><strong className="text-white">Maximize Your Investments:</strong> See how your investments are truly performing with our <Link to="/financial/investment-roi-calculator" className="text-primary hover:underline font-semibold">Investment ROI Calculator</Link>. This tool helps you assess whether your investment strategy is working for you.</p>
+                              <p><strong className="text-white">Understand Compounding Returns:</strong> For growing your wealth over time, the <Link to="/financial/compound-interest-calculator" className="text-primary hover:underline font-semibold">Compound Interest Calculator</Link> provides a clear view of your potential investment earnings over time.</p>
+                              <p><strong className="text-white">Plan Systematic Investments:</strong> Model disciplined monthly contributions and forecast portfolio growth with our <Link to="/financial/sip-calculator" className="text-primary hover:underline font-semibold">SIP Calculator</Link>. This tool helps you assess whether your long-term investment strategy is on track.</p>
                           </div>
                       </section>
                       

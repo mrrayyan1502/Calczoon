@@ -1,5 +1,6 @@
 'use client';
 
+import { calculateMacros as calculateMacrosEngine } from '@/lib/engines/health';
 import React, { useState } from 'react';
 import { Target, PieChart, Weight, Utensils, HelpCircle, ShieldAlert, CheckCircle2 } from 'lucide-react';
 import PageHeader from '@/components/PageHeader';
@@ -33,23 +34,24 @@ const MacroCalculator = () => {
 
   const calculateMacros = (e) => {
     e.preventDefault();
-    const cal = parseFloat(calories);
-    if (isNaN(cal) || cal <= 0) {
-      toast({ title: "Invalid Input", description: "Please enter a valid daily calorie goal.", variant: "destructive" });
+    const res = calculateMacrosEngine({ calories, dietType });
+    if (res.error) {
+      toast({ title: "Invalid Input", description: res.error, variant: "destructive" });
       return;
     }
 
-    const plan = dietPlans[dietType];
-    const proteinGrams = Math.round((cal * plan.p) / 4);
-    const carbsGrams = Math.round((cal * plan.c) / 4);
-    const fatGrams = Math.round((cal * plan.f) / 9);
-
-    const newResult = { proteinGrams, carbsGrams, fatGrams, calories: cal, planLabel: plan.label };
+    const newResult = {
+      proteinGrams: res.proteinGrams,
+      carbsGrams: res.carbsGrams,
+      fatGrams: res.fatGrams,
+      calories: res.calories,
+      planLabel: res.planLabel,
+    };
     setResult(newResult);
     saveCalculation({
       type: 'Macronutrients',
-      inputs: { calories: `${cal} kcal`, dietType: plan.label },
-      result: { Protein: `${proteinGrams}g`, Carbs: `${carbsGrams}g`, Fat: `${fatGrams}g` }
+      inputs: { calories: `${res.calories} kcal`, dietType: res.planLabel },
+      result: { Protein: `${res.proteinGrams}g`, Carbs: `${res.carbsGrams}g`, Fat: `${res.fatGrams}g` }
     });
     toast({ title: "Macros Calculated!", description: "Your daily macronutrient targets are ready." });
   };
@@ -107,7 +109,7 @@ const MacroCalculator = () => {
           <div className="lg:col-span-2">
             <Card className="bg-slate-800/50 border-slate-700">
               <CardHeader>
-                <CardTitle className="text-white text-xl">Calculate Your Daily Macronutrient Targets</CardTitle>
+                <CardTitle as="h2" className="text-white text-xl">Calculate Your Daily Macronutrient Targets</CardTitle>
                 <CardDescription className="text-slate-300">
                   Enter your daily target calorie budget to compute the exact grams of protein, carbohydrates, and dietary fats required.
                 </CardDescription>
@@ -137,7 +139,7 @@ const MacroCalculator = () => {
                   <div className="space-y-2">
                     <Label htmlFor="dietType" className="text-slate-200">Nutritional Strategy / Split</Label>
                     <Select value={dietType} onValueChange={setDietType}>
-                      <SelectTrigger className="w-full bg-slate-900 border-slate-700 text-white">
+                      <SelectTrigger id="dietType" aria-label="Nutritional Strategy / Split" className="w-full bg-slate-900 border-slate-700 text-white">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent className="bg-slate-900 border-slate-700 text-slate-100">

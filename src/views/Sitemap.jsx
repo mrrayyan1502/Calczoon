@@ -7,7 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 const mainPages = [
   { path: '/', name: 'Home' },
-  { path: '/tools', name: 'All Calculators' },
+  { path: '/calculators', name: 'All Calculators' },
   { path: '/about', name: 'About Us' },
   { path: '/contact', name: 'Contact' },
   { path: '/privacy', name: 'Privacy Policy' },
@@ -36,6 +36,7 @@ const healthCalculators = [
   { path: '/health/body-fat-calculator', name: 'Body Fat Calculator' },
   { path: '/health/calories-burned-calculator', name: 'Calories Burned Calculator' },
   { path: '/health/water-intake-calculator', name: 'Water Intake Calculator' },
+  { path: '/health/pregnancy-due-date-calculator', name: 'Pregnancy Due Date Calculator' },
 ];
 
 const mathCalculators = [
@@ -58,13 +59,13 @@ const lifestyleCalculators = [
 ];
 
 const blogPosts = [
-    { path: '/blog/how-to-calculate-compound-interest', name: 'How to Calculate Compound Interest Easily' },
-    { path: '/blog/what-is-bmi', name: 'What is BMI and How to Use a BMI Calculator' },
+    { path: '/blog/compound-interest-guide', name: 'How to Calculate Compound Interest Easily' },
+    { path: '/blog/understanding-bmi', name: 'Understanding BMI: History, Science & Health Guide' },
     { path: '/blog/top-financial-calculators-for-financial-planning', name: 'Top 5 Financial Calculators to Plan Your Budget' },
-    { path: '/blog/how-our-loan-calculator-helps-you-save-money', name: 'How Our Loan Calculator Helps You Save Money' },
-    { path: "/blog/3-ways-to-use-macro-calculator-for-weight-loss", name: "3 Simple Ways to Use a Macro Calculator for Your Weight Loss Goals" },
+    { path: '/blog/loan-calculator-guide', name: 'How Our Loan Calculator Helps You Save Money' },
+    { path: "/blog/macro-calculator-guide", name: "3 Simple Ways to Use a Macro Calculator for Your Weight Loss Goals" },
     { path: "/blog/financial-wellness-guide", name: "The Ultimate Guide to Financial Wellness" },
-    { path: "/blog/how-to-use-tdee-calculator", name: "How to Use TDEE Calculator for Weight Loss" },
+    { path: "/blog/tdee-calculator-guide", name: "How to Use TDEE Calculator for Weight Loss" },
     { path: "/blog/simplifying-complex-math", name: "Simplifying Complex Math with Our Online Tools" },
 ];
 

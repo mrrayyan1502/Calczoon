@@ -36,6 +36,7 @@ const FinancialCalculators = () => {
                     </p>
                 </motion.div>
 
+                <h2 className="text-2xl font-bold text-white mb-6">Available Financial Calculators</h2>
                 <motion.div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5, delay: 0.2 }}>
                     {financialCalculators.map((calc, index) => (
                         <motion.div key={calc.path} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: index * 0.05 }}>
@@ -61,6 +62,52 @@ const FinancialCalculators = () => {
                         </motion.div>
                     ))}
                 </motion.div>
+            
+                {/* Educational Methodology & Planning Section */}
+                <div className="mt-16 border-t border-slate-700/60 pt-12 text-slate-300 space-y-10">
+                    <div>
+                        <h2 className="text-3xl font-extrabold text-white mb-4">Navigating Debt, Compounding & Long-Term Financial Planning</h2>
+                        <p className="text-base text-slate-300 leading-relaxed mb-4">
+                            Sound personal financial management relies on distinguishing between debt amortization structures and compounding asset accumulation. When borrowing capital for personal loans or home mortgages, interest accrues against your outstanding principal balance according to fixed or adjustable repayment schedules. Conversely, wealth building strategies—such as Systematic Investment Plans (SIP) and compound growth portfolios—benefit from exponential growth where investment returns earn additional returns over extended time horizons.
+                        </p>
+                        <p className="text-base text-slate-300 leading-relaxed">
+                            CalcZoon provides specialized mathematical engines to eliminate guesswork across borrowing, saving, and investing decisions. Whether projecting long-term nest eggs or structuring rapid debt payoff schedules, each tool is grounded in established financial formulas.
+                        </p>
+                    </div>
+
+                    <div className="grid md:grid-cols-2 gap-8">
+                        <div className="bg-slate-900/60 border border-slate-700/70 p-6 rounded-2xl">
+                            <h3 className="text-xl font-bold text-white mb-3 flex items-center gap-2">
+                                <DollarSign className="w-5 h-5 text-emerald-400" /> Key Calculation Methodologies & Assumptions
+                            </h3>
+                            <ul className="space-y-3 text-sm text-slate-300 leading-relaxed list-disc list-inside">
+                                <li>
+                                    <strong>Amortization Models:</strong> Our <Link to="/financial/mortgage-calculator" className="text-emerald-400 hover:underline font-semibold">Mortgage Calculator</Link> and <Link to="/financial/loan-calculator" className="text-emerald-400 hover:underline font-semibold">Loan EMI Calculator</Link> use standard reducing-balance amortization algorithms (monthly compounding) to isolate principal reduction from interest costs. For in-depth strategies, explore our <Link to="/blog/loan-calculator-guide" className="text-emerald-400 hover:underline font-semibold">Loan Amortization Guide</Link>.
+                                </li>
+                                <li>
+                                    <strong>Compound Frequency:</strong> In our <Link to="/financial/compound-interest-calculator" className="text-emerald-400 hover:underline font-semibold">Compound Interest Calculator</Link>, returns can compound annually, semi-annually, quarterly, or monthly with regular contributions. Learn the mechanics in our <Link to="/blog/compound-interest-guide" className="text-emerald-400 hover:underline font-semibold">Compound Interest Guide</Link>.
+                                </li>
+                                <li>
+                                    <strong>Systematic Dollar-Cost Averaging:</strong> The <Link to="/financial/sip-calculator" className="text-emerald-400 hover:underline font-semibold">SIP Calculator</Link> calculates future wealth from recurring monthly deposits into mutual funds. Read our <Link to="/blog/sip-calculator-guide" className="text-emerald-400 hover:underline font-semibold">Complete Guide to SIPs</Link>.
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div className="bg-slate-900/60 border border-slate-700/70 p-6 rounded-2xl">
+                            <h3 className="text-xl font-bold text-white mb-3 flex items-center gap-2">
+                                <ShieldCheck className="w-5 h-5 text-emerald-400" /> Planning Limitations & Real-World Variables
+                            </h3>
+                            <p className="text-sm text-slate-300 leading-relaxed mb-3">
+                                Online mathematical models provide deterministic projections based on fixed inputs. Real-world financial outcomes are influenced by several dynamic economic factors:
+                            </p>
+                            <ul className="space-y-2 text-sm text-slate-300 leading-relaxed list-disc list-inside">
+                                <li><strong>Inflation & Purchasing Power:</strong> Even modest inflation erodes future purchasing power. Our <Link to="/financial/retirement-calculator" className="text-emerald-400 hover:underline font-semibold">Retirement Calculator</Link> incorporates inflation adjustments to estimate sustainable real withdrawals.</li>
+                                <li><strong>Tax Liabilities:</strong> Tax treatment on capital gains, dividend yields, and retirement distributions varies by jurisdiction and tax bracket.</li>
+                                <li><strong>Market Volatility:</strong> Actual mutual fund returns fluctuate annually and do not follow constant straight-line compounding.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
             </div>
         </>
     );

@@ -126,7 +126,7 @@ function App() {
             <Route path="privacy" element={<Privacy />} />
             <Route path="contact" element={<Contact />} />
             <Route path="history" element={<History />} />
-            <Route path="tools" element={<Tools />} />
+            <Route path="tools" element={<Navigate to="/calculators" replace />} />
             <Route path="blog" element={<Blog />} />
             <Route path="sitemap" element={<Sitemap />} />
             <Route path="partners" element={<Partners />} />
@@ -144,7 +144,7 @@ function App() {
             <Route path="blog/tdee-calculator-guide" element={<TdeeBlog />} />
             <Route path="blog/top-financial-calculators-for-financial-planning" element={<FinancialBlog />} />
             <Route path="blog/simplifying-complex-math" element={<MathBlog />} />
-            <Route path="blog/bmi-calculator-guide" element={<BmiBlog />} />
+            <Route path="blog/bmi-calculator-guide" element={<Navigate to="/blog/understanding-bmi" replace />} />
             <Route path="blog/loan-calculator-guide" element={<LoanBlog />} />
             <Route path="blog/compound-interest-guide" element={<CompoundInterestBlog />} />
             <Route path="blog/body-fat-percentage-guide" element={<BodyFatBlog />} />
@@ -165,7 +165,7 @@ function App() {
             {/* Old Blog routes for SEO */}
             <Route path="blog/how-to-use-macro-calculator-for-weight-loss" element={<Navigate to="/blog/macro-calculator-guide" replace />} />
             <Route path="blog/how-to-use-tdee-calculator" element={<Navigate to="/blog/tdee-calculator-guide" replace />} />
-            <Route path="blog/what-is-bmi" element={<Navigate to="/blog/bmi-calculator-guide" replace />} />
+            <Route path="blog/what-is-bmi" element={<Navigate to="/blog/understanding-bmi" replace />} />
             <Route path="blog/how-loan-calculator-saves-money" element={<Navigate to="/blog/loan-calculator-guide" replace />} />
             <Route path="blog/how-to-calculate-compound-interest" element={<Navigate to="/blog/compound-interest-guide" replace />} />
             <Route path="blog/what-is-body-fat-percentage" element={<Navigate to="/blog/body-fat-percentage-guide" replace />} />

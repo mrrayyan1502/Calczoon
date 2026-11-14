@@ -21,9 +21,35 @@ const BlogPost = () => {
     { question: "Should I measure my body fat every day?", answer: "No, daily fluctuations can be misleading. It's best to measure body fat every 2-4 weeks, under the same conditions (e.g., in the morning before eating), to get an accurate sense of your progress." }
   ];
 
+  const blogSchema = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": `https://calczoon.com${canonicalUrl}`
+    },
+    "headline": pageTitle,
+    "description": pageDescription,
+    "image": "https://calczoon.com/og-preview.png",
+    "author": {
+      "@type": "Organization",
+      "name": "CalcZoon"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "CalcZoon",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://calczoon.com/logo.png"
+      }
+    },
+    "datePublished": "2023-10-31",
+    "dateModified": "2026-11-14"
+  };
+
   return (
     <>
-      <Seo title={pageTitle} description={pageDescription} canonicalUrl={canonicalUrl} faqSchema={faqItems} />
+      <Seo title={pageTitle} description={pageDescription} canonicalUrl={canonicalUrl} schema={blogSchema} faqSchema={faqItems} />
       <div className="w-full max-w-4xl mx-auto py-12 px-4 sm:px-6 lg:px-8 text-slate-300">
         <motion.article initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
           <header className="mb-8 text-center">

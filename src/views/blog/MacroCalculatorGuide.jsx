@@ -14,9 +14,9 @@ const MacroCalculatorGuide = () => {
         "@type": "BlogPosting",
         "mainEntityOfPage": {
             "@type": "WebPage",
-            "@id": "https://calczoon.com/blog/how-to-use-macro-calculator-for-weight-loss"
+            "@id": "https://calczoon.com/blog/macro-calculator-guide"
         },
-        "headline": "A Beginner's Guide to Using a Macro Calculator for Fitness",
+        "headline": "How to Count & Balance Macronutrients for Fitness Goals for Fitness",
         "description": "Learn how to use a macro calculator to create a sustainable plan for weight loss or muscle gain. Our guide simplifies macros (protein, carbs, fat) for you.",
         "image": "https://images.unsplash.com/photo-1498837167922-ddd27525d352",
         "author": {
@@ -31,13 +31,14 @@ const MacroCalculatorGuide = () => {
                 "url": "https://calczoon.com/calczoon-logo.png"
             }
         },
-        "datePublished": "2025-11-19"
+        "datePublished": "2025-11-19",
+        "dateModified": "2026-11-14"
     };
 
     return (
         <>
             <Seo
-                title="A Beginner's Guide to Using a Macro Calculator for Fitness"
+                title="How to Count & Balance Macros for Fitness Goals"
                 description="Learn how to use a macro calculator to create a sustainable plan for weight loss or muscle gain. Our guide simplifies macros (protein, carbs, fat) for you."
                 canonicalUrl="/blog/macro-calculator-guide"
                 schema={blogSchema}

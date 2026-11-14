@@ -8,7 +8,7 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 
 const TriangleBlog = () => {
-    const pageTitle = "Triangle Area Calculator: A Complete Guide";
+    const pageTitle = "How to Calculate Triangle Area: Formulas & Proofs";
     const pageDescription = "Learn how to find the area of any triangle with our easy-to-use Triangle Area Calculator. This guide covers formulas for all triangle types and provides practical examples.";
     const canonicalUrl = "/blog/triangle-area-guide";
 
@@ -35,13 +35,39 @@ const TriangleBlog = () => {
         }
     ];
 
-    return (
+    const blogSchema = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": `https://calczoon.com${canonicalUrl}`
+    },
+    "headline": pageTitle,
+    "description": pageDescription,
+    "image": "https://calczoon.com/og-preview.png",
+    "author": {
+      "@type": "Organization",
+      "name": "CalcZoon"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "CalcZoon",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://calczoon.com/logo.png"
+      }
+    },
+    "datePublished": "2023-10-31",
+    "dateModified": "2026-11-14"
+  };
+
+  return (
         <>
-            <Seo title={pageTitle} description={pageDescription} canonicalUrl={canonicalUrl} faqSchema={faqItems} />
+            <Seo title={pageTitle} description={pageDescription} canonicalUrl={canonicalUrl} schema={blogSchema} faqSchema={faqItems} />
             <div className="w-full max-w-4xl mx-auto py-12 px-4 text-slate-300">
                 <motion.article initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="prose prose-lg prose-invert mx-auto">
                     <header className="mb-8 text-center">
-                        <h1 className="text-4xl md:text-5xl font-extrabold text-white mb-4">Triangle Area Calculator: A Complete Guide</h1>
+                        <h1 className="text-4xl md:text-5xl font-extrabold text-white mb-4">How to Calculate Triangle Area: Formulas & Geometric Proofs</h1>
                         <p className="text-lg text-slate-300">Master the geometry of triangles and effortlessly calculate area for any project with our comprehensive guide and free online tool.</p>
                     </header>
 

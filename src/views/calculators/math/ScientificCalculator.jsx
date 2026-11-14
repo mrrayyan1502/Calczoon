@@ -1,5 +1,6 @@
 'use client';
 
+import { evaluateScientificExpression as evaluateScientificExpressionEngine } from '@/lib/engines/math';
 import React, { useState } from 'react';
 import Link from 'next/link';
 import Seo from '@/components/Seo';
@@ -52,44 +53,13 @@ const ScientificCalculator = () => {
   };
 
   const evaluate = () => {
-    try {
-      let finalExpr = expression;
-
-      // Handle custom symbols and mappings
-      finalExpr = finalExpr.replace(/x/g, '*');
-      finalExpr = finalExpr.replace(/÷/g, '/');
-      finalExpr = finalExpr.replace(/π/g, 'Math.PI');
-      finalExpr = finalExpr.replace(/e/g, 'Math.E');
-      finalExpr = finalExpr.replace(/√\(/g, 'Math.sqrt(');
-      finalExpr = finalExpr.replace(/\^/g, '**');
-      
-      // Handle trigonometric degrees vs radians conversions
-      if (angleMode === 'deg') {
-        finalExpr = finalExpr.replace(/Math\.sin\((.*?)\)/g, 'Math.sin(($1) * Math.PI / 180)');
-        finalExpr = finalExpr.replace(/Math\.cos\((.*?)\)/g, 'Math.cos(($1) * Math.PI / 180)');
-        finalExpr = finalExpr.replace(/Math\.tan\((.*?)\)/g, 'Math.tan(($1) * Math.PI / 180)');
-      }
-
-      // Safe evaluation using Function constructor
-      // Block any dangerous characters or words to prevent injection risks
-      if (/[a-zA-Z_]/.test(finalExpr.replace(/Math\.[a-z0-9]+/gi, ''))) {
-        throw new Error('Invalid Expression');
-      }
-
-      const resultValue = new Function(`return (${finalExpr})`)();
-      
-      if (resultValue === undefined || isNaN(resultValue) || !isFinite(resultValue)) {
-        setDisplay('Error');
-        setExpression('');
-      } else {
-        // Format decimal precision to avoid floating point anomalies
-        const formattedResult = parseFloat(resultValue.toFixed(10)).toString();
-        setDisplay(formattedResult);
-        setExpression(formattedResult);
-      }
-    } catch (e) {
+    const res = evaluateScientificExpressionEngine(expression, angleMode);
+    if (res.error) {
       setDisplay('Error');
       setExpression('');
+    } else {
+      setDisplay(res.resultString);
+      setExpression(res.resultString);
     }
   };
 
@@ -268,7 +238,7 @@ const ScientificCalculator = () => {
           <aside className="lg:col-span-1 space-y-6">
             <Card className="bg-slate-800/40 backdrop-blur-md border-slate-700/60 shadow-xl rounded-2xl">
               <CardHeader>
-                <CardTitle className="text-white flex items-center gap-2">
+                <CardTitle as="h2" className="text-white flex items-center gap-2">
                   <Compass className="w-5 h-5 text-sky-400" /> Operational Rules
                 </CardTitle>
               </CardHeader>

@@ -1,5 +1,6 @@
 'use client';
 
+import { convertUnit as convertUnitEngine } from '@/lib/engines/lifestyle';
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
@@ -49,49 +50,27 @@ const UnitConverter = () => {
 
   const handleLengthConvert = (e) => {
     e.preventDefault();
-    const val = parseFloat(inputValue);
-    if (isNaN(val)) return;
+    const res = convertUnitEngine({ category: 'length', value: inputValue, fromUnit, toUnit });
+    if (res.error || isNaN(res.result)) return;
 
-    const fromObj = lengthUnits.find(u => u.value === fromUnit);
-    const toObj = lengthUnits.find(u => u.value === toUnit);
-
-    if (!fromObj || !toObj) return;
-
-    // Convert to base unit (meters) then to target unit
-    const baseValue = val * fromObj.ratio;
-    const converted = baseValue / toObj.ratio;
-
-    const formattedResult = converted < 0.001 ? converted.toExponential(4) : converted.toLocaleString(undefined, { maximumFractionDigits: 4 });
-    setResult(formattedResult);
-
+    setResult(res.resultFormatted);
     saveCalculation({
       type: 'Length Conversion',
-      inputs: { value: val, from: fromObj.label, to: toObj.label },
-      result: { Converted: `${formattedResult} ${toUnit}` }
+      inputs: { value: inputValue, from: fromUnit, to: toUnit },
+      result: { Converted: `${res.resultFormatted} ${toUnit}` }
     });
   };
 
   const handleWeightConvert = (e) => {
     e.preventDefault();
-    const val = parseFloat(weightInputValue);
-    if (isNaN(val)) return;
+    const res = convertUnitEngine({ category: 'weight', value: weightInputValue, fromUnit: fromWeightUnit, toUnit: toWeightUnit });
+    if (res.error || isNaN(res.result)) return;
 
-    const fromObj = weightUnits.find(u => u.value === fromWeightUnit);
-    const toObj = weightUnits.find(u => u.value === toWeightUnit);
-
-    if (!fromObj || !toObj) return;
-
-    // Convert to base unit (kg) then to target unit
-    const baseValue = val * fromObj.ratio;
-    const converted = baseValue / toObj.ratio;
-
-    const formattedResult = converted < 0.001 ? converted.toExponential(4) : converted.toLocaleString(undefined, { maximumFractionDigits: 4 });
-    setWeightResult(formattedResult);
-
+    setWeightResult(res.resultFormatted);
     saveCalculation({
       type: 'Weight Conversion',
-      inputs: { value: val, from: fromObj.label, to: toObj.label },
-      result: { Converted: `${formattedResult} ${toWeightUnit}` }
+      inputs: { value: weightInputValue, from: fromWeightUnit, to: toWeightUnit },
+      result: { Converted: `${res.resultFormatted} ${toWeightUnit}` }
     });
   };
 
@@ -165,7 +144,7 @@ const UnitConverter = () => {
           <div className="lg:col-span-2">
             <Card className="bg-slate-800/40 backdrop-blur-md border-slate-700/60 shadow-xl rounded-2xl overflow-hidden">
               <CardHeader className="bg-slate-800/20 border-b border-slate-700/30">
-                <CardTitle className="text-white">Convert Physical Units</CardTitle>
+                <CardTitle as="h2" className="text-white">Convert Physical Units</CardTitle>
                 <CardDescription>Select unit type and convert between metric and imperial dimensions</CardDescription>
               </CardHeader>
               <CardContent className="p-6">

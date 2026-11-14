@@ -1,5 +1,6 @@
 'use client';
 
+import { calculateLoan as calculateLoanEngine } from '@/lib/engines/financial';
 import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
@@ -31,28 +32,22 @@ const LoanCalculator = () => {
 
   const calculateLoan = (e) => {
     e.preventDefault();
-    const P = parseFloat(loanAmount);
-    const annualRate = parseFloat(interestRate);
-    const termYears = parseFloat(loanTerm);
+    const res = calculateLoanEngine({
+      loanAmount,
+      interestRate,
+      loanTermYears: loanTerm,
+    });
 
-    if (isNaN(P) || isNaN(annualRate) || isNaN(termYears) || P <= 0 || annualRate < 0 || termYears <= 0) {
-      setResult({ error: "Please enter valid positive numbers for all fields." });
+    if (res.error) {
+      setResult({ error: res.error });
       return;
     }
 
-    const i = annualRate / 100 / 12;
-    const n = termYears * 12;
-    
-    // Handle 0% interest rate case
-    const M = i === 0 ? P / n : P * (i * Math.pow(1 + i, n)) / (Math.pow(1 + i, n) - 1);
-    const totalPayment = M * n;
-    const totalInterest = totalPayment - P;
-
     const newResult = {
-      monthlyPayment: M.toFixed(2),
-      totalPayment: totalPayment.toFixed(2),
-      totalInterest: totalInterest.toFixed(2),
-      loanAmount: P.toFixed(2)
+      monthlyPayment: res.monthlyPaymentFormatted,
+      totalPayment: res.totalPaymentFormatted,
+      totalInterest: res.totalInterestFormatted,
+      loanAmount: res.loanAmountFormatted,
     };
     setResult(newResult);
     saveCalculation({
@@ -85,7 +80,7 @@ const LoanCalculator = () => {
             <Card className="bg-slate-800/50 border-slate-700">
               <CardHeader>
                 <div className="flex justify-between items-center">
-                  <CardTitle className="text-white">Loan Parameters</CardTitle>
+                  <CardTitle as="h2" className="text-white">Loan Parameters</CardTitle>
                   <div className="flex gap-2">
                     {['USD', 'GBP', 'EUR'].map((curr) => (
                       <Button

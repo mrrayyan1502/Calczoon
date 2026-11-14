@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Zap, Target, ShieldCheck, CheckCircle2, Award, Cpu, BookOpen, Users } from 'lucide-react';
+import { Zap, Target, ShieldCheck, CheckCircle2, Award, Cpu, BookOpen, Users, AlertCircle, Mail } from 'lucide-react';
 import Seo from '@/components/Seo';
 
 const AboutPage = () => {
@@ -156,7 +156,42 @@ const AboutPage = () => {
                     </div>
                 </div>
 
-                {/* Section 4: Privacy & Technology */}
+                {/* Section 4: Error Reporting & Editorial Corrections */}
+                <div className="bg-slate-800/50 border border-slate-700/60 rounded-2xl p-8 md:p-10 shadow-xl mb-12">
+                    <div className="flex items-center gap-3 mb-6">
+                        <div className="p-3 bg-primary/20 rounded-xl">
+                            <AlertCircle className="h-7 w-7 text-primary" />
+                        </div>
+                        <h2 className="text-2xl md:text-3xl font-bold text-white">How Users Can Report Errors & Request Corrections</h2>
+                    </div>
+                    <div className="space-y-4 text-slate-300 text-base leading-relaxed">
+                        <p>
+                            We treat mathematical accuracy and user trust with the highest priority. If you encounter an unexpected calculation result, an edge case where a formula breaks, or a typographical discrepancy in our worked examples, we actively encourage you to report it.
+                        </p>
+                        <div className="bg-slate-900/60 border border-slate-700/70 p-6 rounded-xl space-y-3">
+                            <h3 className="text-lg font-bold text-white flex items-center gap-2">
+                                <Mail className="h-5 w-5 text-emerald-400" /> Error Submission Process
+                            </h3>
+                            <p className="text-sm text-slate-300">
+                                Send an email directly to our editorial and development team at <a href="mailto:calczy2025@gmail.com" className="text-primary hover:underline font-semibold">calczy2025@gmail.com</a> with the subject line <code>Correction Request: [Calculator Name]</code>.
+                            </p>
+                            <p className="text-sm text-slate-300">
+                                To help our team reproduce and investigate promptly, please include:
+                            </p>
+                            <ul className="list-disc list-inside text-xs sm:text-sm text-slate-400 space-y-1 pl-2">
+                                <li>The exact calculator URL (e.g., <code>/financial/mortgage-calculator</code>).</li>
+                                <li>The exact numerical inputs you entered (including units selected).</li>
+                                <li>The output received versus your independently expected result.</li>
+                                <li>Any reference standard, textbook, or banking guideline you are comparing against.</li>
+                            </ul>
+                            <p className="text-sm text-slate-300 pt-2">
+                                Our engineering team reviews reported discrepancies within 48 business hours. If an error or rounding bug is confirmed, we correct the formula logic, add an automated regression test to our verification suite, and deploy the fix immediately.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                {/* Section 5: Privacy & Technology */}
                 <div className="bg-slate-800/30 rounded-2xl p-8 border border-slate-700/50 mb-12">
                     <h2 className="text-2xl font-bold text-white mb-4 flex items-center gap-2">
                         <BookOpen className="h-6 w-6 text-primary" /> Client-Side Privacy & Modern Architecture

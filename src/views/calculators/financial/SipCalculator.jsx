@@ -1,5 +1,6 @@
 'use client';
 
+import { calculateSIP as calculateSIPEngine } from '@/lib/engines/financial';
 import React, { useState } from 'react';
 import Seo from '@/components/Seo';
 import { Link } from 'react-router-dom';
@@ -36,39 +37,33 @@ const SipCalculator = () => {
 
   const calculateSip = (e) => {
     e.preventDefault();
-    const P = parseFloat(monthlyInvestment);
-    const i = parseFloat(expectedReturn);
-    const y = parseFloat(years);
+    const res = calculateSIPEngine({
+      monthlyInvestment,
+      expectedReturnAnnual: expectedReturn,
+      years,
+    });
 
-    if (isNaN(P) || isNaN(i) || isNaN(y) || P <= 0 || i <= 0 || y <= 0) {
-      toast({ title: "Invalid Input", description: "Please enter positive numerical values for all fields.", variant: "destructive" });
+    if (res.error) {
+      toast({ title: "Invalid Input", description: res.error, variant: "destructive" });
       return;
     }
 
-    const monthlyRate = i / 12 / 100;
-    const months = y * 12;
-
-    // SIP Future Value formula (Annuity Due): FV = P * [((1 + r)^n - 1) / r] * (1 + r)
-    const futureValue = P * ((Math.pow(1 + monthlyRate, months) - 1) / monthlyRate) * (1 + monthlyRate);
-    const totalInvested = P * months;
-    const wealthGained = futureValue - totalInvested;
-
     const newResult = {
-      invested: totalInvested.toFixed(0),
-      wealth: wealthGained.toFixed(0),
-      total: futureValue.toFixed(0),
-      investedPercent: Math.round((totalInvested / futureValue) * 100),
-      wealthPercent: Math.round((wealthGained / futureValue) * 100),
-      years: y,
+      invested: res.invested,
+      wealth: res.wealth,
+      total: res.total,
+      investedPercent: res.investedPercent,
+      wealthPercent: res.wealthPercent,
+      years: res.years,
     };
 
     setResult(newResult);
     saveCalculation({
       type: 'SIP',
       inputs: {
-        'Monthly Deposit': `${getCurrencySymbol()}${P.toLocaleString()}`,
-        'Expected Return': `${i}%`,
-        'Time Period': `${y} Years`
+        'Monthly Deposit': `${getCurrencySymbol()}${(parseFloat(monthlyInvestment) || 0).toLocaleString()}`,
+        'Expected Return': `${expectedReturn}%`,
+        'Time Period': `${years} Years`
       },
       result: {
         'Future Value': `${getCurrencySymbol()}${Number(newResult.total).toLocaleString()}`,
@@ -119,7 +114,7 @@ const SipCalculator = () => {
           <div className="lg:col-span-2">
             <Card className="bg-slate-800/40 backdrop-blur-md border-slate-700/60 shadow-xl rounded-2xl overflow-hidden">
               <CardHeader className="bg-slate-800/20 border-b border-slate-700/30">
-                <CardTitle className="text-white text-xl">Systematic Investment Projection</CardTitle>
+                <CardTitle as="h2" className="text-white text-xl">Systematic Investment Projection</CardTitle>
                 <CardDescription className="text-slate-300">
                   Input your recurring monthly contribution, expected annual growth rate, and investment timeline.
                 </CardDescription>

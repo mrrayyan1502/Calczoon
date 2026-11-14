@@ -1,5 +1,6 @@
 'use client';
 
+import { calculateDiscount as calculateDiscountEngine } from '@/lib/engines/lifestyle';
 import React, { useState } from 'react';
 import Link from 'next/link';
 import Seo from '@/components/Seo';
@@ -27,45 +28,32 @@ const DiscountCalculator = () => {
 
   const calculateDiscount = (e) => {
     e.preventDefault();
-    const price = parseFloat(originalPrice);
-    const d1 = parseFloat(discountPercent) || 0;
-    const d2 = parseFloat(additionalDiscount) || 0;
-    const tax = parseFloat(taxPercent) || 0;
+    const res = calculateDiscountEngine({
+      originalPrice,
+      discountPercent,
+      additionalDiscount,
+      taxPercent,
+    });
 
-    if (isNaN(price) || price <= 0 || d1 < 0 || d2 < 0 || tax < 0 || d1 > 100 || d2 > 100) {
-      toast({ title: "Invalid Input", description: "Please enter valid numerical values.", variant: "destructive" });
+    if (res.error) {
+      toast({ title: "Invalid Input", description: res.error, variant: "destructive" });
       return;
     }
 
-    // First discount
-    const firstDiscountAmount = price * (d1 / 100);
-    const priceAfterFirst = price - firstDiscountAmount;
-
-    // Additional stackable discount (applied sequentially to already reduced price)
-    const secondDiscountAmount = priceAfterFirst * (d2 / 100);
-    const priceBeforeTax = priceAfterFirst - secondDiscountAmount;
-
-    // Tax calculation
-    const taxAmount = priceBeforeTax * (tax / 100);
-    const finalPrice = priceBeforeTax + taxAmount;
-    
-    const totalSavings = price - priceBeforeTax;
-    const effectiveDiscountPercent = ((totalSavings / price) * 100).toFixed(1);
-
     const newResult = {
-      savings: totalSavings.toFixed(2),
-      finalPrice: finalPrice.toFixed(2),
-      taxAmount: taxAmount.toFixed(2),
-      discountedPrice: priceBeforeTax.toFixed(2),
-      firstDiscount: firstDiscountAmount.toFixed(2),
-      secondDiscount: secondDiscountAmount.toFixed(2),
-      effectiveDiscountPercent
+      savings: res.savingsFormatted,
+      finalPrice: res.finalPriceFormatted,
+      taxAmount: res.taxAmountFormatted,
+      discountedPrice: res.discountedPriceFormatted,
+      firstDiscount: res.firstDiscountFormatted,
+      secondDiscount: res.secondDiscountFormatted,
+      effectiveDiscountPercent: res.effectiveDiscountPercent,
     };
 
     setResult(newResult);
     saveCalculation({
       type: 'Discount',
-      inputs: { originalPrice: price, discount: d1, additionalDiscount: d2, tax },
+      inputs: { originalPrice, discount: discountPercent, additionalDiscount, tax: taxPercent },
       result: { finalPrice: newResult.finalPrice, totalSavings: newResult.savings }
     });
     toast({ title: "Discount Calculated!", description: `You save $${newResult.savings}!` });
@@ -150,7 +138,7 @@ const DiscountCalculator = () => {
           <div className="lg:col-span-2">
             <Card className="bg-slate-800/40 backdrop-blur-md border-slate-700/60 shadow-xl rounded-2xl overflow-hidden">
               <CardHeader className="bg-slate-800/20 border-b border-slate-700/30">
-                <CardTitle className="text-white">Calculate Sales Price & Savings</CardTitle>
+                <CardTitle as="h2" className="text-white">Calculate Sales Price & Savings</CardTitle>
                 <CardDescription>Enter original price, primary discount, stackable promo coupons, and sales tax</CardDescription>
               </CardHeader>
               <CardContent className="p-6">
@@ -527,8 +515,8 @@ const DiscountCalculator = () => {
               <Link href="/financial/currency-converter" className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 text-emerald-400 border border-slate-800 text-xs hover:border-emerald-500/50 transition-colors">
                 Currency Converter <ArrowRight className="w-3.5 h-3.5" />
               </Link>
-              <Link href="/financial/vat-calculator" className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 text-emerald-400 border border-slate-800 text-xs hover:border-emerald-500/50 transition-colors">
-                VAT & Sales Tax Calculator <ArrowRight className="w-3.5 h-3.5" />
+              <Link href="/financial-calculators" className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 text-emerald-400 border border-slate-800 text-xs hover:border-emerald-500/50 transition-colors">
+                Financial Calculators <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
           </div>
