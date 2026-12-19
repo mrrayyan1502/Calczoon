@@ -81,13 +81,13 @@ const LifestyleCalculators = () => {
               </h3>
               <ul className="space-y-3 text-sm text-slate-300 leading-relaxed list-disc list-inside">
                 <li>
-                  <strong>Chronological Age & Dates:</strong> The <Link to="/lifestyle/age-calculator" className="text-amber-400 hover:underline font-semibold">Age Calculator</Link> and <Link to="/lifestyle/date-calculator" className="text-amber-400 hover:underline font-semibold">Date Calculator</Link> handle Gregorian calendar rules, varying month lengths, and leap years. Read our <Link to="/blog/age-calculator-guide" className="text-amber-400 hover:underline font-semibold">Calendrical Math Guide</Link>.
+                  <strong>Chronological Age & Dates:</strong> The <Link to="/lifestyle/age-calculator" className="text-amber-400 hover:underline font-semibold">Age Calculator</Link> and <Link to="/lifestyle/date-calculator" className="text-amber-400 hover:underline font-semibold">Date Calculator</Link> handle Gregorian calendar rules, varying month lengths, and leap years. Read our <Link to="/lifestyle/age-calculator" className="text-amber-400 hover:underline font-semibold">Calendrical Math Guide</Link>.
                 </li>
                 <li>
-                  <strong>Retail Savings:</strong> The <Link to="/lifestyle/discount-calculator" className="text-amber-400 hover:underline font-semibold">Discount Calculator</Link> accounts for sequential percentage discounts and sales tax. Review our <Link to="/blog/discount-shopping-guide" className="text-amber-400 hover:underline font-semibold">Smart Shopping & Discounts Guide</Link>.
+                  <strong>Retail Savings:</strong> The <Link to="/lifestyle/discount-calculator" className="text-amber-400 hover:underline font-semibold">Discount Calculator</Link> accounts for sequential percentage discounts and sales tax. Review our <Link to="/lifestyle/discount-calculator" className="text-amber-400 hover:underline font-semibold">Smart Shopping & Discounts Guide</Link>.
                 </li>
                 <li>
-                  <strong>Travel & Road Trips:</strong> Estimate gas expenses and cost-per-passenger using our <Link to="/lifestyle/fuel-cost-calculator" className="text-amber-400 hover:underline font-semibold">Fuel Cost Calculator</Link> and check our <Link to="/blog/fuel-cost-guide" className="text-amber-400 hover:underline font-semibold">Fuel Efficiency Guide</Link>.
+                  <strong>Travel & Road Trips:</strong> Estimate gas expenses and cost-per-passenger using our <Link to="/lifestyle/fuel-cost-calculator" className="text-amber-400 hover:underline font-semibold">Fuel Cost Calculator</Link> and check our <Link to="/lifestyle/fuel-cost-calculator" className="text-amber-400 hover:underline font-semibold">Fuel Efficiency Guide</Link>.
                 </li>
                 <li>
                   <strong>Dining & Hospitality:</strong> Split restaurant bills and customize gratuity percentages easily with our <Link to="/lifestyle/tip-calculator" className="text-amber-400 hover:underline font-semibold">Tip Calculator</Link>.

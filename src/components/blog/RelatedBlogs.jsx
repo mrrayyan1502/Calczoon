@@ -9,9 +9,6 @@ const allBlogs = [
   // Financial
   { path: '/blog/sip-calculator-guide', title: 'Guide to SIPs: Building Wealth', category: 'financial', icon: TrendingUp },
   { path: '/blog/loan-calculator-guide', title: 'Master Your Loans & Amortization', category: 'financial', icon: TrendingUp },
-  { path: '/blog/compound-interest-guide', title: 'The Power of Compound Interest', category: 'financial', icon: TrendingUp },
-  { path: '/blog/financial-wellness-guide', title: 'Financial Wellness Guide', category: 'financial', icon: TrendingUp },
-  { path: '/blog/top-financial-calculators-for-financial-planning', title: 'Top Financial Calculators', category: 'financial', icon: TrendingUp },
   { path: '/blog/mortgage-payoff-guide', title: 'Mortgage Payoff Guide', category: 'financial', icon: TrendingUp },
   { path: '/blog/savings-goal-guide', title: 'How to Reach Savings Goals', category: 'financial', icon: TrendingUp },
   { path: '/blog/retirement-planning-guide', title: 'Retirement Planning Guide', category: 'financial', icon: TrendingUp },
@@ -25,16 +22,8 @@ const allBlogs = [
   { path: '/blog/water-intake-guide', title: 'Daily Water Intake Guide', category: 'health', icon: HeartPulse },
   
   // Math
-  { path: '/blog/simplifying-complex-math', title: 'Simplifying Complex Math', category: 'math', icon: Calculator },
-  { path: '/blog/triangle-area-guide', title: 'Triangle Area Guide', category: 'math', icon: Calculator },
-  { path: '/blog/percentage-calculator-guide', title: 'Percentage Calculations', category: 'math', icon: Calculator },
-  { path: '/blog/fraction-calculator-guide', title: 'Understanding Fractions', category: 'math', icon: Calculator },
-  { path: '/blog/statistics-calculator-guide', title: 'Basic Statistics Guide', category: 'math', icon: Calculator },
   
   // Lifestyle / Other
-  { path: '/blog/age-calculator-guide', title: 'Age & Time Guide', category: 'lifestyle', icon: GraduationCap },
-  { path: '/blog/discount-shopping-guide', title: 'Smart Shopping & Discounts', category: 'lifestyle', icon: BookOpen },
-  { path: '/blog/fuel-cost-guide', title: 'Fuel Efficiency & Costs', category: 'lifestyle', icon: BookOpen },
 ];
 
 const RelatedBlogs = ({ category }) => {

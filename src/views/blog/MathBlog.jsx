@@ -89,7 +89,7 @@ const MathBlog = () => {
                           <p className="text-slate-300 mb-6">For students and professionals who need to tackle more complex mathematical concepts, our calculators provide instant and reliable answers, helping you focus on the bigger picture.</p>
                           <div className="space-y-4">
                               <p><strong className="text-white">Scientific Calculator:</strong> Solve advanced equations, trigonometry, algebra, and logs with our keyboard-friendly, fully-featured scientific calculator. <Link to="/math/scientific-calculator" className="text-primary hover:underline">Use the Scientific Calculator</Link>.</p>
-                              <p><strong className="text-white">Exponent Calculator:</strong> Quickly compute powers and roots for any number, including negative and fractional exponents. This saves valuable time on complex algebraic problems. <Link to="/math/scientific-calculator" className="text-primary hover:underline">Work with exponents</Link>.</p>
+                              <p><strong className="text-white">Scientific Calculator:</strong> Compute powers, roots, logarithms, and trigonometry for algebraic problems. <Link to="/math/scientific-calculator" className="text-primary hover:underline">Work with exponents</Link>.</p>
                               <p><strong className="text-white">Triangle Calculator & Solver:</strong> A must-have for geometry and trigonometry. Find missing angles, sides, area, and perimeter of any triangle with ease, using either side lengths or a base and height. <Link to="/math/triangle-calculator" className="text-primary hover:underline">Analyze triangles</Link>.</p>
                           </div>
                       </section>

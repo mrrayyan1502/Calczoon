@@ -82,7 +82,7 @@ const CurrencyConverter = () => {
         fromAmount: val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
         rate: singleUnitRate,
         isFallback: false,
-        rateSource: 'European Central Bank (live mid-market)'
+        rateSource: 'European Central Bank daily reference rate (via Frankfurter)'
       });
 
       saveCalculation({
@@ -95,7 +95,7 @@ const CurrencyConverter = () => {
       const fallbackRate = resolveFallbackExchangeRate(fromCurrency, toCurrency);
       
       if (fallbackRate === null) {
-        setError(`Live exchange rates are currently unavailable, and no reliable fallback rate exists for ${fromCurrency} to ${toCurrency}. Please verify your connection or try another currency pair.`);
+        setError(`Daily reference rates are currently unavailable, and no reliable fallback rate exists for ${fromCurrency} to ${toCurrency}. Please verify your connection or try another currency pair.`);
         setResult(null);
       } else {
         const convertedValue = val * fallbackRate;
@@ -123,7 +123,7 @@ const CurrencyConverter = () => {
   const faqItems = [
     {
       question: "What is the 'Mid-Market Exchange Rate' and why is it important?",
-      answer: "The mid-market rate (also known as the interbank rate) represents the real-time midpoint between global wholesale buy (bid) and sell (ask) rates traded by major international banks. It is the fairest exchange rate without hidden markups. Our converter displays this true mid-market baseline so you can evaluate the hidden fees charged by retail banks and airport kiosks."
+      answer: "The mid-market rate (also known as the interbank rate) is the midpoint between wholesale buy (bid) and sell (ask) rates, without retail markups. Our converter uses the European Central Bank daily reference rate published via Frankfurter, which is updated once per working day, not in real time. Use it as a baseline so you can evaluate the hidden fees charged by retail banks and airport kiosks."
     },
     {
       question: "Why do retail banks and credit cards offer worse rates than Google or CalcZoon?",
@@ -163,7 +163,7 @@ const CurrencyConverter = () => {
               <CardHeader className="bg-slate-800/20 border-b border-slate-700/30">
                 <CardTitle as="h2" className="text-white text-xl">Foreign Exchange Conversion</CardTitle>
                 <CardDescription className="text-slate-300">
-                  Input your transaction amount and select currencies to retrieve live mid-market valuations.
+                  Input your transaction amount and select currencies to convert using the latest daily ECB reference rate.
                 </CardDescription>
               </CardHeader>
               <CardContent className="p-6">
@@ -336,7 +336,7 @@ const CurrencyConverter = () => {
               <Globe className="text-emerald-400 w-7 h-7" /> What is the Currency Converter & The Mechanics of Global FX
             </h2>
             <p className="text-base md:text-lg">
-              The <strong>Currency Converter</strong> is a real-time foreign exchange (forex) calculator that converts monetary values across global fiat currencies using international interbank mid-market exchange rates. With over $7.5 trillion traded daily across decentralized institutional markets, the foreign exchange market is the largest and most liquid financial market on earth.
+              The <strong>Currency Converter</strong> converts monetary values between major fiat currencies using European Central Bank daily reference rates (via the Frankfurter API). Rates update once per working day, so they are a guide, not a live trading price. With over $7.5 trillion traded daily across decentralized institutional markets, the foreign exchange market is the largest and most liquid financial market on earth.
             </p>
             <p>
               Whether you are an international traveler calculating dinner costs abroad, an eCommerce entrepreneur sourcing inventory from overseas manufacturers, a remote freelancer billing international clients in USD or EUR, or an investor tracking cross-border equity portfolios, understanding exact currency valuations protects you against hidden bank spreads, inflated conversion markups, and predatory exchange rates.

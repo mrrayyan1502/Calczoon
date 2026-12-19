@@ -2,8 +2,134 @@
   "framework": "nextjs",
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.calczoon.com"
+        }
+      ],
+      "destination": "https://calczoon.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/blog/simplifying-complex-math",
+      "destination": "/math-science-calculators",
+      "permanent": true
+    },
+    {
+      "source": "/blog/financial-wellness-guide",
+      "destination": "/financial-calculators",
+      "permanent": true
+    },
+    {
+      "source": "/blog/top-financial-calculators-for-financial-planning",
+      "destination": "/financial-calculators",
+      "permanent": true
+    },
+    {
+      "source": "/blog/percentage-calculator-guide",
+      "destination": "/math/percentage-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/fraction-calculator-guide",
+      "destination": "/math/fraction-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/statistics-calculator-guide",
+      "destination": "/math/statistics-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/triangle-area-guide",
+      "destination": "/math/triangle-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/age-calculator-guide",
+      "destination": "/lifestyle/age-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/fuel-cost-guide",
+      "destination": "/lifestyle/fuel-cost-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/discount-shopping-guide",
+      "destination": "/lifestyle/discount-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/compound-interest-guide",
+      "destination": "/financial/compound-interest-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/other/fuel-cost-calculator",
+      "destination": "/lifestyle/fuel-cost-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/other/age-calculator",
+      "destination": "/lifestyle/age-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/community",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/testimonials",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/featured-in",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/blog/20-free-online-calculators",
+      "destination": "/calculators",
+      "permanent": true
+    },
+    {
+      "source": "/marketing",
+      "destination": "/calculators",
+      "permanent": true
+    },
+    {
+      "source": "/math/area-of-triangle-with-3-sides-calculator",
+      "destination": "/math/triangle-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/tools/triangle-area-calculator",
+      "destination": "/math/triangle-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/health/tdee-calculator-for-weight-loss-female",
+      "destination": "/health/tdee-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/blog/bmi-calculator-guide",
+      "destination": "/blog/understanding-bmi",
+      "permanent": true
+    },
+    {
+      "source": "/blog/bmi-blog",
+      "destination": "/blog/understanding-bmi",
+      "permanent": true
+    },
+    {
       "source": "/blog/top-financial-calculators-2025",
-      "destination": "/blog/top-financial-calculators-for-financial-planning",
+      "destination": "/financial-calculators",
       "permanent": true
     },
     {

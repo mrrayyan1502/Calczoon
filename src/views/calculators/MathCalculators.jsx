@@ -80,16 +80,16 @@ const MathCalculators = () => {
               </h3>
               <ul className="space-y-3 text-sm text-slate-300 leading-relaxed list-disc list-inside">
                 <li>
-                  <strong>Proportions & Growth:</strong> Our <Link to="/math/percentage-calculator" className="text-blue-400 hover:underline font-semibold">Percentage Calculator</Link> solves percent change, percent differences, and base fractions. Learn the proofs in our <Link to="/blog/percentage-calculator-guide" className="text-blue-400 hover:underline font-semibold">Percentage Calculation Guide</Link>.
+                  <strong>Proportions & Growth:</strong> Our <Link to="/math/percentage-calculator" className="text-blue-400 hover:underline font-semibold">Percentage Calculator</Link> solves percent change, percent differences, and base fractions. Learn the proofs in our <Link to="/math/percentage-calculator" className="text-blue-400 hover:underline font-semibold">Percentage Calculation Guide</Link>.
                 </li>
                 <li>
-                  <strong>Fraction Arithmetic:</strong> The <Link to="/math/fraction-calculator" className="text-blue-400 hover:underline font-semibold">Fraction Calculator</Link> utilizes the Euclidean greatest common divisor (GCD) algorithm for exact simplification. Explore our <Link to="/blog/fraction-calculator-guide" className="text-blue-400 hover:underline font-semibold">Fractions Guide</Link>.
+                  <strong>Fraction Arithmetic:</strong> The <Link to="/math/fraction-calculator" className="text-blue-400 hover:underline font-semibold">Fraction Calculator</Link> utilizes the Euclidean greatest common divisor (GCD) algorithm for exact simplification. Explore our <Link to="/math/fraction-calculator" className="text-blue-400 hover:underline font-semibold">Fractions Guide</Link>.
                 </li>
                 <li>
-                  <strong>Geometric Solvers:</strong> The <Link to="/math/triangle-calculator" className="text-blue-400 hover:underline font-semibold">Triangle Calculator</Link> applies Heron's formula and law of cosines to solve side lengths and area. Read our <Link to="/blog/triangle-area-guide" className="text-blue-400 hover:underline font-semibold">Triangle Area Guide</Link>.
+                  <strong>Geometric Solvers:</strong> The <Link to="/math/triangle-calculator" className="text-blue-400 hover:underline font-semibold">Triangle Calculator</Link> applies Heron's formula and law of cosines to solve side lengths and area. Read our <Link to="/math/triangle-calculator" className="text-blue-400 hover:underline font-semibold">Triangle Area Guide</Link>.
                 </li>
                 <li>
-                  <strong>Statistical Analysis:</strong> Compute mean, median, mode, and sample variance using our <Link to="/math/statistics-calculator" className="text-blue-400 hover:underline font-semibold">Statistics Calculator</Link>. Review our <Link to="/blog/statistics-calculator-guide" className="text-blue-400 hover:underline font-semibold">Basic Statistics Guide</Link>.
+                  <strong>Statistical Analysis:</strong> Compute mean, median, mode, and sample variance using our <Link to="/math/statistics-calculator" className="text-blue-400 hover:underline font-semibold">Statistics Calculator</Link>. Review our <Link to="/math/statistics-calculator" className="text-blue-400 hover:underline font-semibold">Basic Statistics Guide</Link>.
                 </li>
               </ul>
             </div>

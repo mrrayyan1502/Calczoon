@@ -91,32 +91,11 @@ const ALL_BLOG_POSTS = [
     icon: TrendingUp,
   },
   {
-    slug: 'financial-wellness-guide',
-    title: 'Mastering Personal Finance: Essential Calculators for Budgeting',
-    description: 'A step-by-step roadmap to achieving financial freedom, managing debt-to-income ratios, and building an automated savings strategy.',
-    category: 'Financial',
-    icon: DollarSign,
-  },
-  {
-    slug: 'top-financial-calculators-for-financial-planning',
-    title: 'Top Financial Calculators Every Modern Saver Needs in 2026',
-    description: 'Discover the top financial calculation tools that simplify loan amortizations, retirement projections, and investment returns.',
-    category: 'Financial',
-    icon: Banknote,
-  },
-  {
     slug: 'loan-calculator-guide',
     title: 'How a Loan EMI Calculator Saves You Thousands on Interest',
     description: 'Uncover amortization schedules, prepayments, and loan terms to minimize total borrowing costs on personal and car loans.',
     category: 'Financial',
     icon: DollarSign,
-  },
-  {
-    slug: 'compound-interest-guide',
-    title: 'The Magic of Compound Interest: Grow Your Savings Faster',
-    description: 'Learn Albert Einstein’s eighth wonder of the world. Real-world compounding formulas and wealth accumulation strategies.',
-    category: 'Financial',
-    icon: TrendingUp,
   },
   {
     slug: 'mortgage-payoff-guide',
@@ -139,108 +118,10 @@ const ALL_BLOG_POSTS = [
     category: 'Financial',
     icon: PiggyBank,
   },
-  {
-    slug: 'freelancer-tax-guide',
-    title: 'Freelancer and Self-Employment Tax Guide: Estimating Your Liability',
-    description: 'Understand self-employment tax, deductible expenses, quarterly estimated payments, and net profit calculations.',
-    category: 'Financial',
-    icon: Receipt,
-  },
-  {
-    slug: 'debt-to-income-guide',
-    title: 'Understanding Debt-to-Income Ratio (DTI) for Mortgages and Loans',
-    description: 'Learn why lenders evaluate front-end and back-end DTI ratios and actionable steps to lower your score before applying.',
-    category: 'Financial',
-    icon: DollarSign,
-  },
-  {
-    slug: 'crypto-profit-guide',
-    title: 'How to Calculate Cryptocurrency Profit, Loss, and Capital Gains',
-    description: 'Calculate return on investment, realized gains, cost basis, and trading fees for Bitcoin, Ethereum, and altcoins.',
-    category: 'Financial',
-    icon: TrendingUp,
-  },
-  {
-    slug: 'vat-tax-guide',
-    title: 'Understanding Value-Added Tax (VAT): Domestic and International Rates',
-    description: 'Calculate gross price, net price, and input tax credits across UK, European, and international tax frameworks.',
-    category: 'Financial',
-    icon: Receipt,
-  },
-  {
-    slug: 'investment-roi-guide-advanced',
-    title: 'Advanced Investment Analysis: ROI, IRR, and NPV Explained',
-    description: 'Deep dive into financial valuation metrics for entrepreneurs, real estate investors, and portfolio managers.',
-    category: 'Financial',
-    icon: TrendingUp,
-  },
-  {
-    slug: 'salary-negotiation-guide',
-    title: 'Salary Negotiation Guide: Converting Hourly, Monthly, and Annual Pay',
-    description: 'Evaluate total compensation, benefits packages, bonus structures, and cost-of-living adjustments when negotiating.',
-    category: 'Financial',
-    icon: Briefcase,
-  },
 
   // Math & Science (5)
-  {
-    slug: 'simplifying-complex-math',
-    title: 'Simplifying Complex Math: Everyday Applications of Algebra & Geometry',
-    description: 'Make numbers intuitive. From percentages and fractions to trigonometry, explore how online math solvers save time.',
-    category: 'Math & Science',
-    icon: Calculator,
-  },
-  {
-    slug: 'triangle-area-guide',
-    title: 'How to Calculate the Area of Any Triangle with Step-by-Step Proofs',
-    description: 'Master Heron’s formula, base and height calculations, and equilateral triangle geometry with clear examples.',
-    category: 'Math & Science',
-    icon: Calculator,
-  },
-  {
-    slug: 'percentage-calculator-guide',
-    title: 'Everyday Percentage Calculations: Discounts, Increases, and Changes',
-    description: 'Quick mental math tricks and formulas to calculate percentage increase, decrease, discounts, and sales tax effortlessly.',
-    category: 'Math & Science',
-    icon: Percent,
-  },
-  {
-    slug: 'fraction-calculator-guide',
-    title: 'Adding, Subtracting, Multiplying, and Dividing Fractions Explained',
-    description: 'A friendly guide to common denominators, improper fractions, and mixed numbers with step-by-step solutions.',
-    category: 'Math & Science',
-    icon: Divide,
-  },
-  {
-    slug: 'statistics-calculator-guide',
-    title: 'Understanding Statistics: Mean, Median, Mode, Variance, and Deviation',
-    description: 'Master core statistical metrics for data analysis, research studies, and academic coursework with interactive examples.',
-    category: 'Math & Science',
-    icon: Sigma,
-  },
 
   // Lifestyle & Everyday (3)
-  {
-    slug: 'age-calculator-guide',
-    title: 'Calculating Exact Age in Years, Months, Days, and Hours',
-    description: 'Discover the calendrical mathematics of leap years, planetary rotations, and calculating precise age milestones.',
-    category: 'Lifestyle',
-    icon: Calendar,
-  },
-  {
-    slug: 'fuel-cost-guide',
-    title: 'How to Calculate Fuel Costs for Road Trips and Daily Commutes',
-    description: 'Calculate fuel consumption based on distance, vehicle MPG, and current gas prices to budget road trips effectively.',
-    category: 'Lifestyle',
-    icon: Fuel,
-  },
-  {
-    slug: 'discount-shopping-guide',
-    title: 'Smart Shopping: How to Calculate Stacked Discounts and Real Savings',
-    description: 'Master combined percentage sales, coupon codes, and clearance markdowns to determine real savings before checkout.',
-    category: 'Lifestyle',
-    icon: ShoppingBag,
-  },
 ];
 
 const CATEGORIES = [

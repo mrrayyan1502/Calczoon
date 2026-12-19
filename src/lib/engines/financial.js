@@ -177,7 +177,7 @@ export function convertCurrencyWithFallback({
       fromAmount: val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
       rate: mockedApiRate.toFixed(4),
       isFallback: false,
-      rateSource: 'European Central Bank (live mid-market)',
+      rateSource: 'European Central Bank daily reference rate (via Frankfurter)',
     };
   }
 

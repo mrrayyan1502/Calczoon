@@ -226,7 +226,7 @@ const WaterIntakeCalculator = () => {
               <Droplet className="text-cyan-400 w-7 h-7" /> What is the Daily Water Intake Calculator & Why Hydration Matters
             </h2>
             <p className="text-base md:text-lg">
-              The <strong>Daily Water Intake Calculator</strong> is an evidence-based clinical screening tool engineered to quantify the exact volume of fluids required to maintain cellular homeostasis, optimal plasma osmolarity, and physiological equilibrium. Water comprises roughly 60% of adult male body weight and 55% of adult female body weight, forming the primary medium for almost every biochemical reaction in the human body.
+              The <strong>Daily Water Intake Calculator</strong> estimates daily fluid needs from body weight and activity using a widely used rule of thumb (about 35 ml per kg). It is a general estimate, not a medical measurement, and individual needs vary with climate, health, and medication. Water comprises roughly 60% of adult male body weight and 55% of adult female body weight, forming the primary medium for almost every biochemical reaction in the human body.
             </p>
             <p>
               In clinical physiology, chronic mild dehydration (a fluid deficit as small as 1% to 2% of total body mass) is linked to measurable cognitive impairments, reduced executive brain function, increased perception of fatigue, diminished physical power output, and altered mood states. Furthermore, prolonged dehydration elevates kidney strain, increases risk of nephrolithiasis (kidney stones), and impairs cardiovascular stroke volume during physical exertion.

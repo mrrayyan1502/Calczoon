@@ -16,7 +16,7 @@ const standards = [
     icon: <HeartPulse className="h-6 w-6 text-sky-400" />,
     badge: "Clinical Evidence",
     title: "Health & Fitness Benchmarks",
-    description: "Health calculators use peer-reviewed clinical equations (e.g., Mifflin-St Jeor, U.S. Navy Method, WHO BMI classifications) calibrated against established medical and nutritional literature."
+    description: "Health calculators use published equations and classifications (e.g., Mifflin-St Jeor, U.S. Navy Method, WHO BMI categories), linked on our references page."
   },
   {
     icon: <ShieldCheck className="h-6 w-6 text-indigo-400" />,
@@ -37,7 +37,7 @@ const AccuracyStandardsSection = () => {
           Accuracy Standards &amp; Formula Verification Methodology
         </h2>
         <p className="max-w-2xl mx-auto text-slate-300 text-sm md:text-base leading-relaxed">
-          CalcZoon combines rigorous mathematical modeling with peer-reviewed scientific research to deliver transparent, reproducible calculation results.
+          CalcZoon uses standard mathematical formulas and published references so results can be checked and reproduced.
         </p>
       </div>
 
