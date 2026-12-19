@@ -459,7 +459,7 @@ const PregnancyDueDateCalculator = () => {
                 <p><strong>Calculation Formula:</strong> Transfer Date + 261 days (or Transfer Date - 19 days for equivalent LMP)</p>
                 <div className="pt-2 border-t border-slate-800">
                   <p className="text-sky-300 font-semibold">Estimated Due Date (EDD): February 17, 2027</p>
-                  <p className="text-slate-300 text-xs mt-1">Clinical Note: IVF transfer dates offer absolute biological precision, superseding any menstrual cycle estimates.</p>
+                  <p className="text-slate-300 text-xs mt-1">Note: IVF transfer dates usually give a more reliable starting point than menstrual-cycle estimates, but the due date is still an estimate.</p>
                 </div>
               </div>
             </div>

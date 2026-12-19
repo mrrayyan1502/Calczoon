@@ -13,7 +13,6 @@ const mainPages = [
   { path: '/privacy', name: 'Privacy Policy' },
   { path: '/terms-of-service', name: 'Terms of Service' },
   { path: '/disclaimer', name: 'Disclaimer' },
-  { path: '/partners', name: 'Partners' },
   { path: '/blog', name: 'Blog' },
 ];
 
@@ -59,14 +58,18 @@ const lifestyleCalculators = [
 ];
 
 const blogPosts = [
-    { path: '/blog/compound-interest-guide', name: 'How to Calculate Compound Interest Easily' },
-    { path: '/blog/understanding-bmi', name: 'Understanding BMI: History, Science & Health Guide' },
-    { path: '/blog/top-financial-calculators-for-financial-planning', name: 'Top 5 Financial Calculators to Plan Your Budget' },
-    { path: '/blog/loan-calculator-guide', name: 'How Our Loan Calculator Helps You Save Money' },
-    { path: "/blog/macro-calculator-guide", name: "3 Simple Ways to Use a Macro Calculator for Your Weight Loss Goals" },
-    { path: "/blog/financial-wellness-guide", name: "The Ultimate Guide to Financial Wellness" },
-    { path: "/blog/tdee-calculator-guide", name: "How to Use TDEE Calculator for Weight Loss" },
-    { path: "/blog/simplifying-complex-math", name: "Simplifying Complex Math with Our Online Tools" },
+    { path: '/blog/macro-calculator-guide', name: 'How to Count & Balance Macros for Fitness Goals' },
+    { path: '/blog/sip-calculator-guide', name: 'How SIP Investing Works: Systematic Compounding Guide' },
+    { path: '/blog/understanding-bmi', name: 'Understanding BMI: Clinical History, Ranges & Health' },
+    { path: '/blog/tdee-calculator-guide', name: 'TDEE & Energy Balance: How Daily Calories Are Burned' },
+    { path: '/blog/loan-calculator-guide', name: 'How Loan Amortization Reduces Total Interest Costs' },
+    { path: '/blog/body-fat-percentage-guide', name: 'Body Fat Percentage Guide: Measurement Methods & Health' },
+    { path: '/blog/mortgage-payoff-guide', name: 'How Extra Mortgage Payments Cut Loan Years & Interest' },
+    { path: '/blog/savings-goal-guide', name: 'How to Calculate & Reach Your Personal Savings Goals' },
+    { path: '/blog/calories-burned-guide', name: 'How Exercise Burns Calories: MET Values & Energy Guide' },
+    { path: '/blog/retirement-planning-guide', name: 'Retirement Planning Guide: Estimating Your Nest Egg' },
+    { path: '/blog/water-intake-guide', name: 'Daily Water Intake: The Science of Proper Hydration' },
+    { path: '/blog/pregnancy-health-guide', name: 'Pregnancy Milestones: Trimesters & Fetal Development' },
 ];
 
 const PageList = ({ title, pages }) => (

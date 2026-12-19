@@ -16,7 +16,7 @@ const blogPosts = [
   },
   {
     title: 'The Ultimate Guide to Financial Wellness',
-    link: '/blog/financial-wellness-guide',
+    link: '/financial-calculators',
     description: 'Take control of your finances with essential tools for budgeting, saving, and investing for the future.',
     altText: 'A person reviewing their finances on a laptop with charts and graphs.',
     imgSrc: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&q=85&fm=jpg&crop=entropy&cs=srgb',

@@ -55,7 +55,7 @@ export const healthCalculators = {
   },
   'body-fat-calculator': {
     title: 'Body Fat Calculator: US Navy Circumference Method',
-    description: 'Estimate your body fat percentage and lean body mass accurately using waist, neck, hip, and height measurements.',
+    description: 'Estimate your body fat percentage and lean body mass using waist, neck, hip, and height measurements.',
     canonicalUrl: 'https://calczoon.com/health/body-fat-calculator',
     category: 'Health & Fitness',
     component: BodyFatCalculator,
@@ -69,7 +69,7 @@ export const healthCalculators = {
   },
   'water-intake-calculator': {
     title: 'Water Intake Calculator: Daily Hydration Needs',
-    description: 'Calculate your optimal daily water intake based on body weight, daily activity level, and climate conditions.',
+    description: 'Estimate your daily water intake from body weight and activity level. A general guide, not medical advice.',
     canonicalUrl: 'https://calczoon.com/health/water-intake-calculator',
     category: 'Health & Fitness',
     component: WaterIntakeCalculator,
@@ -106,8 +106,8 @@ export const financialCalculators = {
     component: CompoundInterestCalculator,
   },
   'currency-converter': {
-    title: 'Currency Converter: Real-Time Global Exchange Rates',
-    description: 'Convert USD, EUR, GBP, CAD, INR, PKR and 150+ world currencies instantly with up-to-date foreign exchange rates.',
+    title: 'Currency Converter: Daily ECB Reference Rates',
+    description: 'Convert USD, EUR, GBP, CAD, INR and other major currencies using daily European Central Bank reference rates via Frankfurter.',
     canonicalUrl: 'https://calczoon.com/financial/currency-converter',
     category: 'Financial',
     component: CurrencyConverter,

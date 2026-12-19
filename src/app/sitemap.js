@@ -16,10 +16,8 @@ export default function sitemap() {
     '/privacy',
     '/terms-of-service',
     '/disclaimer',
-    '/sitemap',
     '/calculators',
     '/scientific-references',
-    '/partners',
     '/financial-calculators',
     '/health-fitness-calculators',
     '/math-science-calculators',
@@ -27,42 +25,38 @@ export default function sitemap() {
     '/blog',
   ].map((route) => ({
     url: `${baseUrl}${route}`,
-    lastModified: new Date().toISOString(),
     changeFrequency: 'weekly',
     priority: route === '' ? 1.0 : 0.8,
   }));
 
-  const blogRoutes = Object.keys(blogPosts).map((slug) => ({
+  const blogRoutes = Object.entries(blogPosts)
+    .filter(([, post]) => !post.noindex)
+    .map(([slug]) => ({
     url: `${baseUrl}/blog/${slug}`,
-    lastModified: new Date().toISOString(),
     changeFrequency: 'monthly',
     priority: 0.7,
   }));
 
   const healthRoutes = Object.keys(healthCalculators).map((slug) => ({
     url: `${baseUrl}/health/${slug}`,
-    lastModified: new Date().toISOString(),
     changeFrequency: 'weekly',
     priority: 0.9,
   }));
 
   const financialRoutes = Object.keys(financialCalculators).map((slug) => ({
     url: `${baseUrl}/financial/${slug}`,
-    lastModified: new Date().toISOString(),
     changeFrequency: 'weekly',
     priority: 0.9,
   }));
 
   const mathRoutes = Object.keys(mathCalculators).map((slug) => ({
     url: `${baseUrl}/math/${slug}`,
-    lastModified: new Date().toISOString(),
     changeFrequency: 'weekly',
     priority: 0.9,
   }));
 
   const lifestyleRoutes = Object.keys(lifestyleCalculators).map((slug) => ({
     url: `${baseUrl}/lifestyle/${slug}`,
-    lastModified: new Date().toISOString(),
     changeFrequency: 'weekly',
     priority: 0.9,
   }));

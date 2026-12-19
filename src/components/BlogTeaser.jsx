@@ -9,7 +9,7 @@ const blogTeasers = [
   },
   {
     title: 'The Ultimate Guide to Financial Wellness',
-    link: '/blog/financial-wellness-guide',
+    link: '/financial-calculators',
     snippet: 'Essential tools for budgeting, saving, and investing for a brighter financial future.',
   },
   {

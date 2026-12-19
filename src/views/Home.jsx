@@ -175,7 +175,7 @@ const faqs = [
   },
   {
     question: "How accurate are the results?",
-    answer: "Our calculators are built using standard, widely-accepted formulas and are rigorously tested. However, they are intended for informational and educational purposes only and should not replace professional medical or financial advice."
+    answer: "Our calculators use standard, widely used formulas and show the method behind each result. However, they are intended for informational and educational purposes only and should not replace professional medical or financial advice."
   },
   {
     question: "Can I save my calculation results?",
@@ -472,7 +472,7 @@ const Home = () => {
               <div className="flex flex-col items-center">
                 <div className="flex items-center justify-center w-16 h-16 bg-indigo-500/10 border border-indigo-500/30 rounded-2xl mb-6 text-indigo-400 font-extrabold text-2xl">3</div>
                 <h3 className="text-xl font-bold text-white mb-2">Get Instant Answers</h3>
-                <p className="text-slate-300 text-sm leading-relaxed max-w-xs">Receive highly accurate mathematical outputs, complete with summaries, tips, and graphs.</p>
+                <p className="text-slate-300 text-sm leading-relaxed max-w-xs">Receive clear results with summaries, worked steps, and graphs where relevant.</p>
               </div>
             </div>
           </div>
