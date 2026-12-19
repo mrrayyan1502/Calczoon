@@ -1,8 +1,8 @@
 import Privacy from '@/pages/Privacy';
 
 export const metadata = {
-  title: 'Privacy Policy - CalcZoon',
-  description: 'Read the detailed GDPR and CCPA compliant Privacy Policy for CalcZoon. We explain our data practices, use of cookies, and commitment to user accessibility.',
+  title: 'Privacy Policy, Cookie Consent & Data Safety | CalcZoon',
+  description: 'Read CalcZoon’s UK GDPR, EU GDPR, and US CCPA Privacy Policy. Learn about client-side privacy, Google Analytics consent, and Google AdSense DART cookie opt-outs.',
   alternates: {
     canonical: 'https://calczoon.com/privacy',
   },

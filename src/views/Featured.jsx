@@ -38,7 +38,7 @@ const Featured = () => {
         <meta property="og:description" content="See where Calczoon.com has been featured and recognized by industry publications." />
       </Helmet>
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 1, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
         className="max-w-4xl mx-auto py-12 px-4"
@@ -55,7 +55,7 @@ const Featured = () => {
                 <motion.div 
                   key={index}
                   className="bg-slate-800/40 p-6 rounded-lg border border-slate-700"
-                  initial={{ opacity: 0, x: -20 }}
+                  initial={{ opacity: 1, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.3, delay: index * 0.1 }}
                 >

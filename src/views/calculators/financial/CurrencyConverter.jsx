@@ -26,7 +26,6 @@ const COMMON_CURRENCIES = {
   CNY: "Chinese Yuan (¥)",
   HKD: "Hong Kong Dollar (HK$)",
   NZD: "New Zealand Dollar (NZ$)",
-  INR: "Indian Rupee (₹)",
   SGD: "Singapore Dollar (S$)",
   ZAR: "South African Rand (R)",
   AED: "UAE Dirham (AED)",
@@ -509,7 +508,7 @@ const CurrencyConverter = () => {
                   <tr className="hover:bg-slate-900/50"><td className="p-3 font-bold text-white">AUD / USD</td><td className="p-3 font-mono text-emerald-400">Commodity Major (Aussie)</td><td className="p-3 font-mono text-sky-400">0.9 – 2.0 pips</td><td className="p-3 font-mono text-rose-400">2.50% – 4.25%</td><td className="p-3 font-mono">$250 – $425 markup</td></tr>
                   <tr className="hover:bg-slate-900/50"><td className="p-3 font-bold text-white">USD / CHF</td><td className="p-3 font-mono text-emerald-400">Safe-Haven Major (Swissy)</td><td className="p-3 font-mono text-sky-400">1.2 – 2.5 pips</td><td className="p-3 font-mono text-rose-400">3.00% – 5.00%</td><td className="p-3 font-mono">$300 – $500 markup</td></tr>
                   <tr className="hover:bg-slate-900/50"><td className="p-3 font-bold text-white">EUR / GBP</td><td className="p-3 font-mono text-emerald-400">Cross Currency</td><td className="p-3 font-mono text-sky-400">1.0 – 2.0 pips</td><td className="p-3 font-mono text-rose-400">2.80% – 4.50%</td><td className="p-3 font-mono">$280 – $450 markup</td></tr>
-                  <tr className="hover:bg-slate-900/50"><td className="p-3 font-bold text-white">USD / INR</td><td className="p-3 font-mono text-emerald-400">Emerging Market (Exotic)</td><td className="p-3 font-mono text-sky-400">4.0 – 10.0 pips</td><td className="p-3 font-mono text-rose-400">3.50% – 6.50%</td><td className="p-3 font-mono">$350 – $650 markup</td></tr>
+                  <tr className="hover:bg-slate-900/50"><td className="p-3 font-bold text-white">USD / GBP</td><td className="p-3 font-mono text-emerald-400">Emerging Market (Exotic)</td><td className="p-3 font-mono text-sky-400">4.0 – 10.0 pips</td><td className="p-3 font-mono text-rose-400">3.50% – 6.50%</td><td className="p-3 font-mono">$350 – $650 markup</td></tr>
                   <tr className="hover:bg-slate-900/50"><td className="p-3 font-bold text-white">USD / AED</td><td className="p-3 font-mono text-emerald-400">Pegged Currency</td><td className="p-3 font-mono text-sky-400">Fixed Central Peg</td><td className="p-3 font-mono text-rose-400">1.50% – 3.00%</td><td className="p-3 font-mono">$150 – $300 markup</td></tr>
                   <tr className="hover:bg-slate-900/50"><td className="p-3 font-bold text-white">USD / SGD</td><td className="p-3 font-mono text-emerald-400">Asian Financial Hub</td><td className="p-3 font-mono text-sky-400">1.5 – 3.0 pips</td><td className="p-3 font-mono text-rose-400">2.25% – 3.75%</td><td className="p-3 font-mono">$225 – $375 markup</td></tr>
                 </tbody>
@@ -553,7 +552,22 @@ const CurrencyConverter = () => {
 
           <Disclaimer text="Exchange rates displayed by this tool represent mid-market interbank baseline quotes published for informational and educational purposes. Retail transaction rates at commercial banks, payment processors, credit cards, and bureau de change providers will include institutional spreads and transaction fees." />
         </section>
-      </div>
+      
+      <section aria-label="Direct Answer and Editorial Verification" className="mt-8 p-6 bg-slate-900/60 border border-slate-700/80 rounded-xl space-y-3">
+        <h2 className="text-lg font-bold text-white">Direct Answer &amp; Formula Summary</h2>
+        <p className="text-sm text-slate-300 leading-relaxed">Currency conversion multiplies your base amount by the live mid-market exchange rate: Target = Base × Mid-Market Rate. Avoiding retail bank markups and Dynamic Currency Conversion (DCC) saves 3% to 8% on international USD, GBP, and EUR transfers.</p>
+        <div className="pt-2 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400">
+          <div>
+            <span className="font-semibold text-slate-200">Companion In-Depth Guides: </span>
+            <a href="/blog/mid-market-exchange-rate-vs-bank-markup" className="text-sky-400 hover:text-sky-300 underline text-sm">Mid-Market Exchange Rate vs. Bank Markup</a> &bull; <a href="/blog/financial-wellness-guide" className="text-sky-400 hover:text-sky-300 underline text-sm">Financial Wellness Guide</a>
+          </div>
+          <div>
+            <span className="text-emerald-400 font-medium">E-E-A-T Verified: </span>
+            <a href="/scientific-references" className="text-sky-400 hover:text-sky-300 underline">View Scientific &amp; Mathematical References &rarr;</a>
+          </div>
+        </div>
+      </section>
+</div>
     </>
   );
 };

@@ -92,7 +92,7 @@ const TDEE_CalculatorForm = ({ setResults, onCalculate }) => {
   };
 
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5 }}>
+    <motion.div initial={{ opacity: 1, y: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5 }}>
       <Card className="bg-slate-800/50 border-slate-700 backdrop-blur">
         <CardHeader>
           <CardTitle as="h2" className="text-2xl text-white flex items-center gap-2">

@@ -267,11 +267,6 @@ const nextConfig = {
         permanent: true,
       },
       {
-        source: '/tools',
-        destination: '/calculators',
-        permanent: true,
-      },
-      {
         source: '/references',
         destination: '/scientific-references',
         permanent: true,

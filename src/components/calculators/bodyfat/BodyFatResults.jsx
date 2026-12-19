@@ -26,7 +26,7 @@ const BodyFatResults = ({ result }) => {
     const ResultCard = ({ icon, title, value, unit, colorClass }) => (
         <motion.div
             className="bg-slate-800 p-4 rounded-lg text-center"
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 0 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
         >
@@ -39,7 +39,7 @@ const BodyFatResults = ({ result }) => {
     );
 
     return (
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5 }}>
+        <motion.div initial={{ opacity: 1, y: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5 }}>
             <Card className="bg-slate-800/50 border-slate-700 backdrop-blur">
                 <CardHeader>
                     <CardTitle className="text-white text-2xl">Your Results</CardTitle>

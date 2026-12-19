@@ -1,125 +1,299 @@
 'use client';
 
-import React, { Suspense } from 'react';
-import RelatedBlogs from '@/components/blog/RelatedBlogs';
+import React from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { TrendingUp, BarChart3, Clock, Brain } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { Clock, User, Calendar, ArrowLeft, HelpCircle, CheckCircle2 } from 'lucide-react';
 import Seo from '@/components/Seo';
+import RelatedBlogs from '@/components/blog/RelatedBlogs';
 
 const CompoundInterestBlog = () => {
+  const pageTitle = "Compound Interest Guide: APY, AER & Exponential Wealth Math";
+  const pageDescription = "Master compound interest math for US 401(k)s, Roth IRAs, and UK ISAs. Compare daily vs. monthly compounding, APY vs. AER, and worked USD ($) and GBP (£) examples.";
+  const canonicalUrl = "/blog/compound-interest-guide";
+
+  const faqItems = [
+    {
+      question: "What is the exact formula for compound interest with regular monthly contributions?",
+      answer: "The complete future value formula combines lump-sum compounding with an ordinary annuity series: FV = P(1 + r/n)^(nt) + PMT × [((1 + r/n)^(nt) - 1) / (r/n)]. Here, P is initial principal, PMT is your monthly contribution, r is the nominal annual rate, n is compounding periods per year, and t is years."
+    },
+    {
+      question: "What is the difference between nominal interest rate, APY (US), and AER (UK)?",
+      answer: "The nominal rate is the base annual rate before compounding. In the United States, Annual Percentage Yield (APY) reflects the effective annual return including compounding frequency. In the United Kingdom, Annual Equivalent Rate (AER) serves the exact same mathematical purpose, allowing savers to compare high-yield accounts and Cash ISAs accurately."
+    },
+    {
+      question: "Does daily compounding earn significantly more than monthly compounding?",
+      answer: "On a $50,000 or £50,000 balance at 5.00% nominal interest over 10 years, daily compounding yields $82,433.24 versus $82,350.47 for monthly compounding—a difference of $82.77. Compounding frequency matters far less than your contribution rate, time horizon, and avoiding high fund fees."
+    },
+    {
+      question: "How does the Rule of 72 estimate doubling time?",
+      answer: "Dividing 72 by your annual compound return percentage estimates how many years it takes to double your money. At an 8% annual return, $10,000 doubles to $20,000 in roughly 9 years (72 ÷ 8 = 9). At 6%, it takes 12 years."
+    },
+    {
+      question: "Why are tax-advantaged accounts like Roth IRAs and UK ISAs critical for compounding?",
+      answer: "In a taxable brokerage account, annual dividend taxes and capital gains drag reduce your effective compounding rate each year. Inside a US Roth IRA, 401(k), or UK Stocks and Shares ISA, 100% of reinvested dividends and capital gains compound tax-free, preserving exponential growth over decades."
+    },
+    {
+      question: "How does inflation affect real compound returns?",
+      answer: "If your portfolio compounds at 8.0% nominally while US or UK inflation averages 2.5%, your real purchasing-power return is approximately 5.37% using the Fisher equation: (1 + 0.08) ÷ (1 + 0.025) - 1. Always model both nominal and inflation-adjusted outcomes when planning retirement."
+    }
+  ];
+
   const blogSchema = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     "mainEntityOfPage": {
       "@type": "WebPage",
-      "@id": "https://calczoon.com/blog/compound-interest-guide"
+      "@id": `https://calczoon.com${canonicalUrl}`
     },
-    "headline": "How to Calculate Compound Interest Easily",
-    "description": "Unlock the power of compound interest. This guide breaks down the formula and shows you how to project your investment growth with our free calculator.",
-    "image": "https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f",
+    "headline": pageTitle,
+    "description": pageDescription,
+    "image": "https://calczoon.com/calczoon-logo-full.png",
     "author": {
       "@type": "Organization",
-      "name": "Calczoon"
+      "name": "CalcZoon Editorial & Research Team"
     },
     "publisher": {
       "@type": "Organization",
-      "name": "Calczoon",
+      "name": "CalcZoon",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://calczoon.com/calczoon-logo.png"
+        "url": "https://calczoon.com/calczoon-logo-full.png"
       }
     },
     "datePublished": "2023-10-31",
-    "dateModified": "2023-10-31"
+    "dateModified": "2026-11-15"
   };
 
   return (
     <>
       <Seo
-        title="How to Calculate Compound Interest Easily | Calczoon"
-        description="Unlock the power of compound interest. This guide breaks down the formula and shows you how to project your investment growth with our free calculator."
-        canonicalUrl="/blog/compound-interest-guide"
+        title={pageTitle}
+        description={pageDescription}
+        canonicalUrl={canonicalUrl}
         schema={blogSchema}
+        faqSchema={faqItems}
       />
-      <Suspense fallback={<div/>}>
-        <motion.article
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.7 }}
-            className="bg-slate-900 text-white"
-        >
-            <div className="relative mb-8">
-                <img   
-                    alt="A plant growing from a stack of coins, symbolizing financial growth"
-                    className="w-full h-64 md:h-96 object-cover rounded-lg" 
-                    width="1200" height="400"
-                    src="https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f"
-                    loading="lazy" />
-                <div className="absolute inset-0 bg-black/50 rounded-lg"></div>
-                <div className="absolute inset-0 flex flex-col items-center justify-center p-4">
-                    <motion.h1 
-                        initial={{ y: 20, opacity: 0 }}
-                        animate={{ y: 0, opacity: 1 }}
-                        transition={{ delay: 0.3, duration: 0.5 }}
-                        className="text-3xl md:text-5xl font-extrabold text-center text-white"
-                    >
-                        How to Calculate Compound Interest Easily
-                    </motion.h1>
-                    <p className="mt-4 text-slate-300 text-center">Your guide to understanding and maximizing investment growth.</p>
-                </div>
+      <div className="max-w-4xl mx-auto py-12 px-4 sm:px-6 lg:px-8 text-slate-300">
+        <Link to="/blog" className="inline-flex items-center text-primary hover:text-primary/80 mb-8 transition-colors">
+          <ArrowLeft className="h-4 w-4 mr-2" />
+          Back to all articles
+        </Link>
+
+        <article>
+          <header className="mb-10">
+            <h1 className="text-3xl md:text-5xl font-extrabold text-white mb-6 leading-tight">
+              Compound Interest Guide: APY, AER &amp; Exponential Wealth Math
+            </h1>
+
+            <div className="flex flex-wrap items-center gap-6 text-slate-400 text-sm mb-8">
+              <div className="flex items-center">
+                <User className="h-4 w-4 mr-2 text-primary" />
+                <span>CalcZoon Editorial &amp; Research Team</span>
+              </div>
+              <div className="flex items-center">
+                <Calendar className="h-4 w-4 mr-2 text-primary" />
+                <span>Updated November 2026</span>
+              </div>
+              <div className="flex items-center">
+                <Clock className="h-4 w-4 mr-2 text-primary" />
+                <span>10 min read</span>
+              </div>
             </div>
 
-            <div className="max-w-3xl mx-auto p-6 md:p-8 space-y-8 bg-slate-800/20 rounded-lg">
-                <p className="text-xl text-slate-300 leading-relaxed">
-                    Albert Einstein famously called compound interest the "eighth wonder of the world." But what is it, and how can you harness its power? This guide will break down the concept of compound interest and show you how to use our <Link to="/financial/compound-interest-calculator" className="text-primary hover:underline font-semibold">Compound Interest Calculator</Link> to plan your financial future.
-                </p>
-
-                <section>
-                    <h2 className="text-2xl font-bold text-primary mb-4 flex items-center"><Brain className="mr-3" />What is Compound Interest?</h2>
-                    <p className="text-slate-300 mb-6">Compound interest is the interest you earn on both your initial investment (the principal) and the accumulated interest from previous periods. It's "interest on your interest," and it's what makes a sum of money grow at an accelerating rate over time. Unlike simple linear interest, which is calculated only on the principal amount, compounding allows your earnings to generate their own earnings over time. You can model this accelerating growth with our <Link to="/financial/compound-interest-calculator" className="text-primary hover:underline">Compound Interest Calculator</Link>.</p>
-                </section>
-
-                <section>
-                    <h2 className="text-2xl font-bold text-primary mb-4 flex items-center"><TrendingUp className="mr-3" />The Power of Time and Consistency</h2>
-                    <p className="text-slate-300 mb-4">The two most powerful ingredients for compound interest are time and consistent contributions. The longer your money is invested, the more time it has to grow. Let's look at an example:</p>
-                    <div className="bg-slate-800/40 p-6 rounded-lg border border-slate-700">
-                        <p className="text-slate-300">
-                            Imagine you invest <strong>$1,000</strong> with a <strong>7% annual return</strong>.
-                        </p>
-                        <ul className="list-disc list-inside space-y-2 mt-4 text-slate-300">
-                            <li>After <strong>10 years</strong>, you would have about <strong>$1,967</strong>.</li>
-                            <li>After <strong>20 years</strong>, it grows to nearly <strong>$3,870</strong>.</li>
-                            <li>After <strong>30 years</strong>, it becomes over <strong>$7,600</strong>!</li>
-                        </ul>
-                        <p className="mt-4 text-slate-300">Now, imagine adding just $100 per month to that initial investment. After 30 years, you'd have over <strong className="text-white">$138,000</strong>! This is the magic of compounding.</p>
-                    </div>
-                </section>
-                
-                <section>
-                    <h2 className="text-2xl font-bold text-primary mb-4 flex items-center"><Clock className="mr-3" />How to Use Our Calculator</h2>
-                    <p className="text-slate-300 mb-6">Our <Link to="/financial/compound-interest-calculator" className="text-primary hover:underline font-semibold">Compound Interest Calculator</Link> makes it easy to see these effects for yourself:</p>
-                    <ol className="list-decimal list-inside space-y-2 text-slate-300">
-                        <li><strong>Initial Amount:</strong> The money you're starting with.</li>
-                        <li><strong>Monthly Contribution:</strong> How much you'll add regularly.</li>
-                        <li><strong>Interest Rate:</strong> Your estimated annual return.</li>
-                        <li><strong>Years to Grow:</strong> The investment timeframe.</li>
-                    </ol>
-                    <p className="mt-4 text-slate-300">Plug in your numbers to project your investment's future value and see how much of that growth comes from interest alone. It's a great way to visualize your <Link to="/financial/retirement-calculator" className="text-primary hover:underline">retirement savings</Link> goals.</p>
-                </section>
-
-                <div className="text-center border-t border-slate-700 pt-10">
-                    <h3 className="text-2xl font-bold text-white mb-4">Start Building Your Future Today</h3>
-                    <p className="text-slate-300 mb-6">Whether you're saving for retirement, a down payment on a house, or your child's education, understanding compound interest is key. Use our tool to set realistic goals and stay motivated.</p>
-                    <Button asChild size="lg">
-                        <Link to="/financial/compound-interest-calculator">Use the Calculator Now</Link>
-                    </Button>
-                </div>
+            <div className="relative rounded-2xl overflow-hidden mb-10 shadow-2xl">
+              <img
+                src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=80"
+                alt="Financial growth chart illustrating compound interest and exponential wealth accumulation in USD and GBP"
+                width={1200}
+                height={630}
+                className="w-full h-64 md:h-96 object-cover"
+              />
             </div>
-          <RelatedBlogs category="financial" />
-      </motion.article>
-      </Suspense>
+          </header>
+
+          <div className="prose prose-invert prose-lg max-w-none prose-headings:text-white prose-a:text-primary hover:prose-a:text-primary/80">
+            <p className="text-xl text-slate-300 leading-relaxed mb-8 border-l-4 border-primary pl-6">
+              Compound interest grows wealth exponentially by earning returns on both your original principal and all previously accumulated interest. Governed by A = P(1 + r/n)<sup>nt</sup>, small differences in annual yield, contribution consistency, and time horizon inside US 401(k)s, Roth IRAs, or UK ISAs create massive long-term divergence.
+            </p>
+
+            <p className="text-slate-300 leading-relaxed mb-6">
+              Unlike simple interest, which pays a flat percentage solely on your initial deposit, compounding transforms time into your strongest financial ally. Whether you are building an emergency reserve in a high-yield savings account, maximizing employer-matched contributions in a US 401(k), or funding a UK Stocks and Shares ISA, understanding the underlying mathematics prevents costly mistakes—such as chasing marginal yield differences while ignoring investment fees or delaying contributions by five years. You can model your own savings trajectory anytime with our <Link to="/financial/compound-interest-calculator" className="text-primary hover:underline font-semibold">Compound Interest Calculator</Link>.
+            </p>
+
+            <h2 className="text-2xl md:text-3xl font-bold text-white mt-12 mb-6">
+              1. The Core Compound Interest Formula Explained
+            </h2>
+            <p className="text-slate-300 leading-relaxed mb-4">
+              For a single lump-sum deposit with no ongoing additions, the future value (A) is determined by four variables: initial principal (P), nominal annual interest rate as a decimal (r), number of compounding periods per year (n), and total years invested (t).
+            </p>
+            <div className="bg-slate-900/80 p-6 rounded-xl border border-slate-700 my-6 text-center font-mono text-emerald-400 text-base md:text-lg">
+              A = P &times; (1 + r / n)<sup>n &times; t</sup>
+            </div>
+            <p className="text-slate-300 leading-relaxed mb-6">
+              In real-world wealth building, most savers add money every month rather than investing a single lump sum. When you contribute a fixed monthly amount (PMT) at the end of each period, the future value combines the lump-sum formula with the future value of an ordinary annuity. Because each monthly deposit begins compounding immediately, consistent monthly investing dramatically accelerates total balance growth during the second and third decades.
+            </p>
+
+            <h2 className="text-2xl md:text-3xl font-bold text-white mt-12 mb-6">
+              2. Nominal Rate vs. APY (US) and AER (UK)
+            </h2>
+            <p className="text-slate-300 leading-relaxed mb-4">
+              Banks and brokerages in the United States and the United Kingdom quote two different rates: the nominal (or stated) interest rate and the effective annual rate. In the US, Truth in Savings regulations require banks to disclose the Annual Percentage Yield (APY). In the UK, the Financial Conduct Authority (FCA) requires the Annual Equivalent Rate (AER). Both APY and AER standardize returns so you can compare an account that compounds daily against one that compounds quarterly or annually.
+            </p>
+            <div className="bg-slate-900/80 p-6 rounded-xl border border-slate-700 my-6 text-center font-mono text-emerald-400 text-base md:text-lg">
+              APY / AER = (1 + r / n)<sup>n</sup> &minus; 1
+            </div>
+            <p className="text-slate-300 leading-relaxed mb-6">
+              For example, a US high-yield savings account or UK Cash ISA offering a 4.80% nominal rate compounded monthly produces an effective APY/AER of (1 + 0.048 / 12)<sup>12</sup> &minus; 1 = 4.907%. If the same 4.80% nominal rate compounds daily (n = 365), the effective APY/AER rises slightly to 4.917%. While daily compounding is marginally better, the difference between monthly and daily compounding is tiny compared to finding a higher base rate or keeping your cash invested longer.
+            </p>
+
+            <h2 className="text-2xl md:text-3xl font-bold text-white mt-12 mb-6">
+              3. Worked Numerical Examples (USD &amp; GBP)
+            </h2>
+
+            <h3 className="text-xl font-bold text-white mt-8 mb-4">
+              Worked Example 1: US Roth IRA Monthly Contributions ($500/Month at 7.5% Return)
+            </h3>
+            <p className="text-slate-300 leading-relaxed mb-4">
+              Suppose a 28-year-old US investor opens a Roth IRA with a $5,000 initial deposit and contributes $500 per month ($6,000/year) for 30 years. Assuming an average annualized return of 7.50% compounded monthly (r = 0.075, n = 12, t = 30):
+            </p>
+            <ul className="list-disc pl-6 space-y-2 text-slate-300 mb-6">
+              <li><strong>Total Out-of-Pocket Contributions:</strong> $5,000 + ($500 &times; 360 months) = <strong>$185,000.00</strong></li>
+              <li><strong>Future Value of Initial $5,000:</strong> $5,000 &times; (1 + 0.00625)<sup>360</sup> = <strong>$47,107.68</strong></li>
+              <li><strong>Future Value of $500/Month Series:</strong> $500 &times; [((1.00625)<sup>360</sup> &minus; 1) / 0.00625] = <strong>$673,722.74</strong></li>
+              <li><strong>Total Ending Balance at Age 58:</strong> <strong>$720,830.42</strong> (of which $535,830.42—or 74.3%—is pure compound growth).</li>
+            </ul>
+
+            <h3 className="text-xl font-bold text-white mt-8 mb-4">
+              Worked Example 2: UK Stocks &amp; Shares ISA (£10,000 Lump Sum + £300/Month)
+            </h3>
+            <p className="text-slate-300 leading-relaxed mb-4">
+              Now consider a UK saver who places £10,000 into a Stocks and Shares ISA and adds £300 per month for 20 years at a 6.50% annual return compounded monthly (r = 0.065, n = 12, t = 20):
+            </p>
+            <ul className="list-disc pl-6 space-y-2 text-slate-300 mb-6">
+              <li><strong>Total Personal Contributions:</strong> £10,000 + (£300 &times; 240 months) = <strong>£82,000.00</strong></li>
+              <li><strong>Future Value of Initial £10,000:</strong> £10,000 &times; (1 + 0.0054167)<sup>240</sup> = <strong>£36,563.84</strong></li>
+              <li><strong>Future Value of £300/Month Series:</strong> £300 &times; [((1.0054167)<sup>240</sup> &minus; 1) / 0.0054167] = <strong>£147,153.23</strong></li>
+              <li><strong>Total Tax-Free ISA Balance:</strong> <strong>£183,717.07</strong> (generating £101,717.07 in tax-free compound gains).</li>
+            </ul>
+
+            <h2 className="text-2xl md:text-3xl font-bold text-white mt-12 mb-6">
+              4. Compounding Frequency &amp; Time Horizon Comparison Table
+            </h2>
+            <p className="text-slate-300 leading-relaxed mb-4">
+              The table below illustrates how a $10,000 (or £10,000) lump sum grows over 10, 20, and 30 years across different annual compound returns, assuming monthly compounding and zero additional deposits.
+            </p>
+            <div className="overflow-x-auto my-8">
+              <table className="w-full text-left border-collapse bg-slate-900/60 rounded-xl overflow-hidden border border-slate-700">
+                <thead>
+                  <tr className="bg-slate-800/80 text-white border-b border-slate-700">
+                    <th className="p-4 font-semibold">Annual Return (Nominal)</th>
+                    <th className="p-4 font-semibold">10 Years</th>
+                    <th className="p-4 font-semibold">20 Years</th>
+                    <th className="p-4 font-semibold">30 Years</th>
+                    <th className="p-4 font-semibold">30-Year Growth Multiple</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-800 text-slate-300">
+                  <tr>
+                    <td className="p-4 font-medium text-white">4.0% (High-Yield Cash / ISA)</td>
+                    <td className="p-4">$14,908</td>
+                    <td className="p-4">$22,226</td>
+                    <td className="p-4">$33,135</td>
+                    <td className="p-4">3.31x</td>
+                  </tr>
+                  <tr>
+                    <td className="p-4 font-medium text-white">6.0% (Balanced Portfolio)</td>
+                    <td className="p-4">$18,194</td>
+                    <td className="p-4">$33,102</td>
+                    <td className="p-4">$60,226</td>
+                    <td className="p-4">6.02x</td>
+                  </tr>
+                  <tr>
+                    <td className="p-4 font-medium text-white">7.5% (Diversified Equities)</td>
+                    <td className="p-4">$21,121</td>
+                    <td className="p-4">$44,608</td>
+                    <td className="p-4">$94,215</td>
+                    <td className="p-4">9.42x</td>
+                  </tr>
+                  <tr>
+                    <td className="p-4 font-medium text-white">9.0% (Long-Term Equity Avg)</td>
+                    <td className="p-4">$24,514</td>
+                    <td className="p-4">$60,092</td>
+                    <td className="p-4">$147,306</td>
+                    <td className="p-4">14.73x</td>
+                  </tr>
+                  <tr>
+                    <td className="p-4 font-medium text-white">10.5% (Aggressive Growth)</td>
+                    <td className="p-4">$28,443</td>
+                    <td className="p-4">$80,903</td>
+                    <td className="p-4">$230,115</td>
+                    <td className="p-4">23.01x</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h2 className="text-2xl md:text-3xl font-bold text-white mt-12 mb-6">
+              5. Three Silent Killers of Compound Growth
+            </h2>
+            <p className="text-slate-300 leading-relaxed mb-4">
+              Even when you understand the math, three practical frictions can quietly erode your compounding curve:
+            </p>
+            <ul className="space-y-3 text-slate-300 mb-8">
+              <li className="flex items-start gap-3">
+                <CheckCircle2 className="h-5 w-5 text-emerald-400 mt-1 shrink-0" />
+                <span><strong>High Expense Ratios:</strong> Paying a 1.00% annual advisory or fund fee instead of a 0.05% index fund fee reduces your net compounding rate from 8.0% to 7.0%, costing over 24% of your final 30-year balance.</span>
+              </li>
+              <li className="flex items-start gap-3">
+                <CheckCircle2 className="h-5 w-5 text-emerald-400 mt-1 shrink-0" />
+                <span><strong>Tax Drag in Non-Sheltered Accounts:</strong> Failing to utilize your annual US Roth IRA / 401(k) limits or UK £20,000 ISA allowance exposes dividends and realized gains to annual taxation.</span>
+              </li>
+              <li className="flex items-start gap-3">
+                <CheckCircle2 className="h-5 w-5 text-emerald-400 mt-1 shrink-0" />
+                <span><strong>Delaying the Start Date:</strong> Waiting 10 years to begin investing often requires more than double the monthly contribution to reach the same retirement target.</span>
+              </li>
+            </ul>
+
+            <h2 className="text-2xl md:text-3xl font-bold text-white mt-12 mb-6">
+              6. US vs. UK Tax-Advantaged Compounding Vehicles
+            </h2>
+            <p className="text-slate-300 leading-relaxed mb-4">
+              Where you hold your investments matters almost as much as what you buy. In a standard taxable brokerage account, annual dividend distributions and realized capital gains trigger tax liabilities that reduce the principal available to compound the following year. Over a 30-year horizon, this annual "tax drag" can shave 0.75% to 1.50% off your effective annualized return.
+            </p>
+            <p className="text-slate-300 leading-relaxed mb-4">
+              In the United States, investors can shelter compound growth inside employer-sponsored <strong>401(k)</strong> or <strong>403(b)</strong> plans (often paired with an immediate 3% to 6% employer match) and individual <strong>Roth IRAs</strong>, where qualified retirement withdrawals are 100% federal-tax-free. In the United Kingdom, residents can shield up to <strong>£20,000 per tax year</strong> inside a <strong>Stocks and Shares ISA</strong>, where all dividends and capital gains compound completely free of UK Income Tax and Capital Gains Tax, or contribute to a <strong>Self-Invested Personal Pension (SIPP)</strong> to receive upfront basic-rate or higher-rate tax relief.
+            </p>
+
+            <h2 className="text-2xl md:text-3xl font-bold text-white mt-12 mb-6">
+              7. Inflation-Adjusted (Real) Compounding
+            </h2>
+            <p className="text-slate-300 leading-relaxed mb-6">
+              Nominal account balances can look impressive on paper while still losing purchasing power if inflation runs hot. To evaluate what your future portfolio will actually buy in today's dollars or pounds, always calculate your <strong>real rate of return</strong>. If your diversified portfolio earns an 8.0% nominal return while US or UK consumer price inflation averages 2.5%, your real purchasing-power growth rate is (1.08 &divide; 1.025) &minus; 1 = <strong>5.37%</strong>. Modeling your retirement target at a 5.0% to 5.5% real return ensures your projected lifestyle reflects genuine purchasing power rather than inflated currency figures.
+            </p>
+
+            <p className="text-slate-300 leading-relaxed mb-8">
+              Ready to test your own numbers? Compare lump-sum vs. monthly savings goals with our <Link to="/financial/savings-calculator" className="text-primary hover:underline font-semibold">Savings Calculator</Link>, or project long-term portfolio growth with our <Link to="/financial/investment-calculator" className="text-primary hover:underline font-semibold">Investment Calculator</Link>.
+            </p>
+          </div>
+
+          <section className="mt-16 pt-10 border-t border-slate-800">
+            <h2 className="text-2xl md:text-3xl font-bold text-white mb-8 flex items-center gap-3">
+              <HelpCircle className="h-7 w-7 text-primary" />
+              Frequently Asked Questions
+            </h2>
+            <div className="space-y-6">
+              {faqItems.map((item, idx) => (
+                <div key={idx} className="bg-slate-900/50 border border-slate-800 rounded-xl p-6">
+                  <h3 className="text-lg font-bold text-white mb-2">{item.question}</h3>
+                  <p className="text-slate-300 leading-relaxed">{item.answer}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <RelatedBlogs currentPath="/blog/compound-interest-guide" category="financial" />
+        </article>
+      </div>
     </>
   );
 };

@@ -8,6 +8,29 @@ import Seo from '@/components/Seo';
 import RelatedTools from '@/components/calculators/tdee/RelatedTools';
 
 const WaterIntakeGuide = () => {
+    const faqItems = [
+        {
+            question: "Does coffee or tea dehydrate you?",
+            answer: "No. Moderate daily intake of caffeinated coffee or tea (up to 300-400 mg of caffeine) contributes positively to total daily fluid intake and does not cause net dehydration in habitual consumers."
+        },
+        {
+            question: "How much extra water do I need when exercising?",
+            answer: "A standard guideline is to drink an additional 400 to 800 mL (14 to 27 fl oz) per hour of moderate-to-vigorous exercise, depending on sweat rate, ambient temperature, and humidity."
+        },
+        {
+            question: "Can you drink too much water?",
+            answer: "Yes. Excessive water intake without adequate electrolytes can dilute blood sodium levels, leading to hyponatremia (water intoxication). Healthy kidneys can excrete roughly 0.8 to 1.0 liters of water per hour."
+        },
+        {
+            question: "Does food count toward daily water intake?",
+            answer: "Yes. Approximately 20% of daily fluid intake comes from moisture-rich foods such as fruits, vegetables, soups, and yogurt, while the remaining 80% comes from beverages."
+        },
+        {
+            question: "What should I do if I find plain water unappealing to drink?",
+            answer: "Infusing water with citrus slices (lemon, lime), cucumber, or fresh mint provides palatable flavor without added sugars or artificial additives. Unsweetened herbal teas, seltzers, and sparkling water also count toward daily fluid targets."
+        }
+    ];
+
     const blogSchema = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -16,8 +39,8 @@ const WaterIntakeGuide = () => {
       "@id": "https://calczoon.com/blog/water-intake-guide"
     },
     "headline": "How Much Water Do You Really Need? The Science of Daily Hydration | CalcZoon",
-    "description": "Explore the science of human hydration: debunking the ",
-    "image": "https://calczoon.com/og-preview.png",
+    "description": "Explore the science of human hydration: debunking the '8 glasses a day' myth, calculating baseline fluid requirements by body weight, sweat compensation, and health guidelines.",
+    "image": "https://calczoon.com/calczoon-logo-full.png",
     "author": {
       "@type": "Organization",
       "name": "CalcZoon"
@@ -27,11 +50,11 @@ const WaterIntakeGuide = () => {
       "name": "CalcZoon",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://calczoon.com/logo.png"
+        "url": "https://calczoon.com/calczoon-logo-full.png"
       }
     },
     "datePublished": "2023-10-31",
-    "dateModified": "2026-11-14"
+    "dateModified": "2026-12-17"
   };
 
   return (
@@ -40,7 +63,8 @@ const WaterIntakeGuide = () => {
                 title="How Much Water Do You Really Need? The Science of Daily Hydration | CalcZoon"
                 description="Explore the science of human hydration: debunking the '8 glasses a day' myth, calculating baseline fluid requirements by body weight, sweat compensation, and health guidelines."
                 canonicalUrl="/blog/water-intake-guide"
-              schema={blogSchema}
+                schema={blogSchema}
+                faqSchema={faqItems}
             />
             <div className="max-w-4xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
                 <Link to="/blog" className="inline-flex items-center text-primary hover:text-primary/80 mb-8 transition-colors">
@@ -73,6 +97,8 @@ const WaterIntakeGuide = () => {
                             <img 
                                 src="https://images.unsplash.com/photo-1523362628745-0c100150b504?auto=format&fit=crop&w=1200&q=80" 
                                 alt="Fresh drinking water in a glass, symbolizing proper daily hydration" 
+                                width={1200}
+                                height={630}
                                 className="w-full h-64 md:h-96 object-cover"
                             />
                         </div>
@@ -311,7 +337,7 @@ const WaterIntakeGuide = () => {
                             <div className="p-4 bg-slate-900/60 rounded-xl border border-emerald-800/40 flex items-start gap-3">
                                 <div className="w-4 h-4 rounded-full bg-emerald-400 mt-1 shrink-0" />
                                 <div>
-                                    <h4 className="text-sm font-bold text-emerald-400">Pale Straw to Light Lemonade (Optimal Hydration)</h4>
+                                    <h3 className="text-sm font-bold text-emerald-400">Pale Straw to Light Lemonade (Optimal Hydration)</h3>
                                     <p className="text-xs text-slate-300 mt-1">Indicates healthy plasma osmolarity and proper fluid balance. Maintain your current scheduled fluid intake.</p>
                                 </div>
                             </div>
@@ -319,7 +345,7 @@ const WaterIntakeGuide = () => {
                             <div className="p-4 bg-slate-900/60 rounded-xl border border-amber-800/40 flex items-start gap-3">
                                 <div className="w-4 h-4 rounded-full bg-amber-400 mt-1 shrink-0" />
                                 <div>
-                                    <h4 className="text-sm font-bold text-amber-400">Dark Yellow to Honey / Apple Juice (Mild to Moderate Dehydration)</h4>
+                                    <h3 className="text-sm font-bold text-amber-400">Dark Yellow to Honey / Apple Juice (Mild to Moderate Dehydration)</h3>
                                     <p className="text-xs text-slate-300 mt-1">Signals that the kidneys are conserving water by concentrating urine. Drink 500 to 750 ml of water promptly.</p>
                                 </div>
                             </div>
@@ -327,7 +353,7 @@ const WaterIntakeGuide = () => {
                             <div className="p-4 bg-slate-900/60 rounded-xl border border-sky-800/40 flex items-start gap-3">
                                 <div className="w-4 h-4 rounded-full bg-sky-200 mt-1 shrink-0" />
                                 <div>
-                                    <h4 className="text-sm font-bold text-sky-300">Completely Clear / Water-Like (Potential Over-Hydration)</h4>
+                                    <h3 className="text-sm font-bold text-sky-300">Completely Clear / Water-Like (Potential Over-Hydration)</h3>
                                     <p className="text-xs text-slate-300 mt-1">Consistently clear urine throughout the entire day may indicate unnecessary over-drinking and excessive electrolyte dilution. Moderate your fluid intake.</p>
                                 </div>
                             </div>
@@ -423,7 +449,7 @@ const WaterIntakeGuide = () => {
                         </div>
 
                         <div className="pt-6 border-t border-slate-800 text-xs text-slate-400 space-y-2">
-                            <h4 className="font-bold text-white uppercase tracking-wider">References &amp; Clinical Sources:</h4>
+                            <h3 className="font-bold text-white uppercase tracking-wider">References &amp; Clinical Sources:</h3>
                             <ul className="list-disc list-inside space-y-1">
                                 <li>National Academies of Sciences, Engineering, and Medicine (NASEM) / Institute of Medicine (IOM). <em>Dietary Reference Intakes for Water, Potassium, Sodium, Chloride, and Sulfate.</em> National Academies Press (2005).</li>
                                 <li>Sawka MN, Burke LM, Eichner ER, et al. American College of Sports Medicine position stand: Exercise and fluid replacement. <em>Medicine &amp; Science in Sports &amp; Exercise</em>, 39(2):377-390 (2007).</li>

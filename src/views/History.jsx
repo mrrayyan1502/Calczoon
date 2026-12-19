@@ -44,7 +44,7 @@ const History = () => {
         canonicalUrl="/history"
       />
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 1, y: 0 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
         className="max-w-4xl mx-auto"
@@ -67,14 +67,14 @@ const History = () => {
                 {history.map((item) => (
                   <motion.li
                     key={item.id}
-                    initial={{ opacity: 0, x: -20 }}
+                    initial={{ opacity: 1, x: 0 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.3 }}
                     className="p-4 bg-slate-800 rounded-lg border border-slate-700"
                   >
                     <div className="flex justify-between items-start">
                       <div>
-                        <h3 className="font-semibold text-white">{item.type}</h3>
+                        <h2 className="font-semibold text-white">{item.type}</h2>
                         {renderCalculationDetails(item)}
                       </div>
                       <p className="text-xs text-slate-300 whitespace-nowrap">{formatTimestamp(item.date)}</p>
@@ -85,7 +85,7 @@ const History = () => {
             ) : (
               <div className="text-center py-12">
                 <HistoryIcon className="mx-auto h-12 w-12 text-slate-400" />
-                <h3 className="mt-2 text-xl font-semibold text-slate-200">No History Yet</h3>
+                <h2 className="mt-2 text-xl font-semibold text-slate-200">No History Yet</h2>
                 <p className="mt-1 text-sm text-slate-300">Your recent calculations will appear here after you use a tool.</p>
                 <Button asChild className="mt-6">
                   <Link to="/calculators">Explore Calculators</Link>

@@ -21,7 +21,7 @@ const MacroCalculatorBlog = () => {
                 canonicalUrl={canonicalUrl}
             />
             <motion.article
-                initial={{ opacity: 0 }}
+                initial={{ opacity: 1 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.7 }}
                 className="bg-gradient-to-b from-slate-900 to-slate-800 text-white"
@@ -38,7 +38,7 @@ const MacroCalculatorBlog = () => {
                     <div className="absolute inset-0 bg-black/60"></div>
                     <div className="absolute inset-0 flex items-center justify-center p-4">
                         <motion.h1 
-                            initial={{ y: 20, opacity: 0 }}
+                            initial={{ y: 20, opacity: 1 }}
                             animate={{ y: 0, opacity: 1 }}
                             transition={{ delay: 0.3, duration: 0.5 }}
                             className="text-4xl md:text-5xl font-extrabold text-center text-white"

@@ -16,7 +16,7 @@ const AboutPage = () => {
             <div className="max-w-5xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
                 {/* Header */}
                 <motion.div
-                    initial={{ opacity: 0, y: -20 }}
+                    initial={{ opacity: 1, y: 0 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5 }}
                     className="text-center mb-16"
@@ -42,7 +42,7 @@ const AboutPage = () => {
                     </div>
                     <div className="space-y-4 text-slate-300 text-base md:text-lg leading-relaxed">
                         <p>
-                            Every day, millions of people search the web for essential calculations: <em>"What will my monthly mortgage payment be?"</em>, <em>"How many calories do I burn in a day?"</em>, or <em>"How much will my monthly SIP investment grow over 10 years?"</em>
+                            Every day, millions of people search the web for essential calculations: <em>"What will my monthly mortgage payment be?"</em>, <em>"How many calories do I burn in a day?"</em>, or <em>"How much will my monthly index fund investment grow over 10 years?"</em>
                         </p>
                         <p>
                             Unfortunately, too many calculation websites on the internet today suffer from three fundamental problems:

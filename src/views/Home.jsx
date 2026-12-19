@@ -31,16 +31,17 @@ const searchableCalculators = [
   { name: 'Mortgage Calculator', category: 'Financial', path: '/financial/mortgage-calculator', description: 'Estimate monthly home payments, principal, interest, and taxes.', keywords: 'mortgage home loan payment property amortization' },
   { name: 'Loan EMI Calculator', category: 'Financial', path: '/financial/loan-calculator', description: 'Calculate monthly loan EMI payments and total borrowing costs.', keywords: 'loan emi personal car auto borrowing schedule interest' },
   { name: 'Compound Interest Calculator', category: 'Financial', path: '/financial/compound-interest-calculator', description: 'Project long-term compound growth on savings and investments.', keywords: 'compound interest savings wealth investment growth multiplier' },
-  { name: 'Live Currency Converter', category: 'Financial', path: '/financial/currency-converter', description: 'Real-time exchange rates for USD, EUR, GBP, INR, and 150+ currencies.', keywords: 'currency forex exchange rate usd eur gbp inr money' },
+  { name: 'Live Currency Converter', category: 'Financial', path: '/financial/currency-converter', description: 'Real-time exchange rates for USD, GBP, EUR, CAD, AUD, and 150+ currencies.', keywords: 'currency forex exchange rate usd gbp eur cad aud money' },
   { name: 'Savings Goal Calculator', category: 'Financial', path: '/financial/savings-calculator', description: 'Plan monthly contributions needed to reach your savings target.', keywords: 'savings goal emergency fund target nest egg deposit' },
-  { name: 'Retirement Savings Calculator', category: 'Financial', path: '/financial/retirement-calculator', description: 'Forecast retirement nest egg, safe withdrawal rates, and income.', keywords: 'retirement pension 401k nest egg safe withdrawal' },
-  { name: 'SIP Investment Calculator', category: 'Financial', path: '/financial/sip-calculator', description: 'Calculate mutual fund returns on systematic monthly plans.', keywords: 'sip mutual fund investment monthly compounding return' },
+  { name: 'Retirement Savings Calculator', category: 'Financial', path: '/financial/retirement-calculator', description: 'Forecast retirement nest egg, 401(k)/ISA growth, and safe withdrawal rates.', keywords: 'retirement pension 401k roth ira isa sipp nest egg safe withdrawal' },
+  { name: 'DCA & SIP Investment Calculator', category: 'Financial', path: '/financial/sip-calculator', description: 'Calculate index fund returns on systematic monthly Dollar-Cost or Pound-Cost Averaging plans.', keywords: 'dca dollar cost averaging pound cost averaging sip index fund monthly compounding return' },
   { name: 'BMI Calculator', category: 'Health & Fitness', path: '/health/bmi-calculator', description: 'Check Body Mass Index and WHO adult weight classifications.', keywords: 'bmi body mass index weight height health normal obese' },
   { name: 'TDEE & BMR Calculator', category: 'Health & Fitness', path: '/health/tdee-calculator', description: 'Calculate daily maintenance calories based on activity level.', keywords: 'tdee bmr maintenance calories daily energy expenditure' },
   { name: 'Macro Calculator', category: 'Health & Fitness', path: '/health/macro-calculator', description: 'Calculate daily protein, carbohydrate, and fat targets.', keywords: 'macro macronutrients protein carbs fat diet cutting bulking' },
   { name: 'Body Fat Calculator', category: 'Health & Fitness', path: '/health/body-fat-calculator', description: 'Estimate body fat percentage using U.S. Navy circumference method.', keywords: 'body fat percentage navy method lean mass circumference' },
   { name: 'Calories Burned Calculator', category: 'Health & Fitness', path: '/health/calories-burned-calculator', description: 'Estimate calories burned across running, cycling, and workouts.', keywords: 'calories burned exercise workout running gym walking' },
   { name: 'Water Intake Calculator', category: 'Health & Fitness', path: '/health/water-intake-calculator', description: 'Determine optimal daily fluid intake based on weight and activity.', keywords: 'water hydration daily intake fluid drink ounces liters' },
+  { name: 'Pregnancy Due Date Calculator', category: 'Health & Fitness', path: '/health/pregnancy-due-date-calculator', description: 'Estimate baby due date by LMP, cycle length, conception date, or IVF transfer.', keywords: 'pregnancy due date calculator baby gestational age lmp ivf trimester' },
   { name: 'Percentage Calculator', category: 'Math & Science', path: '/math/percentage-calculator', description: 'Calculate percentage increase, decrease, discounts, and proportions.', keywords: 'percentage percent discount ratio increase change fraction' },
   { name: 'Fraction Calculator', category: 'Math & Science', path: '/math/fraction-calculator', description: 'Add, subtract, multiply, and divide fractions with step-by-step proofs.', keywords: 'fraction arithmetic denominator numerator mixed simplify' },
   { name: 'Scientific Calculator', category: 'Math & Science', path: '/math/scientific-calculator', description: 'Online scientific math with trig functions, logs, and powers.', keywords: 'scientific trig sin cos tan log sqrt math powers' },
@@ -85,8 +86,8 @@ const tools = [
   },
   {
     icon: <TrendingUp className="w-8 h-8 text-emerald-400" />,
-    name: 'SIP Calculator',
-    description: 'Estimate your future wealth and mutual fund returns via Systematic Investment Plans.',
+    name: 'DCA & SIP Calculator',
+    description: 'Estimate your future wealth and index fund returns via monthly Dollar-Cost or Pound-Cost Averaging.',
     path: '/financial/sip-calculator',
     category: "Financial"
   },
@@ -130,6 +131,13 @@ const tools = [
     name: 'BMI Calculator',
     description: 'Check your Body Mass Index quickly to see if your weight is in a healthy range.',
     path: '/health/bmi-calculator',
+    category: "Health & Fitness"
+  },
+  {
+    icon: <HeartPulse className="w-8 h-8 text-pink-400" />,
+    name: 'Pregnancy Due Date Calculator',
+    description: 'Estimate your baby due date and gestational milestones by LMP, cycle length, or IVF transfer.',
+    path: '/health/pregnancy-due-date-calculator',
     category: "Health & Fitness"
   },
   {
@@ -219,7 +227,7 @@ const Home = () => {
     : tools.filter(t => t.category === activeCategory);
 
   const containerVariants = {
-    hidden: { opacity: 0 },
+    hidden: { opacity: 1 },
     show: {
       opacity: 1,
       transition: {
@@ -229,7 +237,7 @@ const Home = () => {
   };
 
   const cardVariants = {
-    hidden: { y: 30, opacity: 0 },
+    hidden: { y: 0, opacity: 1 },
     show: { y: 0, opacity: 1, transition: { type: "spring", stiffness: 100, damping: 15 } }
   };
 
@@ -262,7 +270,7 @@ const Home = () => {
         {/* Hero Section */}
         <section className="text-center pt-2 pb-8 sm:pb-12 relative max-w-4xl mx-auto px-4">
           <motion.div
-            initial={{ opacity: 0, y: -15 }}
+            initial={{ opacity: 1, y: 0 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
             className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/25 text-blue-400 text-xs font-semibold tracking-wide mb-5"
@@ -272,7 +280,7 @@ const Home = () => {
           
           <motion.h1
             className="text-3xl sm:text-5xl md:text-6xl font-extrabold text-white tracking-tight leading-[1.15] mb-5"
-            initial={{ opacity: 0, y: 15 }}
+            initial={{ opacity: 1, y: 0 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
           >
@@ -284,7 +292,7 @@ const Home = () => {
 
           <motion.p
             className="max-w-2xl mx-auto text-base sm:text-lg text-slate-300 leading-relaxed font-normal"
-            initial={{ opacity: 0, y: 15 }}
+            initial={{ opacity: 1, y: 0 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
           >
@@ -295,7 +303,7 @@ const Home = () => {
           <motion.div
             ref={searchContainerRef}
             className="mt-8 max-w-2xl mx-auto relative z-30"
-            initial={{ opacity: 0, y: 15 }}
+            initial={{ opacity: 1, y: 0 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.3 }}
           >
@@ -384,7 +392,7 @@ const Home = () => {
                 to="/calculators"
                 className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-400 hover:text-blue-400 transition-colors"
               >
-                Browse all 24 active calculators <ArrowRight className="w-3.5 h-3.5" />
+                Browse all 25 active calculators <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
           </motion.div>

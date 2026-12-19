@@ -253,6 +253,26 @@ const BodyFatContent = () => {
               Target Fat Loss Macros (Protein, Carbs, Fat) →
             </Link>
           </div>
+
+          <div className="pt-4">
+            <h3 className="text-base font-bold text-white uppercase tracking-wider mb-3">
+              Companion In-Depth Guides &amp; Tutorials
+            </h3>
+            <div className="grid sm:grid-cols-3 gap-4">
+              <Link to="/blog/body-fat-percentage-guide" className="p-4 bg-slate-900/80 hover:bg-slate-900 border border-emerald-500/30 hover:border-emerald-400 rounded-xl transition-all block group">
+                <span className="font-bold text-emerald-400 group-hover:text-emerald-300 block mb-1">Body Fat Percentage Guide: Measurement Methods &amp; Health &rarr;</span>
+                <span className="text-xs text-slate-300">Compare essential vs. visceral fat, ACE/NHS body fat classifications, and tape measurement protocol.</span>
+              </Link>
+              <Link to="/blog/us-navy-body-fat-formula-accuracy" className="p-4 bg-slate-900/80 hover:bg-slate-900 border border-emerald-500/30 hover:border-emerald-400 rounded-xl transition-all block group">
+                <span className="font-bold text-emerald-400 group-hover:text-emerald-300 block mb-1">U.S. Navy Body Fat Formula Accuracy vs. DEXA &rarr;</span>
+                <span className="text-xs text-slate-300">Derive the Hodgdon &amp; Beckett logarithmic circumference equations and compare ±3.5% error rates against DEXA scans.</span>
+              </Link>
+              <Link to="/blog/understanding-bmi" className="p-4 bg-slate-900/80 hover:bg-slate-900 border border-emerald-500/30 hover:border-emerald-400 rounded-xl transition-all block group">
+                <span className="font-bold text-emerald-400 group-hover:text-emerald-300 block mb-1">Understanding BMI: Clinical History, Ranges &amp; Health &rarr;</span>
+                <span className="text-xs text-slate-300">See why pairing BMI with body fat percentage prevents false overweight classifications in muscular athletes.</span>
+              </Link>
+            </div>
+          </div>
         </div>
 
       </div>

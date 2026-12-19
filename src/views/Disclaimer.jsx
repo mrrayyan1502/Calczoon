@@ -4,19 +4,19 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Link } from 'react-router-dom';
-import { AlertTriangle, HeartPulse, Landmark, Brain, ShieldAlert, CheckCircle2 } from 'lucide-react';
+import { AlertTriangle, HeartPulse, Landmark, Brain, ShieldAlert, Globe } from 'lucide-react';
 import Seo from '@/components/Seo';
 
 const Disclaimer = () => {
   return (
     <>
       <Seo
-        title="Disclaimer & Professional Advice Notice - CalcZoon"
+        title="Financial, Medical & Mathematical Disclaimer | CalcZoon"
         description="Important legal disclaimer for CalcZoon. All calculator results and content are for informational and educational purposes only. Always consult a qualified professional for medical or financial decisions."
-        canonical="https://calczoon.com/disclaimer"
+        canonicalUrl="https://calczoon.com/disclaimer"
       />
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 1, y: 0 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
         className="max-w-4xl mx-auto py-12 px-4 sm:px-6 lg:px-8"
@@ -27,19 +27,19 @@ const Disclaimer = () => {
               <AlertTriangle className="h-8 w-8 text-amber-400" />
             </div>
             <h1 className="text-3xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-yellow-300">
-              Disclaimer & Professional Advice Notice
+              Disclaimer &amp; Professional Advice Notice
             </h1>
-            <p className="text-slate-300 text-sm mt-3">Last Updated: October 2, 2026</p>
+            <p className="text-slate-300 text-sm mt-3">Last Updated: December 17, 2026</p>
           </CardHeader>
-          
+
           <CardContent className="space-y-8 text-slate-300 leading-relaxed px-6 md:px-10 py-8">
             {/* Primary Notice Box */}
             <div className="p-5 bg-amber-500/10 border-l-4 border-amber-400 rounded-r-xl space-y-2">
               <p className="text-base md:text-lg font-bold text-amber-300">
-                Important Notice: Results Are for Informational Purposes Only
+                Important Notice: Results Are for Educational &amp; Informational Purposes Only
               </p>
-              <p className="text-sm text-slate-200">
-                All calculation tools, formulas, estimations, and articles published on <strong>CalcZoon.com</strong> are provided strictly for general informational and educational purposes. Under no circumstances should any result from this website be treated as professional financial, legal, tax, or medical advice.
+              <p className="text-sm text-slate-200 leading-relaxed">
+                All 25 calculators, mathematical formulas, worked examples, and long-form articles published on <strong>CalcZoon.com</strong> are provided strictly for general informational and educational planning. Under no circumstances should any output from this website be relied upon as certified financial, mortgage, investment, tax (IRS or HMRC), legal, or medical advice.
               </p>
             </div>
 
@@ -50,17 +50,25 @@ const Disclaimer = () => {
                   <div className="p-2.5 bg-emerald-500/10 rounded-lg text-emerald-400">
                     <Landmark className="h-6 w-6" />
                   </div>
-                  <h2 className="text-xl font-bold text-white">1. Financial Decisions & Advice Disclaimer</h2>
+                  <h2 className="text-xl font-bold text-white">1. Financial, Mortgage &amp; Investment Decisions Disclaimer</h2>
                 </div>
-                <div className="text-sm text-slate-300 space-y-2">
+                <div className="text-sm text-slate-300 space-y-2.5 leading-relaxed">
                   <p>
-                    Our financial calculators (including Mortgage, Loan, Compound Interest, Savings, Retirement, Currency, and SIP tools) use standard mathematical formulas to compute hypothetical estimations based on the exact numbers you input.
+                    Our financial calculators (including our{' '}
+                    <Link to="/financial/mortgage-calculator" className="text-emerald-400 hover:underline">Mortgage</Link>,{' '}
+                    <Link to="/financial/loan-calculator" className="text-emerald-400 hover:underline">Loan</Link>,{' '}
+                    <Link to="/financial/compound-interest-calculator" className="text-emerald-400 hover:underline">Compound Interest</Link>,{' '}
+                    <Link to="/financial/savings-calculator" className="text-emerald-400 hover:underline">Savings</Link>,{' '}
+                    <Link to="/financial/retirement-calculator" className="text-emerald-400 hover:underline">Retirement</Link>,{' '}
+                    <Link to="/financial/currency-converter" className="text-emerald-400 hover:underline">Currency</Link>, and{' '}
+                    <Link to="/financial/sip-calculator" className="text-emerald-400 hover:underline">DCA &amp; SIP</Link>{' '}
+                    tools) apply standard actuarial equations to compute hypothetical projections from the numbers you supply.
                   </p>
                   <p>
-                    These mathematical projections do not account for individual credit scores, fluctuating interest rates, taxes, insurance premiums, bank fees, underwriting qualifications, or market risks. 
+                    These deterministic projections cannot account for individual credit scores, lender origination fees, Private Mortgage Insurance (PMI), UK Stamp Duty or US property tax assessments, changing Federal Reserve or Bank of England base rates, or equity market volatility. Similarly, tax and retirement discussions involving US 401(k)/Roth IRA or UK ISA/SIPP accounts are educational overviews rather than individualized tax counsel.
                   </p>
                   <p className="font-semibold text-white">
-                    Always consult a licensed Certified Financial Planner (CFP), mortgage broker, qualified accountant, or tax attorney before making any loan commitment, investment decision, or major financial transaction.
+                    Always consult a licensed Certified Financial Planner (CFP), FCA-regulated independent financial adviser, mortgage broker, CPA, or chartered accountant before signing a loan contract or executing major investment decisions.
                   </p>
                 </div>
               </div>
@@ -71,17 +79,25 @@ const Disclaimer = () => {
                   <div className="p-2.5 bg-rose-500/10 rounded-lg text-rose-400">
                     <HeartPulse className="h-6 w-6" />
                   </div>
-                  <h2 className="text-xl font-bold text-white">2. Medical & Health Decisions Disclaimer</h2>
+                  <h2 className="text-xl font-bold text-white">2. Medical, Nutrition &amp; Obstetric Screening Disclaimer</h2>
                 </div>
-                <div className="text-sm text-slate-300 space-y-2">
+                <div className="text-sm text-slate-300 space-y-2.5 leading-relaxed">
                   <p>
-                    Tools within our Health & Fitness category (such as BMI, TDEE, Macro, Body Fat, Calories Burned, and Water Intake calculators) are statistical screening tools and educational models based on general population formulas.
+                    Tools in our Health &amp; Fitness category—such as{' '}
+                    <Link to="/health/bmi-calculator" className="text-rose-400 hover:underline">BMI</Link>,{' '}
+                    <Link to="/health/tdee-calculator" className="text-rose-400 hover:underline">TDEE</Link>,{' '}
+                    <Link to="/health/macro-calculator" className="text-rose-400 hover:underline">Macro</Link>,{' '}
+                    <Link to="/health/body-fat-calculator" className="text-rose-400 hover:underline">U.S. Navy Body Fat</Link>,{' '}
+                    <Link to="/health/calories-burned-calculator" className="text-rose-400 hover:underline">Calories Burned</Link>,{' '}
+                    <Link to="/health/water-intake-calculator" className="text-rose-400 hover:underline">Water Intake</Link>, and{' '}
+                    <Link to="/health/pregnancy-due-date-calculator" className="text-rose-400 hover:underline">Pregnancy Due Date</Link>{' '}
+                    calculators—are population-calibrated screening models derived from published clinical research (WHO, NIH, CDC, NHS, and ACOG).
                   </p>
                   <p>
-                    These tools do not diagnose medical conditions, determine clinical health, or replace individual medical evaluation. Factors such as bone density, muscle mass, underlying medical conditions, and pregnancy cannot be fully captured by basic mathematical equations.
+                    These mathematical estimators do not diagnose disease, assess individual metabolic disorders, or substitute for diagnostic imaging such as DEXA scans or first-trimester obstetric ultrasound dating.
                   </p>
                   <p className="font-semibold text-white">
-                    Never disregard professional medical advice or delay seeking treatment because of a calculation result. Always consult a qualified physician, medical doctor, or registered dietitian before starting a new diet, calorie deficit, or exercise program.
+                    Never disregard professional medical advice or delay clinical care because of a calculation result. Consult a licensed physician, midwife, OB-GYN, or registered dietitian before starting an aggressive calorie deficit, supplementation protocol, or prenatal regimen.
                   </p>
                 </div>
               </div>
@@ -92,10 +108,25 @@ const Disclaimer = () => {
                   <div className="p-2.5 bg-sky-500/10 rounded-lg text-sky-400">
                     <Brain className="h-6 w-6" />
                   </div>
-                  <h2 className="text-xl font-bold text-white">3. Mathematical & Everyday Estimations</h2>
+                  <h2 className="text-xl font-bold text-white">3. Mathematical, Conversion &amp; Third-Party Data Notice</h2>
                 </div>
-                <p className="text-sm text-slate-300">
-                  While our engineering team validates each calculator with extensive unit tests, mathematical and conversion tools (percentages, fractions, unit conversions, fuel costs) are provided on an "as-is" basis. Real-world conditions—such as vehicle efficiency fluctuations or rounding variations—mean results should always be independently verified for critical tasks.
+                <p className="text-sm text-slate-300 leading-relaxed">
+                  While our engineering team benchmarks every algorithm against NIST SP 811 constants and documented mathematical proofs (detailed on our{' '}
+                  <Link to="/scientific-references" className="text-sky-400 hover:underline">Scientific References</Link>{' '}
+                  page), math, date, fuel cost, and unit conversion tools are provided &quot;as-is.&quot; Live foreign exchange rates displayed in the Currency Converter reflect third-party mid-market feeds and differ from retail bank or wire transfer quotes. Always independently verify critical engineering, legal, or commercial figures.
+                </p>
+              </div>
+
+              {/* External Links & No Client Relationship */}
+              <div className="p-6 bg-slate-800/40 border border-slate-700/60 rounded-xl space-y-3">
+                <div className="flex items-center gap-3">
+                  <div className="p-2.5 bg-amber-500/10 rounded-lg text-amber-400">
+                    <Globe className="h-6 w-6" />
+                  </div>
+                  <h2 className="text-xl font-bold text-white">4. No Fiduciary, Medical, or Client Relationship</h2>
+                </div>
+                <p className="text-sm text-slate-300 leading-relaxed">
+                  Using CalcZoon calculators, reading our educational guides, or contacting our team via email does not establish an adviser-client, doctor-patient, or fiduciary relationship between you and CalcZoon. Outbound links to external institutions are provided strictly for citation and verification convenience.
                 </p>
               </div>
 
@@ -105,9 +136,9 @@ const Disclaimer = () => {
                   <div className="p-2.5 bg-purple-500/10 rounded-lg text-purple-400">
                     <ShieldAlert className="h-6 w-6" />
                   </div>
-                  <h2 className="text-xl font-bold text-white">4. Limitation of Liability</h2>
+                  <h2 className="text-xl font-bold text-white">5. Limitation of Liability</h2>
                 </div>
-                <p className="text-sm text-slate-300">
+                <p className="text-sm text-slate-300 leading-relaxed">
                   By using CalcZoon.com, you expressly agree that CalcZoon, its operators, developers, and contributors shall not be liable for any direct, indirect, incidental, or consequential damages resulting from reliance on the calculations, estimates, or content provided on this website. You assume sole responsibility for any actions taken based on our tools.
                 </p>
               </div>
@@ -115,8 +146,14 @@ const Disclaimer = () => {
 
             <p className="text-center text-slate-400 text-sm pt-6 border-t border-slate-800">
               If you have any questions about this disclaimer, please reach out to us at{' '}
-              <a href="mailto:calczy2025@gmail.com" className="text-primary hover:underline">calczy2025@gmail.com</a> or visit our{' '}
-              <Link to="/contact" className="text-primary hover:underline">Contact Page</Link>.
+              <a href="mailto:calczy2025@gmail.com" className="text-primary hover:underline">
+                calczy2025@gmail.com
+              </a>{' '}
+              or visit our{' '}
+              <Link to="/contact" className="text-primary hover:underline">
+                Contact Page
+              </Link>
+              .
             </p>
           </CardContent>
         </Card>

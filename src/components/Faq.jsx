@@ -16,7 +16,7 @@ const Faq = ({ items, className }) => {
   return (
     <motion.div
       className={`max-w-3xl mx-auto px-4 ${className || ''}`}
-      initial={{ opacity: 0, y: 30 }}
+      initial={{ opacity: 1, y: 0 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.5 }}
       transition={{ duration: 0.7 }}

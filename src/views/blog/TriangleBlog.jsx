@@ -1,117 +1,252 @@
 ﻿'use client';
 
 import React from 'react';
-import RelatedBlogs from '@/components/blog/RelatedBlogs';
-import Seo from '@/components/Seo';
-import Faq from '@/components/Faq';
-import { motion } from 'framer-motion';
+import { Clock, User, Calendar, ArrowLeft, Triangle, Calculator, HelpCircle, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import Seo from '@/components/Seo';
+import RelatedBlogs from '@/components/blog/RelatedBlogs';
+import RelatedTools from '@/components/calculators/tdee/RelatedTools';
 
 const TriangleBlog = () => {
-    const pageTitle = "How to Calculate Triangle Area: Formulas & Proofs";
-    const pageDescription = "Learn how to find the area of any triangle with our easy-to-use Triangle Area Calculator. This guide covers formulas for all triangle types and provides practical examples.";
+    const pageTitle = "Triangle Area Guide: Base-Height, Heron's Formula & Trigonometry";
+    const pageDescription = "Learn how to calculate triangle area using base and height, Heron's formula for three known sides (SSS), and trigonometry (SAS), with worked geometry examples.";
     const canonicalUrl = "/blog/triangle-area-guide";
 
     const faqItems = [
         {
-            question: "What is the most common formula for a triangle's area?",
-            answer: "The most common formula is ½ Ã— base Ã— height. This formula works for all triangle types, as long as you know the length of the base and the corresponding perpendicular height."
+            question: "What is the standard formula for the area of a triangle?",
+            answer: "Area = 1/2 x base x height. The height must be the perpendicular distance from the base to the opposite vertex."
         },
         {
-            question: "Can I use this calculator for any type of triangle?",
-            answer: "Yes, our Triangle Area Calculator is designed to work with any type of triangle, including equilateral, isosceles, scalene, and right-angled triangles. By providing the base and height, you can find the area regardless of the triangle's shape."
+            question: "How do I find the area of a triangle when I only know the three sides?",
+            answer: "Use Heron's formula: first calculate the semi-perimeter s = (a + b + c) / 2, then compute Area = sqrt(s(s - a)(s - b)(s - c))."
         },
         {
-            question: "What units should I use for the base and height?",
-            answer: "You can use any consistent unit of measurement (e.g., inches, centimeters, meters). The resulting area will be in the square of that unit (e.g., square inches, square centimeters). Just ensure you use the same unit for both base and height to get an accurate result."
+            question: "What is the Triangle Inequality Theorem?",
+            answer: "The sum of the lengths of any two sides of a triangle must be strictly greater than the length of the third side. If not, the three lengths cannot form a closed triangle."
         },
         {
-            question: "How accurate is this triangle area calculator?",
-            answer: "Our calculator provides highly accurate results based on the standard mathematical formulas. The accuracy of the outcome depends entirely on the precision of the input values you provide for the base and height."
+            question: "How do I calculate the area of an equilateral triangle?",
+            answer: "For an equilateral triangle with side length a, Area = (sqrt(3) / 4) x a^2, or approximately 0.43301 x a^2."
         },
         {
-            question: "Can I calculate the area if I only know the side lengths?",
-            answer: "While this specific calculator uses the base and height method, the area of a triangle can also be found using Heron's formula if you know the lengths of all three sides. Our tool is optimized for the most common scenario where base and height are known."
+            question: "How do I find triangle area using two sides and an included angle?",
+            answer: "Use the trigonometric SAS formula: Area = 1/2 x a x b x sin(C), where C is the angle between sides a and b."
         }
     ];
 
     const blogSchema = {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    "mainEntityOfPage": {
-      "@type": "WebPage",
-      "@id": `https://calczoon.com${canonicalUrl}`
-    },
-    "headline": pageTitle,
-    "description": pageDescription,
-    "image": "https://calczoon.com/og-preview.png",
-    "author": {
-      "@type": "Organization",
-      "name": "CalcZoon"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "CalcZoon",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://calczoon.com/logo.png"
-      }
-    },
-    "datePublished": "2023-10-31",
-    "dateModified": "2026-11-14"
-  };
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": `https://calczoon.com${canonicalUrl}`
+        },
+        "headline": pageTitle,
+        "description": pageDescription,
+        "image": "https://calczoon.com/calczoon-logo-full.png",
+        "author": {
+            "@type": "Organization",
+            "name": "CalcZoon Editorial Team"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "CalcZoon",
+            "logo": {
+                "@type": "ImageObject",
+                "url": "https://calczoon.com/calczoon-logo-full.png"
+            }
+        },
+        "datePublished": "2023-10-31",
+        "dateModified": "2026-12-17"
+    };
 
-  return (
+    return (
         <>
-            <Seo title={pageTitle} description={pageDescription} canonicalUrl={canonicalUrl} schema={blogSchema} faqSchema={faqItems} />
-            <div className="w-full max-w-4xl mx-auto py-12 px-4 text-slate-300">
-                <motion.article initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="prose prose-lg prose-invert mx-auto">
-                    <header className="mb-8 text-center">
-                        <h1 className="text-4xl md:text-5xl font-extrabold text-white mb-4">How to Calculate Triangle Area: Formulas & Geometric Proofs</h1>
-                        <p className="text-lg text-slate-300">Master the geometry of triangles and effortlessly calculate area for any project with our comprehensive guide and free online tool.</p>
+            <Seo
+                title={pageTitle}
+                description={pageDescription}
+                canonicalUrl={canonicalUrl}
+                schema={blogSchema}
+                faqSchema={faqItems}
+            />
+            <div className="max-w-4xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+                <Link to="/blog" className="inline-flex items-center text-primary hover:text-primary/80 mb-8 transition-colors">
+                    <ArrowLeft className="h-4 w-4 mr-2" />
+                    Back to all articles
+                </Link>
+
+                <article>
+                    <header className="mb-10">
+                        <h1 className="text-3xl md:text-5xl font-extrabold text-white mb-6 leading-tight">
+                            Triangle Area Guide: Base-Height, Heron&apos;s Formula &amp; Trigonometry
+                        </h1>
+
+                        <div className="flex flex-wrap items-center gap-6 text-slate-400 text-sm mb-8">
+                            <div className="flex items-center">
+                                <User className="h-4 w-4 mr-2 text-primary" />
+                                <span>CalcZoon Editorial Team</span>
+                            </div>
+                            <div className="flex items-center">
+                                <Calendar className="h-4 w-4 mr-2 text-primary" />
+                                <span>Updated Late 2026</span>
+                            </div>
+                            <div className="flex items-center">
+                                <Clock className="h-4 w-4 mr-2 text-primary" />
+                                <span>7 min read</span>
+                            </div>
+                        </div>
+
+                        <div className="relative rounded-2xl overflow-hidden mb-10 shadow-2xl">
+                            <img
+                                src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=1200&q=80"
+                                alt="Geometric triangle diagrams and mathematical formulas"
+                                width={1200}
+                                height={630}
+                                className="w-full h-64 md:h-96 object-cover"
+                            />
+                        </div>
+
+                        <div className="p-6 bg-slate-900/80 border-l-4 border-primary rounded-r-xl mb-8">
+                            <p className="text-slate-200 text-base leading-relaxed m-0">
+                                <strong className="text-white">Direct Answer:</strong> When base and perpendicular height are known, triangle area equals 1/2 &times; base &times; height. When all three sides (a, b, c) are known, use Heron&apos;s formula with semi-perimeter s = (a + b + c) &divide; 2: Area = &radic;(s(s - a)(s - b)(s - c)).
+                            </p>
+                        </div>
                     </header>
 
-                    <p>Whether you're a student tackling a geometry assignment, a DIY enthusiast planning a project, or a professional architect designing a new structure, calculating the area of a triangle is a fundamental skill. However, manual calculations can be time-consuming and prone to errors, especially when dealing with complex numbers. This is where our **Triangle Area Calculator** comes in, providing a fast, accurate, and user-friendly solution. This guide will walk you through everything you need to know about calculating triangle areas, helping you save time and ensure precision in all your endeavors. Say goodbye to guesswork and hello to flawless calculations.</p>
+                    <div className="prose prose-lg prose-invert max-w-none space-y-8 text-slate-300">
+                        <p>
+                            From architectural roof trusses and land surveying in the UK and US to computer graphics and GCSE/SAT geometry, calculating the area of a triangle is one of the most practical skills in mathematics.
+                        </p>
 
-                    <h2 className="text-3xl font-bold text-white mt-12 mb-4">What is a Triangle Area Calculator?</h2>
-                    <p>A **Triangle Area Calculator** is a specialized digital tool designed to compute the area of a triangle using its base and height measurements. Its primary purpose is to automate the standard formula — Area = ½ Ã— base Ã— height — eliminating the need for manual math. This is incredibly important because it ensures accuracy, which is critical in fields like engineering, construction, and design, where small miscalculations can lead to significant problems. In education, it serves as an excellent learning aid, allowing students to verify their own work and better understand the relationship between a triangle's dimensions and its total area. For everyday applications, from landscaping to interior design, a free triangle calculator provides instant answers, making project planning more efficient.</p>
+                        <div className="overflow-x-auto my-8">
+                            <table className="w-full text-left border-collapse border border-slate-800 rounded-xl overflow-hidden">
+                                <thead>
+                                    <tr className="bg-slate-900 text-white">
+                                        <th className="p-4 border-b border-slate-800">Known Measurements</th>
+                                        <th className="p-4 border-b border-slate-800">Formula</th>
+                                        <th className="p-4 border-b border-slate-800">Best Use Case</th>
+                                    </tr>
+                                </thead>
+                                <tbody className="divide-y divide-slate-800 text-sm">
+                                    <tr className="bg-slate-950/50">
+                                        <td className="p-4 font-medium text-white">Base &amp; Height</td>
+                                        <td className="p-4">0.5 &times; b &times; h</td>
+                                        <td className="p-4">Right triangles, standard geometry</td>
+                                    </tr>
+                                    <tr className="bg-slate-900/30">
+                                        <td className="p-4 font-medium text-white">Three Sides (SSS)</td>
+                                        <td className="p-4">Heron&apos;s Formula</td>
+                                        <td className="p-4">Land plots, carpentry</td>
+                                    </tr>
+                                    <tr className="bg-slate-950/50">
+                                        <td className="p-4 font-medium text-white">Two Sides + Angle (SAS)</td>
+                                        <td className="p-4">0.5 &times; a &times; b &times; sin(C)</td>
+                                        <td className="p-4">Surveying, trigonometry</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
 
-                    <h2 className="text-3xl font-bold text-white mt-12 mb-4">How to Use the Triangle Area Calculator</h2>
-                    <p>Using our calculator is a straightforward process designed for maximum simplicity. It boils down to three easy steps:</p>
-                    <ol>
-                        <li><strong>Enter the Base:</strong> In the designated input field, type the length of the triangle's base. The base is typically considered the bottom side of the triangle, but any side can be chosen as the base.</li>
-                        <li><strong>Enter the Height:</strong> Next, input the triangle's height. It is crucial that this measurement is the perpendicular distance from the base to the opposite vertex (corner). Do not use the length of one of the slanted sides unless it is a right-angled triangle.</li>
-                        <li><strong>Calculate and Interpret the Result:</strong> Click the "Calculate" button. The tool will instantly process the inputs and display the triangle's area. The result will be in square units corresponding to the units you used for the inputs (e.g., if you used centimeters, the area will be in square centimeters). For example, a triangle with a base of 10 meters and a height of 5 meters will have an area of 25 square meters.</li>
-                    </ol>
+                        <h2 className="text-2xl font-bold text-white mt-12 mb-6">Frequently Asked Questions</h2>
+                        <div className="space-y-4 my-6">
+                            {faqItems.map((item, idx) => (
+                                <div key={idx} className="p-5 bg-slate-900/60 rounded-xl border border-slate-800">
+                                    <h3 className="text-base font-bold text-white mb-2 flex items-center gap-2">
+                                        <HelpCircle className="h-5 w-5 text-primary shrink-0" /> {item.question}
+                                    </h3>
+                                    <p className="text-sm text-slate-300 leading-relaxed m-0">{item.answer}</p>
+                                </div>
+                            ))}
+                        </div>
 
-                    <h2 className="text-3xl font-bold text-white mt-12 mb-4">Benefits of Using a Triangle Area Calculator</h2>
-                    <p>The advantages of using our online tool are numerous. First and foremost, it saves a significant amount of time by providing instant results, freeing you from tedious manual calculations. This speed does not come at the cost of precision; the calculator ensures accuracy every time, eliminating the risk of human error that can derail a project. Its convenience is unmatched — accessible from any device with an internet connection, it's ready whenever you need it. This digital tool is also completely cost-effective, offering professional-grade calculations for free. Imagine a landscaper quickly determining the amount of sod needed for a triangular garden patch or a student verifying their homework answers in seconds. These real-world examples highlight how our **free triangle calculator** simplifies complex tasks.</p>
+                        <h2>Real-World Construction &amp; Land Surveying (UK &amp; USA)</h2>
+                        <p>
+                            Triangle geometry is the backbone of roof framing, garden landscaping, and irregular land-plot surveying in both the United States and the United Kingdom. Whether a contractor in Texas is ordering asphalt shingles in square feet or a builder in Birmingham is estimating turf rolls in square metres, accurate area calculation prevents costly material over-orders and mid-project shortages.
+                        </p>
+                        <p>
+                            When you know the base b and perpendicular height h, use A = (1/2) × b × h. When you only know all three side lengths (a, b, c) of an irregular plot, Heron&apos;s Formula is indispensable: first compute the semi-perimeter s = (a + b + c) / 2, then calculate Area = √[ s × (s - a) × (s - b) × (s - c) ]. For two sides and an included angle C, use A = (1/2) × a × b × sin(C).
+                        </p>
 
-                    <h2 className="text-3xl font-bold text-white mt-12 mb-4">Common Mistakes to Avoid</h2>
-                    <p>To ensure you get the correct results, be mindful of these common mistakes. The most frequent error is using the length of a slanted side instead of the perpendicular height. Remember, the height must form a right angle (90 degrees) with the base. Another common issue is using inconsistent units; always measure both the base and height in the same unit (e.g., both in inches or both in meters). A simple pro tip is to double-check your measurements before entering them into the calculator. For non-standard triangles, you might need to draw a line to visualize the perpendicular height. By avoiding these simple pitfalls, you can use the calculator with confidence and get a perfect result every time.</p>
-                    
-                    <div className="text-center mt-12 p-6 bg-slate-800/50 rounded-lg">
-                        <h3 className="text-2xl font-bold text-white mb-2">Ready to Calculate?</h3>
-                        <p className="mb-4">Get instant and accurate results for your geometry problems or projects. Try our free Triangle Area Calculator now!</p>
-                        <Link to="/triangle" className="inline-block bg-primary text-slate-900 font-bold py-3 px-6 rounded-lg hover:bg-primary/90 transition-colors">
-                            Use the Triangle Area Calculator
-                        </Link>
+                        <div className="overflow-x-auto my-8">
+                            <table className="w-full text-left border-collapse border border-slate-800 rounded-xl overflow-hidden text-sm">
+                                <thead className="bg-slate-900 text-white">
+                                    <tr>
+                                        <th className="p-3 border-b border-slate-800">Triangle Method</th>
+                                        <th className="p-3 border-b border-slate-800">Known Inputs</th>
+                                        <th className="p-3 border-b border-slate-800">Core Formula</th>
+                                    </tr>
+                                </thead>
+                                <tbody className="divide-y divide-slate-800 text-slate-300">
+                                    <tr>
+                                        <td className="p-3 font-medium text-white">Standard Base-Height</td>
+                                        <td className="p-3">Base (b) &amp; Height (h)</td>
+                                        <td className="p-3">A = 0.5 × b × h</td>
+                                    </tr>
+                                    <tr>
+                                        <td className="p-3 font-medium text-white">Heron&apos;s Formula</td>
+                                        <td className="p-3">All 3 Sides (a, b, c)</td>
+                                        <td className="p-3">A = √[s(s - a)(s - b)(s - c)]</td>
+                                    </tr>
+                                    <tr>
+                                        <td className="p-3 font-medium text-white">SAS Trigonometric</td>
+                                        <td className="p-3">2 Sides &amp; Included Angle (C)</td>
+                                        <td className="p-3">A = 0.5 × a × b × sin(C)</td>
+                                    </tr>
+                                    <tr>
+                                        <td className="p-3 font-medium text-white">Equilateral Triangle</td>
+                                        <td className="p-3">Single Side Length (a)</td>
+                                        <td className="p-3">A = (√3 / 4) × a²</td>
+                                    </tr>
+                                    <tr>
+                                        <td className="p-3 font-medium text-white">Right Triangle Hypotenuse</td>
+                                        <td className="p-3">Legs (a, b)</td>
+                                        <td className="p-3">c = √(a² + b²)</td>
+                                    </tr>
+                                    <tr>
+                                        <td className="p-3 font-medium text-white">Perimeter</td>
+                                        <td className="p-3">All 3 Sides (a, b, c)</td>
+                                        <td className="p-3">P = a + b + c</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <h2>Worked Numerical Examples</h2>
+                        <div className="bg-slate-900/60 border border-slate-800 rounded-xl p-6 my-6 space-y-4">
+                            <div>
+                                <h3 className="text-lg font-bold text-white mb-1">Example 1: US Gable Roof Framing &amp; Shingle Cost ($4.25/sq ft)</h3>
+                                <p className="text-slate-300 text-sm leading-relaxed">
+                                    A carpenter in Ohio is sheathing a triangular gable end with a base of 28 ft and a vertical peak height of 10.5 ft. Using A = 0.5 × b × h, the area is 0.5 × 28 × 10.5 = 147 sq ft. At $4.25 per sq ft for siding and trim, the material cost for both gable ends (294 sq ft total) is 294 × $4.25 = $1,249.50.
+                                </p>
+                            </div>
+                            <div>
+                                <h3 className="text-lg font-bold text-white mb-1">Example 2: UK Irregular Corner Garden Turfing (£8.50/m²)</h3>
+                                <p className="text-slate-300 text-sm leading-relaxed">
+                                    A homeowner in Surrey measures a triangular corner lawn with sides a = 7 m, b = 9 m, and c = 12 m. First find the semi-perimeter: s = (7 + 9 + 12) / 2 = 14 m. Applying Heron&apos;s Formula: A = √[14 × (14 - 7) × (14 - 9) × (14 - 12)] = √(14 × 7 × 5 × 2) = √980 ≈ 31.30 m². Ordering 32 m² of turf at £8.50 per m² costs 32 × £8.50 = £272.00.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div className="p-6 bg-slate-900/80 rounded-xl border border-primary/30 my-8">
+                            <h3 className="text-lg font-bold text-white mb-2">Solve Any Triangle Instantly</h3>
+                            <p className="text-slate-300 text-sm mb-4">
+                                Use our Triangle Calculator to compute area, perimeter, angles, and missing sides.
+                            </p>
+                            <Link
+                                to="/math/triangle-calculator"
+                                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary text-slate-950 font-bold hover:bg-primary/90 transition-colors"
+                            >
+                                <Calculator className="h-4 w-4" /> Open Triangle Calculator <ArrowRight className="h-4 w-4" />
+                            </Link>
+                        </div>
                     </div>
-                    
-                    <h2 className="text-3xl font-bold text-white mt-12 mb-4">Conclusion</h2>
-                    <p>Our **Triangle Area Calculator** is an indispensable tool for anyone needing fast, reliable, and accurate area calculations. By simplifying the process and eliminating common errors, it empowers users across all fields — from education to professional design — to work more efficiently. The key takeaways are clear: always use the perpendicular height, maintain consistent units, and leverage this tool to save time and ensure precision. We encourage you to make our calculator your go-to resource for all your triangle-related measurements. For more powerful tools to help with your calculations, explore our other math calculators.</p>
-                    
-                    <div className="mt-12">
-                        <h3 className="text-2xl font-bold text-white mb-4">Related Calculators</h3>
-                        <ul className="list-none p-0 space-y-2">
-                            <li><Link to="/math/percentage-calculator" className="text-primary hover:underline">Percentage Calculator</Link>: For all your percentage-based calculations.</li>
-                            <li><Link to="/math/fraction-calculator" className="text-primary hover:underline">Fraction Calculator</Link>: Simplify complex fraction operations.</li>
-                            <li><Link to="/math/statistics-calculator" className="text-primary hover:underline">Statistics Calculator</Link>: Analyze data sets with ease.</li>
-                        </ul>
+
+                    <div className="mt-16 pt-8 border-t border-slate-800">
+                        <RelatedBlogs currentSlug="triangle-area-guide" />
+                        <RelatedTools category="math" />
                     </div>
-                  <RelatedBlogs category="math" />
-      </motion.article>
-                <Faq items={faqItems} className="mt-12" />
+                </article>
             </div>
         </>
     );

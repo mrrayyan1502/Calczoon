@@ -1,13 +1,40 @@
 'use client';
 
 import React from 'react';
-import { motion } from 'framer-motion';
 import { Clock, User, Calendar, ArrowLeft, Receipt, Calculator, AlertTriangle, FileText, CheckCircle2, HelpCircle, ArrowRightLeft, Percent, Globe } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Seo from '@/components/Seo';
+import RelatedBlogs from '@/components/blog/RelatedBlogs';
 import RelatedTools from '@/components/calculators/tdee/RelatedTools';
 
 const VatTaxGuide = () => {
+    const faqItems = [
+        {
+            question: "What is the VAT reverse charge mechanism?",
+            answer: "In cross-border B2B transactions (especially for digital and professional services), the reverse charge rule requires the recipient business to account for both output VAT and input VAT simultaneously on their local tax return, removing the need for overseas suppliers to register in foreign jurisdictions."
+        },
+        {
+            question: "Can unregistered businesses reclaim VAT on business purchases?",
+            answer: "No. Only entities formally registered for VAT with HM Revenue & Customs (HMRC) or their national tax authority can claim input tax credits. Unregistered sole traders and consumers treat VAT incurred as a permanent addition to their cost of purchase."
+        },
+        {
+            question: "What fraction extracts VAT for non-20% rates?",
+            answer: "To find the exact tax multiplier for any rate R, use R ÷ (100 + R). For example, at the UK 5% reduced rate, the extraction fraction is 5/105 (1/21); at 10%, it is 10/110 (1/11); and at the UK 20% standard rate, it is 20/120 (1/6th or 16.67% of the gross price)."
+        },
+        {
+            question: "Why can't I just subtract 20% from a VAT-inclusive price to find the net price?",
+            answer: "Because 20% VAT was originally calculated on the lower net price (100%), the VAT-inclusive gross total represents 120% of the net price. Subtracting 20% from £120 leaves £96, understating the true £100 net base by £4. Always divide the gross total by 1.20 (or subtract 1/6th) to return to the net price."
+        },
+        {
+            question: "What is the difference between zero-rated (0%) and VAT-exempt goods in the UK?",
+            answer: "Both zero-rated and exempt supplies carry no VAT charge to the customer, but a business selling zero-rated goods (such as children's clothing, printed books, or staple groceries in the UK) can register for VAT and reclaim all input VAT paid on overhead, whereas a business making purely exempt supplies cannot reclaim input VAT."
+        },
+        {
+            question: "How does UK VAT differ from US state and local sales tax?",
+            answer: "UK VAT is a multi-stage tax collected incrementally across every B2B and B2C link in the supply chain (and displayed inclusive in UK consumer sticker prices), whereas US retail sales tax is a single-stage tax added at the checkout register only on the final retail sale to end consumers."
+        }
+    ];
+
     const blogSchema = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -15,32 +42,33 @@ const VatTaxGuide = () => {
       "@type": "WebPage",
       "@id": "https://calczoon.com/blog/vat-tax-guide"
     },
-    "headline": "Understanding Value-Added Tax (VAT): Global Rates Guide | CalcZoon",
-    "description": "Learn how Value-Added Tax (VAT) works, how to add or reverse-calculate VAT between net and gross prices, understand input vs. output tax, and evaluate rates.",
-    "image": "https://calczoon.com/og-preview.png",
+    "headline": "UK Value-Added Tax (VAT) & US Sales Tax Calculation Guide",
+    "description": "Learn how UK Value-Added Tax (VAT) and US retail sales taxes work, how to add or reverse-calculate 20% VAT between net and gross prices, and input vs. output tax.",
+    "image": "https://calczoon.com/calczoon-logo-full.png",
     "author": {
       "@type": "Organization",
-      "name": "CalcZoon"
+      "name": "CalcZoon Editorial & Research Team"
     },
     "publisher": {
       "@type": "Organization",
       "name": "CalcZoon",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://calczoon.com/logo.png"
+        "url": "https://calczoon.com/calczoon-logo-full.png"
       }
     },
     "datePublished": "2023-10-31",
-    "dateModified": "2026-11-14"
+    "dateModified": "2026-12-17"
   };
 
   return (
         <>
             <Seo
-                title="Understanding Value-Added Tax (VAT): Global Rates Guide | CalcZoon"
-                description="Learn how Value-Added Tax (VAT) works, how to add or reverse-calculate VAT between net and gross prices, understand input vs. output tax, and evaluate rates."
+                title="UK VAT & US Sales Tax Guide: Net vs Gross Formulas"
+                description="Learn how UK Value-Added Tax (VAT) and US retail sales taxes work, how to add or reverse-calculate 20% VAT between net and gross prices, and input vs. output tax."
                 canonicalUrl="/blog/vat-tax-guide"
-              schema={blogSchema}
+                schema={blogSchema}
+                faqSchema={faqItems}
             />
             <div className="max-w-4xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
                 <Link to="/blog" className="inline-flex items-center text-primary hover:text-primary/80 mb-8 transition-colors">
@@ -57,15 +85,15 @@ const VatTaxGuide = () => {
                         <div className="flex flex-wrap items-center gap-6 text-slate-400 text-sm mb-8">
                             <div className="flex items-center">
                                 <User className="h-4 w-4 mr-2 text-primary" />
-                                <span>CalcZoon Editorial Team</span>
+                                <span>CalcZoon Editorial &amp; Research Team (UK &amp; US Tax Desk)</span>
                             </div>
                             <div className="flex items-center">
                                 <Calendar className="h-4 w-4 mr-2 text-primary" />
-                                <span>Updated Late 2026</span>
+                                <span>Updated December 2026</span>
                             </div>
                             <div className="flex items-center">
                                 <Clock className="h-4 w-4 mr-2 text-primary" />
-                                <span>6 min read</span>
+                                <span>9 min read</span>
                             </div>
                         </div>
 
@@ -73,6 +101,8 @@ const VatTaxGuide = () => {
                             <img 
                                 src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=80" 
                                 alt="Value-Added Tax calculations, business invoices, and tax reconciliation" 
+                                width="1200"
+                                height="630"
                                 className="w-full h-64 md:h-96 object-cover"
                             />
                         </div>
@@ -80,7 +110,10 @@ const VatTaxGuide = () => {
 
                     <div className="prose prose-invert prose-lg max-w-none prose-headings:text-white prose-a:text-primary hover:prose-a:text-primary/80">
                         <p className="text-xl text-slate-300 leading-relaxed mb-8 border-l-4 border-primary pl-6">
-                            Value-Added Tax (VAT) is a multi-stage consumption tax levied incrementally on the value added at each link of the commercial supply chain. Applied in more than 160 countries worldwide, VAT differs fundamentally from traditional single-stage retail sales taxes. Whether you are pricing commercial services, reconciling B2B invoices, or verifying retail receipts, understanding the mathematical mechanics of adding and extracting VAT is essential for financial precision.
+                            To add Value-Added Tax (VAT) to a net price, multiply by <strong>1 + (VAT Rate &divide; 100)</strong> (e.g., Net &times; 1.20 for 20% UK VAT). To extract VAT from a VAT-inclusive gross price, divide the gross total by <strong>1 + (VAT Rate &divide; 100)</strong> (Gross &divide; 1.20), never by subtracting 20% directly.
+                        </p>
+                        <p className="text-slate-300 leading-relaxed mb-6">
+                            Value-Added Tax (VAT) is a multi-stage consumption tax levied incrementally on the value added at each link of the commercial supply chain across the United Kingdom and over 160 economies, differing fundamentally from single-stage United States state and local retail sales taxes. Whether you are pricing UK B2B commercial invoices in GBP (&pound;), comparing US pre-tax retail quotes in USD ($), or reconciling input tax credits with HMRC, understanding the exact mathematical mechanics of adding and extracting consumption tax is essential.
                         </p>
 
                         <h2 className="text-2xl font-bold text-white mt-12 mb-6">1. How VAT Works: VAT vs. Retail Sales Tax</h2>
@@ -117,7 +150,7 @@ const VatTaxGuide = () => {
 
                         <h2 className="text-2xl font-bold text-white mt-12 mb-6">3. Verified Formulas for Adding and Removing VAT</h2>
                         <p className="text-slate-300 leading-relaxed mb-4">
-                            The CalcZoon tax engine executes two distinct mathematical modes depending on whether you are adding tax to a net base or reverse-calculating tax out of an inclusive total:
+                            Commercial accounting uses two distinct mathematical equations depending on whether you are adding tax to a net base or reverse-calculating tax out of an inclusive total:
                         </p>
 
                         <div className="bg-slate-900/60 p-6 rounded-xl border border-slate-800 space-y-5 my-6">
@@ -203,13 +236,13 @@ const VatTaxGuide = () => {
 
                         <div className="bg-slate-800/50 p-6 rounded-xl border border-slate-700 my-8">
                             <h3 className="text-xl font-bold text-white mb-2 flex items-center gap-2">
-                                <Calculator className="h-5 w-5 text-primary" /> Interactive VAT &amp; Sales Tax Calculator
+                                <Calculator className="h-5 w-5 text-primary" /> Related Tax, Currency &amp; Percentage Calculators
                             </h3>
                             <p className="text-slate-300 text-sm leading-relaxed mb-3">
-                                Instantly add or strip taxes across custom rates and percentages using our <Link to="/math/percentage-calculator" className="text-primary hover:underline font-semibold">Percentage Calculator</Link>.
+                                Instantly compute percentage markups, reverse percentage extractions, and US/UK checkout tax totals using our <Link to="/math/percentage-calculator" className="text-primary hover:underline font-semibold">Percentage Calculator</Link> and <Link to="/lifestyle/discount-calculator" className="text-primary hover:underline font-semibold">Discount &amp; Sales Tax Calculator</Link>.
                             </p>
                             <p className="text-slate-300 text-sm leading-relaxed">
-                                You can also explore our general financial toolset in the <Link to="/financial-calculators" className="text-primary hover:underline">Financial Calculators Hub</Link> or evaluate percentage markups and rate changes using the <Link to="/math/percentage-calculator" className="text-primary hover:underline">Percentage Calculator</Link>.
+                                For cross-border UK/US B2B invoicing in GBP (&pound;) and USD ($), convert invoice totals with our <Link to="/financial/currency-converter" className="text-primary hover:underline">Currency Converter</Link> or read our <Link to="/blog/freelancer-tax-guide" className="text-primary hover:underline">Freelancer &amp; Self-Employment Tax Guide</Link>.
                             </p>
                         </div>
 
@@ -302,30 +335,16 @@ const VatTaxGuide = () => {
 
                         <h2 className="text-2xl font-bold text-white mt-12 mb-6">8. Frequently Asked Questions</h2>
                         <div className="space-y-4 my-6">
-                            <div className="p-5 bg-slate-800/40 border border-slate-700/60 rounded-xl">
-                                <h3 className="font-bold text-white text-base mb-2 flex items-center gap-2">
-                                    <HelpCircle className="h-4 w-4 text-primary" /> What is the VAT reverse charge mechanism?
-                                </h3>
-                                <p className="text-sm text-slate-300 leading-relaxed">
-                                    In cross-border B2B transactions (especially for digital and professional services), the reverse charge rule requires the recipient business to account for both output VAT and input VAT simultaneously on their local tax return, removing the need for overseas suppliers to register in foreign jurisdictions.
-                                </p>
-                            </div>
-                            <div className="p-5 bg-slate-800/40 border border-slate-700/60 rounded-xl">
-                                <h3 className="font-bold text-white text-base mb-2 flex items-center gap-2">
-                                    <HelpCircle className="h-4 w-4 text-primary" /> Can unregistered businesses reclaim VAT on business purchases?
-                                </h3>
-                                <p className="text-sm text-slate-300 leading-relaxed">
-                                    No. Only entities formally registered for VAT with their national tax authority can claim input tax credits. Unregistered traders and individuals treat VAT incurred as a permanent addition to their cost of purchase.
-                                </p>
-                            </div>
-                            <div className="p-5 bg-slate-800/40 border border-slate-700/60 rounded-xl">
-                                <h3 className="font-bold text-white text-base mb-2 flex items-center gap-2">
-                                    <HelpCircle className="h-4 w-4 text-primary" /> What fraction extracts VAT for non-20% rates?
-                                </h3>
-                                <p className="text-sm text-slate-300 leading-relaxed">
-                                    To find the exact tax multiplier for any rate R, use R &divide; (100 + R). For example, at a 5% rate, the extraction fraction is 5/105 (1/21); at 10%, it is 10/110 (1/11); and at 25%, it is 25/125 (1/5th or 20% of the gross price).
-                                </p>
-                            </div>
+                            {faqItems.map((faq, idx) => (
+                                <div key={idx} className="p-5 bg-slate-800/40 border border-slate-700/60 rounded-xl">
+                                    <h3 className="font-bold text-white text-base mb-2 flex items-center gap-2">
+                                        <HelpCircle className="h-4 w-4 text-primary shrink-0" /> {faq.question}
+                                    </h3>
+                                    <p className="text-sm text-slate-300 leading-relaxed">
+                                        {faq.answer}
+                                    </p>
+                                </div>
+                            ))}
                         </div>
 
                         <div className="bg-slate-900/60 p-6 rounded-xl border border-slate-800 mt-10 space-y-3">
@@ -333,15 +352,17 @@ const VatTaxGuide = () => {
                                 <FileText className="h-5 w-5 text-primary" /> Statutory Authorities &amp; Educational Disclaimer
                             </h3>
                             <p className="text-xs text-slate-400 leading-relaxed">
-                                <strong>Statutory References:</strong> HM Revenue &amp; Customs (HMRC) Value Added Tax Act 1994 (VATA 1994) &amp; VAT Notice 700 (The VAT Guide); European Commission Council Directive 2006/112/EC on the common system of value added tax; OECD Consumption Tax Trends.
+                                <strong>Statutory References:</strong> HM Revenue &amp; Customs (HMRC) Value Added Tax Act 1994 (VATA 1994) &amp; VAT Notice 700 (The VAT Guide); US Supreme Court <em>South Dakota v. Wayfair, Inc.</em> (economic nexus retail sales tax framework); OECD Consumption Tax Trends.
                             </p>
                             <p className="text-xs text-slate-400 leading-relaxed border-t border-slate-800 pt-3">
-                                <strong>Important Disclaimer:</strong> Online VAT calculators provide computational estimates based strictly on user-supplied numbers and baseline statutory percentages. They do not constitute formal tax, legal, or accounting advice. Statutory classifications, commodity codes, reverse charges, and partial exemption rules are complex and subject to legislative changes. Consult a qualified chartered tax advisor or certified public accountant for formal compliance guidance.
+                                <strong>Important Disclaimer:</strong> Consumption tax formulas provide computational estimates based strictly on user-supplied numbers and baseline statutory percentages. They do not constitute formal tax, legal, or accounting advice. Consult a qualified UK Chartered Tax Adviser (CTA) or US Certified Public Accountant (CPA) for formal compliance guidance.
                             </p>
                         </div>
                     </div>
 
-                    <div className="mt-16 pt-8 border-t border-slate-800">
+                    <RelatedBlogs currentPath="/blog/vat-tax-guide" category="financial" />
+
+                    <div className="mt-12 pt-8 border-t border-slate-800">
                         <RelatedTools category="financial" />
                     </div>
                 </article>

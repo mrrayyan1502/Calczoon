@@ -32,6 +32,7 @@ const Footer = () => {
             links: [
                 { text: "About Us", href: "/about", icon: <Info size={15} className="mr-2 text-emerald-400" /> },
                 { text: "Blog & Articles", href: "/blog", icon: <Rss size={15} className="mr-2 text-sky-400" /> },
+                { text: "Partners & Citations", href: "/partners", icon: <FileText size={15} className="mr-2 text-emerald-400" /> },
                 { text: "Contact Us", href: "/contact", icon: <Mail size={15} className="mr-2 text-amber-400" /> },
             ]
         },

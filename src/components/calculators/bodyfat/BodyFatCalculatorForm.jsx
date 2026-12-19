@@ -152,7 +152,7 @@ const BodyFatCalculatorForm = ({ onCalculate }) => {
                         <InputField id="waist" label="Waist" value={waist} onChange={(e) => setWaist(e.target.value)} unit={units === 'imperial' ? 'in' : 'cm'} error={errors.waist} />
                         <AnimatePresence>
                             {gender === 'female' && (
-                                <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}>
+                                <motion.div initial={{ opacity: 1, y: 0 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 1, y: 0 }}>
                                     <InputField id="hip" label="Hip" value={hip} onChange={(e) => setHip(e.target.value)} unit={units === 'imperial' ? 'in' : 'cm'} error={errors.hip} />
                                 </motion.div>
                             )}

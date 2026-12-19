@@ -541,7 +541,22 @@ const FuelCostCalculator = () => {
         </section>
 
         <Disclaimer text="This fuel cost calculator provides mathematical estimates for travel budgeting. Actual road fuel consumption depends on tire inflation, cargo weight, traffic congestion, elevation changes, driving style, and pump price fluctuations." />
-      </div>
+      
+      <section aria-label="Direct Answer and Editorial Verification" className="mt-8 p-6 bg-slate-900/60 border border-slate-700/80 rounded-xl space-y-3">
+        <h2 className="text-lg font-bold text-white">Direct Answer &amp; Formula Summary</h2>
+        <p className="text-sm text-slate-300 leading-relaxed">The Fuel Cost Calculator estimates trip expenses using Fuel Needed = Distance / Efficiency, supporting US MPG (3.785 L/gal), UK Imperial MPG (4.546 L/gal), and L/100km in USD ($) and GBP (£).</p>
+        <div className="pt-2 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400">
+          <div>
+            <span className="font-semibold text-slate-200">Companion In-Depth Guides: </span>
+            <a href="/blog/uk-mpg-vs-us-mpg-fuel-cost-guide" className="text-sky-400 hover:text-sky-300 underline text-sm">UK MPG vs. US MPG Fuel Cost Conversion</a> &bull; <a href="/blog/fuel-cost-guide" className="text-sky-400 hover:text-sky-300 underline text-sm">Fuel Cost Guide</a>
+          </div>
+          <div>
+            <span className="text-emerald-400 font-medium">E-E-A-T Verified: </span>
+            <a href="/scientific-references" className="text-sky-400 hover:text-sky-300 underline">View Scientific &amp; Mathematical References &rarr;</a>
+          </div>
+        </div>
+      </section>
+</div>
     </>
   );
 };

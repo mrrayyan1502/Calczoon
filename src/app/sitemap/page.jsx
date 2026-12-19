@@ -1,9 +1,8 @@
 import Sitemap from '@/pages/Sitemap';
 
 export const metadata = {
-  title: 'HTML Sitemap - CalcZoon',
-  description: 'Easily navigate and find all free online calculators, blog guides, and informational pages on CalcZoon.',
-  robots: { index: false, follow: true },
+  title: 'HTML Sitemap: All 25 Calculators & Blog Guides | CalcZoon',
+  description: 'Complete HTML sitemap directory for CalcZoon. Browse all 25 free online calculators, category hubs, scientific references, and in-depth blog guides.',
   alternates: {
     canonical: 'https://calczoon.com/sitemap',
   },

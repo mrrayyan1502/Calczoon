@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button';
 const AboutSection = () => (
   <section className="max-w-4xl mx-auto px-4 text-center">
     <motion.div
-      initial={{ opacity: 0, y: 30 }}
+      initial={{ opacity: 1, y: 0 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.5 }}
       transition={{ duration: 0.7 }}

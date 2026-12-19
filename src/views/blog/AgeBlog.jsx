@@ -1,191 +1,245 @@
 'use client';
 
 import React from 'react';
-import RelatedBlogs from '@/components/blog/RelatedBlogs';
-import Seo from '@/components/Seo';
-import Faq from '@/components/Faq';
-import { motion } from 'framer-motion';
+import { Clock, User, Calendar, ArrowLeft, CalendarDays, Calculator, HelpCircle, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import Seo from '@/components/Seo';
+import RelatedBlogs from '@/components/blog/RelatedBlogs';
+import RelatedTools from '@/components/calculators/tdee/RelatedTools';
 
 const AgeBlog = () => {
-    const pageTitle = "How Age Is Calculated: Calendrical Math & Leap Years";
-    const pageDescription = "Learn how exact chronological age is calculated down to years, months, days, and hours. Explore Gregorian calendar math, leap-year adjustments, and milestone tracking.";
+    const pageTitle = "Age Calculator Guide: Exact Chronological Age, Leap Years & Milestones";
+    const pageDescription = "Learn how exact chronological age is calculated across varying month lengths and leap years, plus key UK and US legal age milestones and retirement eligibility dates.";
     const canonicalUrl = "/blog/age-calculator-guide";
 
     const faqItems = [
         {
-            question: "Why do different online age calculators sometimes disagree by a day?",
-            answer: "Discrepancies usually stem from how calendar months and timezones are handled. Some basic calculators approximate every month as 30 or 30.4375 days, which creates drift. Precise tools borrow the exact number of days from the preceding calendar month and standardize calculations in UTC midnight to prevent daylight saving shifts."
+            question: "How is exact chronological age calculated?",
+            answer: "Chronological age is calculated by subtracting your birth date from the target date, borrowing the exact number of days in the preceding month (28, 29, 30, or 31) whenever the target day is smaller than the birth day."
         },
         {
-            question: "How is an exact birthday calculated for someone born on February 29 (leap day)?",
-            answer: "In common (non-leap) years, February 29 does not exist. Legally and mathematically, jurisdictions treat either February 28 or March 1 as the official milestone date. Chronologically, after 365 standard days elapse from a leap-year birthday, the equivalent anniversary falls on March 1."
+            question: "How do leap year birthdays (February 29) work?",
+            answer: "People born on February 29 (leaplings) legally celebrate their birthday on February 28 or March 1 in non-leap years depending on jurisdiction. In the UK, legal age increments on March 1; in most US states, it increments on February 28 or March 1."
         },
         {
-            question: "How does the calculator determine elapsed total days?",
-            answer: "Elapsed days are computed by taking the difference between the UTC timestamp of the reference date and the UTC timestamp of the birth date, divided by 86,400,000 milliseconds (the exact duration of one standard solar day)."
+            question: "Why do months have different numbers of days?",
+            answer: "The Gregorian calendar has 365 days in a common year and 366 in a leap year, divided into 12 months of 28, 29, 30, or 31 days to keep the calendar aligned with Earth's 365.2422-day solar orbit."
         },
         {
-            question: "Can this calculator determine age on a future or historical date?",
-            answer: "Yes. By supplying an 'As of' reference date, you can calculate how old someone was on a historical milestone (such as graduation or wedding day) or determine future milestone dates (such as retirement or milestone anniversaries)."
+            question: "How many days old is someone on their 30th birthday?",
+            answer: "A 30-year-old has lived through 10,957 or 10,958 days, depending on whether 7 or 8 leap years occurred during their lifetime."
         },
         {
-            question: "How are estimated lifetime heartbeats and breaths calculated?",
-            answer: "These biological milestones are estimated using baseline resting physiological averages: approximately 72 heartbeats per minute (~103,680 per day) and 16 breaths per minute (~23,040 per day) multiplied by total elapsed days."
+            question: "How is age used for US and UK retirement milestones?",
+            answer: "In the US, penalty-free 401(k) withdrawals start at 59.5, Medicare at 65, and Full Social Security Retirement Age is 67 for anyone born in 1960 or later. In the UK, State Pension age is 66 (rising to 67 between 2026 and 2028)."
         }
     ];
 
     const blogSchema = {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    "mainEntityOfPage": {
-      "@type": "WebPage",
-      "@id": `https://calczoon.com${canonicalUrl}`
-    },
-    "headline": pageTitle,
-    "description": pageDescription,
-    "image": "https://calczoon.com/og-preview.png",
-    "author": {
-      "@type": "Organization",
-      "name": "CalcZoon"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "CalcZoon",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://calczoon.com/logo.png"
-      }
-    },
-    "datePublished": "2023-10-31",
-    "dateModified": "2026-11-14"
-  };
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": `https://calczoon.com${canonicalUrl}`
+        },
+        "headline": pageTitle,
+        "description": pageDescription,
+        "image": "https://calczoon.com/calczoon-logo-full.png",
+        "author": {
+            "@type": "Organization",
+            "name": "CalcZoon Editorial Team"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "CalcZoon",
+            "logo": {
+                "@type": "ImageObject",
+                "url": "https://calczoon.com/calczoon-logo-full.png"
+            }
+        },
+        "datePublished": "2023-10-31",
+        "dateModified": "2026-12-17"
+    };
 
-  return (
+    return (
         <>
-            <Seo title={pageTitle} description={pageDescription} canonicalUrl={canonicalUrl} schema={blogSchema} faqSchema={faqItems} />
-            <div className="w-full max-w-4xl mx-auto py-12 px-4 text-slate-300">
-                <motion.article 
-                    initial={{ opacity: 0, y: 20 }} 
-                    animate={{ opacity: 1, y: 0 }} 
-                    transition={{ duration: 0.5 }} 
-                    className="prose prose-lg prose-invert mx-auto"
-                >
-                    <header className="mb-8 text-center">
-                        <h1 className="text-4xl md:text-5xl font-extrabold text-white mb-4">
-                            Age Calculator Guide: Exact Calendrical Math, Leap Years & Milestones
+            <Seo
+                title={pageTitle}
+                description={pageDescription}
+                canonicalUrl={canonicalUrl}
+                schema={blogSchema}
+                faqSchema={faqItems}
+            />
+            <div className="max-w-4xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+                <Link to="/blog" className="inline-flex items-center text-primary hover:text-primary/80 mb-8 transition-colors">
+                    <ArrowLeft className="h-4 w-4 mr-2" />
+                    Back to all articles
+                </Link>
+
+                <article>
+                    <header className="mb-10">
+                        <h1 className="text-3xl md:text-5xl font-extrabold text-white mb-6 leading-tight">
+                            Age Calculator Guide: Exact Chronological Age, Leap Years &amp; Milestones
                         </h1>
-                        <p className="text-lg text-slate-300">
-                            Discover the mathematics of chronological age calculation. Master calendar mechanics, leap-year handling, and exact time elapsed.
-                        </p>
+
+                        <div className="flex flex-wrap items-center gap-6 text-slate-400 text-sm mb-8">
+                            <div className="flex items-center">
+                                <User className="h-4 w-4 mr-2 text-primary" />
+                                <span>CalcZoon Editorial Team</span>
+                            </div>
+                            <div className="flex items-center">
+                                <Calendar className="h-4 w-4 mr-2 text-primary" />
+                                <span>Updated Late 2026</span>
+                            </div>
+                            <div className="flex items-center">
+                                <Clock className="h-4 w-4 mr-2 text-primary" />
+                                <span>7 min read</span>
+                            </div>
+                        </div>
+
+                        <div className="relative rounded-2xl overflow-hidden mb-10 shadow-2xl">
+                            <img
+                                src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=1200&q=80"
+                                alt="Calendar and timeline representing chronological age and milestone calculations"
+                                width={1200}
+                                height={630}
+                                className="w-full h-64 md:h-96 object-cover"
+                            />
+                        </div>
+
+                        <div className="p-6 bg-slate-900/80 border-l-4 border-primary rounded-r-xl mb-8">
+                            <p className="text-slate-200 text-base leading-relaxed m-0">
+                                <strong className="text-white">Direct Answer:</strong> Exact chronological age expresses the time elapsed since birth in years, months, and days—or total days, weeks, and hours. Because Gregorian months range from 28 to 31 days and leap years add February 29 every four years, accurate age math requires calendar-aware borrowing rather than dividing total days by 365.
+                            </p>
+                        </div>
                     </header>
 
-                    <p>
-                        Determining your age seems straightforward at first glance: you subtract your birth year from the current year. However, when legal paperwork, international visa applications, medical developmental assessments, or milestone anniversaries require an exact accounting in years, months, days, and total hours, simple subtraction falls short. The irregularities of the Gregorian calendar—varying month lengths of 28 to 31 days and leap year cycles—require precise date arithmetic algorithms.
-                    </p>
-
-                    <h2 className="text-3xl font-bold text-white mt-12 mb-4">The Mechanics of Gregorian Date Arithmetic</h2>
-                    <p>
-                        A standard solar year comprises approximately 365.2422 days. Under the Gregorian calendar rules established in 1582:
-                    </p>
-                    <ul>
-                        <li>Every year divisible by 4 is a leap year (366 days).</li>
-                        <li>Centurial years (ending in 00) are <em>not</em> leap years unless they are also divisible by 400 (e.g., 2000 was a leap year, but 1900 was not).</li>
-                        <li>Months vary irregularly between 28 (or 29), 30, and 31 days.</li>
-                    </ul>
-                    <p>
-                        Because of these irregularities, exact chronological age cannot be determined by simply dividing total elapsed days by 365 or 30. Doing so introduces systemic drift of up to several days. Instead, robust calculation engines use calendar-based borrow-and-subtract algorithms.
-                    </p>
-
-                    <h2 className="text-3xl font-bold text-white mt-12 mb-4">The Step-by-Step Borrow-and-Subtract Algorithm</h2>
-                    <p>
-                        To calculate chronological age between a birth date and a reference date:
-                    </p>
-                    <ol>
-                        <li>
-                            <strong>Calculate Days:</strong> Compare the reference day to the birth day. If the reference day is less than the birth day, borrow the exact number of days in the preceding calendar month (which may be 28, 29, 30, or 31 days) and decrement the reference month count by 1.
-                        </li>
-                        <li>
-                            <strong>Calculate Months:</strong> Compare the adjusted reference month to the birth month. If the reference month is less than the birth month, borrow 12 months from the year and decrement the reference year count by 1.
-                        </li>
-                        <li>
-                            <strong>Calculate Years:</strong> Subtract the birth year from the adjusted reference year.
-                        </li>
-                        <li>
-                            <strong>Calculate Total Elapsed Units:</strong> Convert both dates to UTC midnight timestamps to compute total solar days elapsed: 
-                            <br />
-                            <code>Total Days = (UTC Reference Timestamp - UTC Birth Timestamp) / (1000 * 60 * 60 * 24)</code>
-                        </li>
-                    </ol>
-
-                    <h2 className="text-3xl font-bold text-white mt-12 mb-4">Worked Examples</h2>
-
-                    <div className="bg-slate-800/60 p-6 rounded-xl border border-slate-700 my-6">
-                        <h3 className="text-xl font-bold text-white mb-2">Example 1: Standard Chronological Calculation</h3>
-                        <p className="text-slate-300 text-sm mb-3">
-                            <strong>Birth Date:</strong> May 15, 1990<br />
-                            <strong>As of Reference Date:</strong> November 9, 2026
+                    <div className="prose prose-lg prose-invert max-w-none space-y-8 text-slate-300">
+                        <p>
+                            Calculating how old someone is in years is effortless, but determining exact age down to the month and day—for school enrollment cutoffs, passport applications, insurance underwriting, or retirement eligibility—requires handling irregular month lengths and leap-year rules.
                         </p>
-                        <ul className="text-slate-300 text-sm space-y-1">
-                            <li><strong>Day calculation:</strong> Reference day is 9; birth day is 15. Since 9 &lt; 15, borrow days from October (31 days). 9 + 31 = 40. 40 - 15 = <strong>25 days</strong>.</li>
-                            <li><strong>Month calculation:</strong> Reference month is decremented to October (month 10). Birth month is May (month 5). 10 - 5 = <strong>5 months</strong>.</li>
-                            <li><strong>Year calculation:</strong> Reference year 2026 - birth year 1990 = <strong>36 years</strong>.</li>
-                            <li><strong>Result:</strong> 36 years, 5 months, 25 days (13,327 total days elapsed; ~319,848 hours).</li>
-                        </ul>
-                    </div>
 
-                    <div className="bg-slate-800/60 p-6 rounded-xl border border-slate-700 my-6">
-                        <h3 className="text-xl font-bold text-white mb-2">Example 2: Leap-Year Birthday Milestone</h3>
-                        <p className="text-slate-300 text-sm mb-3">
-                            <strong>Birth Date:</strong> February 29, 2000<br />
-                            <strong>As of Reference Date:</strong> March 1, 2026 (Common year)
+                        <div className="overflow-x-auto my-8">
+                            <table className="w-full text-left border-collapse border border-slate-800 rounded-xl overflow-hidden">
+                                <thead>
+                                    <tr className="bg-slate-900 text-white">
+                                        <th className="p-4 border-b border-slate-800">Milestone</th>
+                                        <th className="p-4 border-b border-slate-800">United States</th>
+                                        <th className="p-4 border-b border-slate-800">United Kingdom</th>
+                                    </tr>
+                                </thead>
+                                <tbody className="divide-y divide-slate-800 text-sm">
+                                    <tr className="bg-slate-950/50">
+                                        <td className="p-4 font-medium text-white">Driving License</td>
+                                        <td className="p-4">16 (varies by state)</td>
+                                        <td className="p-4">17 (provisional at 15y 9m)</td>
+                                    </tr>
+                                    <tr className="bg-slate-900/30">
+                                        <td className="p-4 font-medium text-white">Voting &amp; Legal Majority</td>
+                                        <td className="p-4">18</td>
+                                        <td className="p-4">18</td>
+                                    </tr>
+                                    <tr className="bg-slate-950/50">
+                                        <td className="p-4 font-medium text-white">Penalty-Free Retirement Access</td>
+                                        <td className="p-4">59.5 (401k / IRA)</td>
+                                        <td className="p-4">55 (rising to 57 in 2028)</td>
+                                    </tr>
+                                    <tr className="bg-slate-900/30">
+                                        <td className="p-4 font-medium text-white">Healthcare / Senior Concession</td>
+                                        <td className="p-4">65 (Medicare)</td>
+                                        <td className="p-4">60+ (Free NHS prescriptions / bus pass)</td>
+                                    </tr>
+                                    <tr className="bg-slate-950/50">
+                                        <td className="p-4 font-medium text-white">Full State / Social Security Pension</td>
+                                        <td className="p-4">67 (born 1960+)</td>
+                                        <td className="p-4">66 (rising to 67 by 2028)</td>
+                                    </tr>
+                                    <tr className="bg-slate-900/30">
+                                        <td className="p-4 font-medium text-white">Required Minimum Distributions / Delay</td>
+                                        <td className="p-4">73 (RMD age)</td>
+                                        <td className="p-4">Optional deferral (5.8% boost/yr)</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <h2 className="text-2xl font-bold text-white mt-10 mb-4">1. The Exact Chronological Age Formula</h2>
+                        <p>
+                            Unlike simple subtraction of years, exact chronological age requires calendar-aware borrowing. Suppose your birth date is (Year_b, Month_b, Day_b) and the target date is (Year_t, Month_t, Day_t). You subtract from right to left—days first, then months, then years:
                         </p>
-                        <ul className="text-slate-300 text-sm space-y-1">
-                            <li>2026 is not a leap year, so February has only 28 days.</li>
-                            <li>On February 28, 2026, the individual is 25 years, 11 months, and 28 days old.</li>
-                            <li>On March 1, 2026, exactly 26 full calendar years have elapsed since birth.</li>
-                            <li><strong>Result:</strong> Exactly 26 years, 0 months, 0 days (9,497 total days elapsed).</li>
-                        </ul>
-                    </div>
-
-                    <h2 className="text-3xl font-bold text-white mt-12 mb-4">Common Calculation Pitfalls</h2>
-                    <ul>
-                        <li>
-                            <strong>Assuming 30-Day Uniform Months:</strong> Dividing by 30 ignores the 31-day months (January, March, May, July, August, October, December) and February, causing results to drift by 1 to 4 days over long intervals.
-                        </li>
-                        <li>
-                            <strong>Local Timezone Distortion:</strong> Creating date objects without UTC normalization can shift a date back by one day depending on daylight saving time transitions or local midnight offsets.
-                        </li>
-                        <li>
-                            <strong>Ignoring Leap Day Distribution:</strong> A person born in 1996 experienced leap days in 1996, 2000, 2004, 2008, 2012, 2016, 2020, and 2024. Total day counters must tally each actual leap day.
-                        </li>
-                    </ul>
-
-                    <div className="text-center mt-12 p-6 bg-slate-800/50 rounded-lg border border-slate-700">
-                        <h3 className="text-2xl font-bold text-white mb-2">Calculate Your Exact Age Instantly</h3>
-                        <p className="mb-4 text-slate-300">
-                            Find your precise age in years, months, days, hours, and countdown to your next birthday with our free calculator.
+                        <div className="p-5 bg-slate-900/80 rounded-xl border border-slate-800 my-6 font-mono text-sm text-slate-200">
+                            <p className="m-0">If Day_t &lt; Day_b: borrow Days_in_prev_month (28, 29, 30, or 31), and subtract 1 from Month_t.</p>
+                            <p className="mt-2 m-0">If Month_t &lt; Month_b: borrow 12 months, and subtract 1 from Year_t.</p>
+                            <p className="mt-2 m-0">Exact Age = (Year_t - Year_b) years, (Month_t - Month_b) months, (Day_t - Day_b) days.</p>
+                        </div>
+                        <p>
+                            Why does borrowing the preceding month matter? Because February has 28 days (29 in a leap year), April, June, September, and November have 30 days, and the remaining seven months have 31 days. If you are born on January 31 and check your age on March 1 in a non-leap year, you have lived 1 month and 1 day—not 1 month and 0 days—because February only had 28 days.
                         </p>
-                        <Link 
-                            to="/lifestyle/age-calculator" 
-                            className="inline-block bg-primary text-slate-900 font-bold py-3 px-6 rounded-lg hover:bg-primary/90 transition-colors"
-                        >
-                            Open Free Age Calculator
-                        </Link>
+
+                        <h2 className="text-2xl font-bold text-white mt-10 mb-4">2. Leap Years and the Gregorian Rule</h2>
+                        <p>
+                            Earth takes approximately 365.2422 days to orbit the Sun. To prevent seasonal drift, the Gregorian calendar adds an extra day (February 29) in years divisible by 4, except century years not divisible by 400. For example, 2000 was a leap year, 1900 was not, and 2024 and 2028 are leap years.
+                        </p>
+                        <p>
+                            For financial planning, exact day counts matter. In the United States, Social Security benefits can be claimed as early as age 62, but claiming before Full Retirement Age (67 for anyone born in 1960 or later) permanently reduces monthly checks by up to 30%. On a $2,400 monthly benefit, that is a $720 monthly reduction—or $8,640 per year. In the United Kingdom, delaying State Pension claims beyond age 66 increases weekly payouts by 1% for every 9 weeks deferred (roughly 5.8% per year), adding over £660 annually on a £11,502 full new State Pension.
+                        </p>
+
+                        <h2 className="text-2xl font-bold text-white mt-10 mb-4">3. Two Detailed Worked Numerical Examples</h2>
+                        <div className="p-6 bg-slate-900/60 rounded-xl border border-slate-800 my-6">
+                            <h3 className="text-lg font-bold text-white mb-3 flex items-center gap-2">
+                                <CalendarDays className="h-5 w-5 text-primary" /> Example 1 (US): Born August 25, 1990 — Target Date March 10, 2026
+                            </h3>
+                            <ul className="text-sm space-y-2 text-slate-300 list-disc list-inside">
+                                <li><strong>Step 1 (Days):</strong> Target day (10) is less than birth day (25). Borrow the days in February 2026 (28 days, since 2026 is not a leap year). New target day = 10 + 28 = 38. Days = 38 - 25 = <strong className="text-white">13 days</strong>.</li>
+                                <li><strong>Step 2 (Months):</strong> After borrowing 1 month from March, target month becomes February (2). Since 2 is less than birth month (8), borrow 12 months from 2026. New target month = 2 + 12 = 14. Months = 14 - 8 = <strong className="text-white">6 months</strong>.</li>
+                                <li><strong>Step 3 (Years):</strong> After borrowing 1 year, target year is 2025. Years = 2025 - 1990 = <strong className="text-emerald-400">35 years</strong>.</li>
+                                <li><strong>Result:</strong> <strong className="text-white">35 years, 6 months, and 13 days</strong> (totaling 12,981 days including 9 leap days: 1992, 1996, 2000, 2004, 2008, 2012, 2016, 2020, 2024).</li>
+                            </ul>
+                        </div>
+
+                        <div className="p-6 bg-slate-900/60 rounded-xl border border-slate-800 my-6">
+                            <h3 className="text-lg font-bold text-white mb-3 flex items-center gap-2">
+                                <CalendarDays className="h-5 w-5 text-primary" /> Example 2 (UK): Born February 29, 2000 — Target Date March 1, 2026
+                            </h3>
+                            <ul className="text-sm space-y-2 text-slate-300 list-disc list-inside">
+                                <li><strong>Step 1 (Legal Age Rule):</strong> Under UK law (Family Law Reform Act 1969), a person born on February 29 attains their next year of age at the start of March 1 in non-leap years.</li>
+                                <li><strong>Step 2 (Calendar Math):</strong> From Feb 29, 2000 to Feb 28, 2026 is 25 years, 11 months, and 28 days. Reaching March 1, 2026 completes the full 26th year.</li>
+                                <li><strong>Step 3 (Total Days):</strong> 26 years &times; 365 days = 9,490 days, plus 6 leap days (2004, 2008, 2012, 2016, 2020, 2024) + 1 day = <strong className="text-emerald-400">9,497 days</strong>.</li>
+                                <li><strong>Financial Context:</strong> At age 26 in the UK, you are eligible for adult National Living Wage (£11.44+ per hour) and can open a Lifetime ISA (LISA) before age 40 to receive a 25% government bonus up to £1,000 per year.</li>
+                            </ul>
+                        </div>
+
+                        <h2 className="text-2xl font-bold text-white mt-12 mb-6">Frequently Asked Questions</h2>
+                        <div className="space-y-4 my-6">
+                            {faqItems.map((item, idx) => (
+                                <div key={idx} className="p-5 bg-slate-900/60 rounded-xl border border-slate-800">
+                                    <h3 className="text-base font-bold text-white mb-2 flex items-center gap-2">
+                                        <HelpCircle className="h-5 w-5 text-primary shrink-0" /> {item.question}
+                                    </h3>
+                                    <p className="text-sm text-slate-300 leading-relaxed m-0">{item.answer}</p>
+                                </div>
+                            ))}
+                        </div>
+
+                        <div className="p-6 bg-slate-900/80 rounded-xl border border-primary/30 my-8">
+                            <h3 className="text-lg font-bold text-white mb-2">Calculate Your Exact Age</h3>
+                            <p className="text-slate-300 text-sm mb-4">
+                                Find your exact age in years, months, days, weeks, and hours—plus the countdown to your next birthday.
+                            </p>
+                            <Link
+                                to="/everyday/age-calculator"
+                                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary text-slate-950 font-bold hover:bg-primary/90 transition-colors"
+                            >
+                                <Calculator className="h-4 w-4" /> Open Age Calculator <ArrowRight className="h-4 w-4" />
+                            </Link>
+                        </div>
                     </div>
 
-                    <div className="mt-12">
-                        <h3 className="text-2xl font-bold text-white mb-4">Related Everyday Calculators</h3>
-                        <ul className="list-none p-0 space-y-2">
-                            <li><Link to="/lifestyle/date-calculator" className="text-primary hover:underline">Date Calculator</Link>: Add or subtract days, weeks, and business days between dates.</li>
-                            <li><Link to="/lifestyle/fuel-cost-calculator" className="text-primary hover:underline">Fuel Cost Calculator</Link>: Estimate commute expenses and road trip budgets.</li>
-                            <li><Link to="/lifestyle/discount-calculator" className="text-primary hover:underline">Discount Calculator</Link>: Calculate promotional markdowns and sales tax savings.</li>
-                        </ul>
+                    <div className="mt-16 pt-8 border-t border-slate-800">
+                        <RelatedBlogs currentSlug="age-calculator-guide" />
+                        <RelatedTools category="everyday" />
                     </div>
-
-                    <RelatedBlogs category="lifestyle" />
-                </motion.article>
-                <Faq items={faqItems} className="mt-12" />
+                </article>
             </div>
         </>
     );

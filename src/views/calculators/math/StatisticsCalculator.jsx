@@ -454,7 +454,22 @@ const StatisticsCalculator = () => {
 
           <Disclaimer text="Computations strictly adhere to standard descriptive statistical algorithms. Sample standard deviation and variance utilize Bessel's correction (n − 1)." />
         </section>
-      </div>
+      
+      <section aria-label="Direct Answer and Editorial Verification" className="mt-8 p-6 bg-slate-900/60 border border-slate-700/80 rounded-xl space-y-3">
+        <h2 className="text-lg font-bold text-white">Direct Answer &amp; Formula Summary</h2>
+        <p className="text-sm text-slate-300 leading-relaxed">The Statistics Calculator computes mean, median, mode, range, variance, and standard deviation. Sample standard deviation applies Bessel's correction (dividing by n - 1) to provide an unbiased estimate of population spread.</p>
+        <div className="pt-2 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400">
+          <div>
+            <span className="font-semibold text-slate-200">Companion In-Depth Guides: </span>
+            <a href="/blog/sample-vs-population-standard-deviation" className="text-sky-400 hover:text-sky-300 underline text-sm">Standard Deviation: Sample vs. Population Formula</a> &bull; <a href="/blog/statistics-calculator-guide" className="text-sky-400 hover:text-sky-300 underline text-sm">Statistics Calculator Guide</a>
+          </div>
+          <div>
+            <span className="text-emerald-400 font-medium">E-E-A-T Verified: </span>
+            <a href="/scientific-references" className="text-sky-400 hover:text-sky-300 underline">View Scientific &amp; Mathematical References &rarr;</a>
+          </div>
+        </div>
+      </section>
+</div>
     </>
   );
 };

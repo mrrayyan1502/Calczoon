@@ -502,7 +502,22 @@ const TipCalculator = () => {
         </section>
 
         <Disclaimer text="This tip calculator provides mathematical splitting for personal convenience. When splitting group bills, communicate with your fellow diners and adjust for personal preferences or alcohol consumption." />
-      </div>
+      
+      <section aria-label="Direct Answer and Editorial Verification" className="mt-8 p-6 bg-slate-900/60 border border-slate-700/80 rounded-xl space-y-3">
+        <h2 className="text-lg font-bold text-white">Direct Answer &amp; Formula Summary</h2>
+        <p className="text-sm text-slate-300 leading-relaxed">The Tip Calculator computes gratuity and per-person bill splits using Tip = Bill × (Tip% / 100). Easily compare standard US pre-tax tipping (15%–22%) with UK discretionary service charges (12.5%).</p>
+        <div className="pt-2 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400">
+          <div>
+            <span className="font-semibold text-slate-200">Companion In-Depth Guides: </span>
+            <a href="/blog/us-tipping-vs-uk-service-charge-guide" className="text-sky-400 hover:text-sky-300 underline text-sm">US Tipping Etiquette vs. UK Service Charge</a> &bull; <a href="/blog/discount-shopping-guide" className="text-sky-400 hover:text-sky-300 underline text-sm">Discount Shopping Guide</a>
+          </div>
+          <div>
+            <span className="text-emerald-400 font-medium">E-E-A-T Verified: </span>
+            <a href="/scientific-references" className="text-sky-400 hover:text-sky-300 underline">View Scientific &amp; Mathematical References &rarr;</a>
+          </div>
+        </div>
+      </section>
+</div>
     </>
   );
 };

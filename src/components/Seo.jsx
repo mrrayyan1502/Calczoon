@@ -3,7 +3,7 @@ import { Helmet } from 'react-helmet-async';
 
 const Seo = ({ title, description, canonicalUrl, schema, faqSchema, keywords, ogImage }) => {
   const fullTitle = title.includes('CalcZoon') || title.includes('Calczoon') ? title : `${title} | CalcZoon`;
-  const finalOgImage = ogImage || "https://calczoon.com/og-preview.png";
+  const finalOgImage = ogImage || "https://calczoon.com/calczoon-logo-full.png";
   
   // Safe Canonical URL logic
   const finalCanonicalUrl = canonicalUrl 

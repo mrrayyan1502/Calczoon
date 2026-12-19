@@ -1,13 +1,40 @@
 'use client';
 
 import React from 'react';
-import { motion } from 'framer-motion';
 import { Clock, User, Calendar, ArrowLeft, Percent, Calculator, AlertTriangle, FileText, CheckCircle2, HelpCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Seo from '@/components/Seo';
+import RelatedBlogs from '@/components/blog/RelatedBlogs';
 import RelatedTools from '@/components/calculators/tdee/RelatedTools';
 
 const DebtToIncomeGuide = () => {
+    const faqItems = [
+        {
+            question: "Does my current rent count toward my DTI when applying for a mortgage?",
+            answer: "No. Your current rent is replaced by your proposed new mortgage payment (PITI in the US or monthly mortgage repayment in the UK) during underwriting. However, if you retain your current residence without selling, existing housing obligations remain factored in."
+        },
+        {
+            question: "Can I get approved for a mortgage if my DTI exceeds 43%?",
+            answer: "Yes, in many circumstances. While the US CFPB Qualified Mortgage guideline historically centered around 43%, Fannie Mae, Freddie Mac, and FHA automated underwriting frequently approve DTIs up to 45%–50% when borrowers demonstrate strong credit scores, low LTV, or cash reserves."
+        },
+        {
+            question: "How do UK mortgage lenders assess DTI alongside Loan-to-Income (LTI) multiples?",
+            answer: "UK mortgage lenders combine an affordability assessment (evaluating committed monthly credit card, personal loan, car finance, and childcare outflows against net and gross income) with a Loan-to-Income (LTI) cap—typically 4.5x gross annual household income under Bank of England FPC stress guidelines."
+        },
+        {
+            question: "Do underwriters use gross income or net take-home pay to calculate DTI?",
+            answer: "Standard Debt-to-Income ratio formulas use gross monthly income—your total pre-tax salary or verified self-employment profit before income tax, FICA/National Insurance, pension, or 401(k) deductions are subtracted."
+        },
+        {
+            question: "How are student loans in deferment counted in US vs. UK mortgage applications?",
+            answer: "In the US, underwriters typically include either your documented Income-Driven Repayment (IDR) amount or an imputed 0.5% to 1.0% of the total loan balance per month. In the UK, Student Loans Company (SLC) repayments depend strictly on income above the Plan threshold and are treated as a fixed payroll deduction in affordability models."
+        },
+        {
+            question: "Does paying off a credit card balance immediately improve my DTI?",
+            answer: "Yes, once the zero balance is reported to Equifax, Experian, and TransUnion or verified by your lender via a rapid rescore or statement. Complete revolving debt payoffs before submitting your formal mortgage application."
+        }
+    ];
+
     const blogSchema = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -15,32 +42,33 @@ const DebtToIncomeGuide = () => {
       "@type": "WebPage",
       "@id": "https://calczoon.com/blog/debt-to-income-guide"
     },
-    "headline": "Understanding Debt-to-Income (DTI) Ratio: Formulas, Limits & Strategies | CalcZoon",
-    "description": "Learn what the Debt-to-Income (DTI) ratio is, how front-end and back-end DTIs are calculated, what counts as debt, and actionable strategies to lower your ratio.",
-    "image": "https://calczoon.com/og-preview.png",
+    "headline": "Understanding Debt-to-Income Ratio (DTI) for Loans",
+    "description": "Learn what the Debt-to-Income (DTI) ratio is, how front-end and back-end DTIs are calculated for US and UK mortgages, and strategies to lower your ratio.",
+    "image": "https://calczoon.com/calczoon-logo-full.png",
     "author": {
       "@type": "Organization",
-      "name": "CalcZoon"
+      "name": "CalcZoon Editorial & Research Team"
     },
     "publisher": {
       "@type": "Organization",
       "name": "CalcZoon",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://calczoon.com/logo.png"
+        "url": "https://calczoon.com/calczoon-logo-full.png"
       }
     },
     "datePublished": "2023-10-31",
-    "dateModified": "2026-11-14"
+    "dateModified": "2026-12-17"
   };
 
   return (
         <>
             <Seo
-                title="Understanding Debt-to-Income (DTI) Ratio: Formulas, Limits & Strategies | CalcZoon"
-                description="Learn what the Debt-to-Income (DTI) ratio is, how front-end and back-end DTIs are calculated, what counts as debt, and actionable strategies to lower your ratio."
+                title="Understanding Debt-to-Income Ratio (DTI) for Loans"
+                description="Learn what the Debt-to-Income (DTI) ratio is, how front-end and back-end DTIs are calculated for US and UK mortgages, and strategies to lower your ratio."
                 canonicalUrl="/blog/debt-to-income-guide"
-              schema={blogSchema}
+                schema={blogSchema}
+                faqSchema={faqItems}
             />
             <div className="max-w-4xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
                 <Link to="/blog" className="inline-flex items-center text-primary hover:text-primary/80 mb-8 transition-colors">
@@ -57,15 +85,15 @@ const DebtToIncomeGuide = () => {
                         <div className="flex flex-wrap items-center gap-6 text-slate-400 text-sm mb-8">
                             <div className="flex items-center">
                                 <User className="h-4 w-4 mr-2 text-primary" />
-                                <span>CalcZoon Editorial Team</span>
+                                <span>CalcZoon Editorial &amp; Research Team (Mortgage &amp; Credit Desk)</span>
                             </div>
                             <div className="flex items-center">
                                 <Calendar className="h-4 w-4 mr-2 text-primary" />
-                                <span>Updated Late 2026</span>
+                                <span>Updated December 2026</span>
                             </div>
                             <div className="flex items-center">
                                 <Clock className="h-4 w-4 mr-2 text-primary" />
-                                <span>6 min read</span>
+                                <span>9 min read</span>
                             </div>
                         </div>
 
@@ -73,6 +101,8 @@ const DebtToIncomeGuide = () => {
                             <img 
                                 src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=1200&q=80" 
                                 alt="Debt-to-Income Ratio calculation, financial balance, and loan qualification" 
+                                width="1200"
+                                height="630"
                                 className="w-full h-64 md:h-96 object-cover"
                             />
                         </div>
@@ -80,7 +110,7 @@ const DebtToIncomeGuide = () => {
 
                     <div className="prose prose-invert prose-lg max-w-none prose-headings:text-white prose-a:text-primary hover:prose-a:text-primary/80">
                         <p className="text-xl text-slate-300 leading-relaxed mb-8 border-l-4 border-primary pl-6">
-                            Your Debt-to-Income (DTI) ratio is one of the foundational numerical metrics underwriters evaluate when assessing your borrowing capacity. Expressed as a percentage, DTI compares your committed monthly debt payments against your gross monthly income, measuring how much financial margin you have before taking on additional obligations.
+                            To calculate your Debt-to-Income (DTI) ratio, divide your total recurring monthly debt obligations by your gross (pre-tax) monthly income and multiply by 100: <strong>DTI (%) = (Total Monthly Debt &divide; Gross Monthly Income) &times; 100</strong>. Conventional US and UK mortgage lenders typically look for a front-end housing ratio under 28% and a total back-end DTI under 36% to 43%.
                         </p>
 
                         <h2 className="text-2xl font-bold text-white mt-12 mb-6">1. What is Debt-to-Income (DTI) Ratio?</h2>
@@ -361,30 +391,16 @@ const DebtToIncomeGuide = () => {
 
                         <h2 className="text-2xl font-bold text-white mt-12 mb-6">8. Frequently Asked Questions</h2>
                         <div className="space-y-4 my-6">
-                            <div className="p-5 bg-slate-800/40 border border-slate-700/60 rounded-xl">
-                                <h3 className="font-bold text-white text-base mb-2 flex items-center gap-2">
-                                    <HelpCircle className="h-4 w-4 text-primary" /> Does my current rent count toward my DTI when applying for a mortgage?
-                                </h3>
-                                <p className="text-sm text-slate-300 leading-relaxed">
-                                    No. Your current rent is replaced by your proposed new mortgage payment (PITI) during underwriting. However, if you plan to retain your current residence as a rental property rather than selling it, both the existing housing debt and documented lease income will be factored into your evaluation.
-                                </p>
-                            </div>
-                            <div className="p-5 bg-slate-800/40 border border-slate-700/60 rounded-xl">
-                                <h3 className="font-bold text-white text-base mb-2 flex items-center gap-2">
-                                    <HelpCircle className="h-4 w-4 text-primary" /> Can I get approved for a mortgage if my DTI exceeds 43%?
-                                </h3>
-                                <p className="text-sm text-slate-300 leading-relaxed">
-                                    Yes, in many circumstances. While the historical CFPB Qualified Mortgage safe-harbor guideline centered around 43%, conventional and government-insured loans frequently approve higher DTIs (up to 45%–50%) through automated underwriting when accompanied by compensating factors such as high credit scores, large equity positions, or substantial cash reserves.
-                                </p>
-                            </div>
-                            <div className="p-5 bg-slate-800/40 border border-slate-700/60 rounded-xl">
-                                <h3 className="font-bold text-white text-base mb-2 flex items-center gap-2">
-                                    <HelpCircle className="h-4 w-4 text-primary" /> Does paying off a credit card balance immediately improve my DTI?
-                                </h3>
-                                <p className="text-sm text-slate-300 leading-relaxed">
-                                    Yes, but only once the zero balance is officially reported to the credit bureaus or verified by your lender via a rapid rescore or supplemental credit statement. It is best to complete debt payoffs well before submitting your final loan application.
-                                </p>
-                            </div>
+                            {faqItems.map((faq, idx) => (
+                                <div key={idx} className="p-5 bg-slate-800/40 border border-slate-700/60 rounded-xl">
+                                    <h3 className="font-bold text-white text-base mb-2 flex items-center gap-2">
+                                        <HelpCircle className="h-4 w-4 text-primary shrink-0" /> {faq.question}
+                                    </h3>
+                                    <p className="text-sm text-slate-300 leading-relaxed">
+                                        {faq.answer}
+                                    </p>
+                                </div>
+                            ))}
                         </div>
 
                         <div className="bg-slate-900/60 p-6 rounded-xl border border-slate-800 mt-10 space-y-3">
@@ -392,15 +408,17 @@ const DebtToIncomeGuide = () => {
                                 <FileText className="h-5 w-5 text-primary" /> Institutional Guidelines &amp; Educational Disclaimer
                             </h3>
                             <p className="text-xs text-slate-400 leading-relaxed">
-                                <strong>Institutional References:</strong> Consumer Financial Protection Bureau (CFPB) Qualified Mortgage Rule (12 CFR Part 1026); Fannie Mae Single Family Selling Guide (Section B3-6, <em>Liability Assessment &amp; Debt-to-Income Ratios</em>); Freddie Mac Single-Family Seller/Servicer Guide (Chapter 5401).
+                                <strong>Institutional References:</strong> US Consumer Financial Protection Bureau (CFPB) Qualified Mortgage Rule (12 CFR Part 1026); Fannie Mae Single Family Selling Guide (Section B3-6); UK Financial Conduct Authority (FCA) Mortgage Conduct of Business (MCOB 11 Responsible Lending).
                             </p>
                             <p className="text-xs text-slate-400 leading-relaxed border-t border-slate-800 pt-3">
-                                <strong>Important Disclaimer:</strong> Lending guidelines, underwriting algorithms, and qualifying DTI thresholds differ across financial institutions, loan programs, and jurisdictions. This article is provided solely for educational and computational illustration purposes and does not constitute formal mortgage, lending, legal, or financial advice. Borrowers should consult a licensed mortgage loan originator or financial professional for individualized qualification guidance.
+                                <strong>Important Disclaimer:</strong> Lending guidelines, underwriting algorithms, and qualifying DTI or LTI thresholds differ across US and UK financial institutions and loan programs. This article is provided solely for educational purposes and does not constitute formal mortgage or financial advice.
                             </p>
                         </div>
                     </div>
 
-                    <div className="mt-16 pt-8 border-t border-slate-800">
+                    <RelatedBlogs currentPath="/blog/debt-to-income-guide" category="financial" />
+
+                    <div className="mt-12 pt-8 border-t border-slate-800">
                         <RelatedTools category="financial" />
                     </div>
                 </article>

@@ -452,7 +452,22 @@ const PercentageCalculator = () => {
         </section>
 
         <Disclaimer text="This calculator is for educational and general estimation purposes. For formal corporate accounting, statutory tax filing, or investment advisory, always consult with a certified financial planner or accountant." />
-      </div>
+      
+      <section aria-label="Direct Answer and Editorial Verification" className="mt-8 p-6 bg-slate-900/60 border border-slate-700/80 rounded-xl space-y-3">
+        <h2 className="text-lg font-bold text-white">Direct Answer &amp; Formula Summary</h2>
+        <p className="text-sm text-slate-300 leading-relaxed">Percentage calculations express ratios out of 100 using (Part / Whole) × 100, percentage change [(New - Old) / Old] × 100, and retail profit margin vs. markup formulas. Essential for finance, business pricing, and everyday math.</p>
+        <div className="pt-2 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400">
+          <div>
+            <span className="font-semibold text-slate-200">Companion In-Depth Guides: </span>
+            <a href="/blog/profit-margin-vs-markup-formula" className="text-sky-400 hover:text-sky-300 underline text-sm">How to Calculate Net Profit Margin and Markup</a> &bull; <a href="/blog/percentage-calculator-guide" className="text-sky-400 hover:text-sky-300 underline text-sm">Percentage Calculator Guide</a>
+          </div>
+          <div>
+            <span className="text-emerald-400 font-medium">E-E-A-T Verified: </span>
+            <a href="/scientific-references" className="text-sky-400 hover:text-sky-300 underline">View Scientific &amp; Mathematical References &rarr;</a>
+          </div>
+        </div>
+      </section>
+</div>
     </>
   );
 };

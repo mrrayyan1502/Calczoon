@@ -28,7 +28,7 @@ const categories = [
   {
     icon: <Sun className="w-10 h-10 text-purple-400" />,
     title: 'Lifestyle & Everyday Calculators',
-    description: 'Age, Sleep, Fuel Cost, GPA',
+    description: 'Age, Discounts, Tips, Dates, Fuel Cost, Units',
     path: '/lifestyle-everyday-calculators'
   }
 ];
@@ -41,7 +41,7 @@ const CategoriesSection = () => {
         {categories.map((category, index) => (
           <motion.div
             key={index}
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 0 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: index * 0.1 }}

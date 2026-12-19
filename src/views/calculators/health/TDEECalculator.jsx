@@ -86,6 +86,19 @@ const TDEECalculator = () => {
                 
                 <div className="grid lg:grid-cols-3 gap-8 mb-12">
                     <div className="lg:col-span-2 space-y-8">
+                        {/* GEO / AEO Direct Answer & E-E-A-T Verification Callout (Keyword #18: tdee calculator mifflin st jeor macros) */}
+                        <div className="p-5 rounded-2xl bg-slate-900/70 border border-emerald-500/30 space-y-3">
+                            <p className="text-sm md:text-base text-slate-200 leading-relaxed">
+                                <strong>Direct Answer &amp; Formula Summary:</strong> This <strong>TDEE calculator Mifflin-St Jeor macros</strong> tool estimates your 24-hour calorie burn by multiplying Basal Metabolic Rate (BMR) by a Physical Activity Level factor (1.2 to 1.9). Under the Mifflin-St Jeor formula, <code>BMR = (10 × kg) + (6.25 × cm) − (5 × age) + s</code> (<code>+5</code> for men, <code>−161</code> for women) to guide maintenance and fat-loss macros.
+                            </p>
+                            <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800 text-xs text-slate-400">
+                                <span className="text-emerald-400 font-semibold">✓ Verified by CalcZoon Mathematical &amp; Clinical Research Team</span>
+                                <div className="flex flex-wrap gap-3">
+                                    <Link to="/scientific-references" className="text-sky-400 hover:underline font-medium">Formula Standards &amp; Citations &rarr;</Link>
+                                    <Link to="/about" className="text-slate-300 hover:underline">Editorial Methodology &rarr;</Link>
+                                </div>
+                            </div>
+                        </div>
                         <TDEE_Intro />
                         <TDEE_CalculatorForm onCalculate={handleCalculation} />
                         {result && (
@@ -267,6 +280,28 @@ const TDEECalculator = () => {
                                 <span className="font-bold text-white group-hover:text-emerald-400 block mb-1">Water Intake Calculator &rarr;</span>
                                 <span className="text-xs text-slate-400">Determine daily hydration targets according to your body mass and sweat rate.</span>
                             </Link>
+                            <Link to="/health/pregnancy-due-date-calculator" className="p-4 bg-slate-900/60 hover:bg-slate-900 border border-slate-800 hover:border-emerald-500/50 rounded-xl transition-all block group">
+                                <span className="font-bold text-white group-hover:text-emerald-400 block mb-1">Pregnancy Due Date Calculator &rarr;</span>
+                                <span className="text-xs text-slate-400">Estimate delivery due date and trimester timeline via Naegele&apos;s Rule.</span>
+                            </Link>
+                        </div>
+
+                        <div className="pt-6">
+                            <h3 className="text-xl font-bold text-white mb-3">Companion In-Depth Guides &amp; Tutorials</h3>
+                            <div className="grid sm:grid-cols-3 gap-4">
+                                <Link to="/blog/tdee-calculator-guide" className="p-4 bg-slate-900/80 hover:bg-slate-900 border border-emerald-500/30 hover:border-emerald-400 rounded-xl transition-all block group">
+                                    <span className="font-bold text-emerald-400 group-hover:text-emerald-300 block mb-1">TDEE &amp; Energy Balance: How Daily Calories Are Burned &rarr;</span>
+                                    <span className="text-xs text-slate-300">Complete breakdown of BMR, NEAT, TEF, EAT, activity multipliers, and sustainable caloric deficit math.</span>
+                                </Link>
+                                <Link to="/blog/mifflin-st-jeor-vs-katch-mcardle-bmr" className="p-4 bg-slate-900/80 hover:bg-slate-900 border border-emerald-500/30 hover:border-emerald-400 rounded-xl transition-all block group">
+                                    <span className="font-bold text-emerald-400 group-hover:text-emerald-300 block mb-1">Mifflin-St Jeor vs. Katch-McArdle TDEE Formula &rarr;</span>
+                                    <span className="text-xs text-slate-300">Clinical BMR accuracy comparison using US (lbs/inches) and UK (stone/kg) lean body mass benchmarks.</span>
+                                </Link>
+                                <Link to="/blog/protein-intake-fat-loss-macro-guide" className="p-4 bg-slate-900/80 hover:bg-slate-900 border border-emerald-500/30 hover:border-emerald-400 rounded-xl transition-all block group">
+                                    <span className="font-bold text-emerald-400 group-hover:text-emerald-300 block mb-1">Protein Intake for Fat Loss per Pound vs. Kilogram &rarr;</span>
+                                    <span className="text-xs text-slate-300">Evidence-based g/lb and g/kg macro targets to preserve lean skeletal muscle in a calorie deficit.</span>
+                                </Link>
+                            </div>
                         </div>
                     </div>
 

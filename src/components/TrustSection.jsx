@@ -9,7 +9,7 @@ const TrustSection = () => {
     <section className="max-w-4xl mx-auto px-4 text-center">
       <motion.div
         className="bg-slate-800/40 border border-slate-700/50 rounded-2xl p-8 md:p-12"
-        initial={{ opacity: 0, scale: 0.9 }}
+        initial={{ opacity: 1, scale: 1 }}
         whileInView={{ opacity: 1, scale: 1 }}
         viewport={{ once: true, amount: 0.5 }}
         transition={{ duration: 0.5 }}

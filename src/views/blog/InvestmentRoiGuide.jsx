@@ -126,6 +126,8 @@ const InvestmentRoiGuide = () => {
                             <img 
                                 src="https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?auto=format&fit=crop&w=1200&q=80" 
                                 alt="Financial data analytics dashboard displaying investment return metrics, portfolio charts, and quantitative growth models" 
+                                width={1200}
+                                height={630}
                                 className="w-full h-64 md:h-96 object-cover"
                             />
                         </div>

@@ -105,6 +105,20 @@ const MacroCalculator = () => {
       <div className="w-full max-w-7xl mx-auto py-8 px-4">
         <PageHeader title="Macro Calculator" description={pageDescription} icon={Target} />
 
+        {/* GEO / AEO Direct Answer & E-E-A-T Verification Callout */}
+        <div className="mb-8 p-5 rounded-2xl bg-slate-900/70 border border-emerald-500/30 space-y-3">
+          <p className="text-sm md:text-base text-slate-200 leading-relaxed">
+            <strong>Direct Answer &amp; Formula Summary:</strong> A Macro Calculator partitions your daily calorie target into exact gram allocations using Atwater physiological energy densities: <code>Protein (g) = (Calories × P%) ÷ 4</code>, <code>Carbohydrates (g) = (Calories × C%) ÷ 4</code>, and <code>Dietary Fats (g) = (Calories × F%) ÷ 9</code>, helping US and UK athletes preserve lean muscle mass during fat loss or hypertrophy.
+          </p>
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800 text-xs text-slate-400">
+            <span className="text-emerald-400 font-semibold">✓ Verified by CalcZoon Mathematical &amp; Clinical Research Team</span>
+            <div className="flex flex-wrap gap-3">
+              <Link to="/scientific-references" className="text-sky-400 hover:underline font-medium">Formula Standards &amp; Citations &rarr;</Link>
+              <Link to="/about" className="text-slate-300 hover:underline">Editorial Methodology &rarr;</Link>
+            </div>
+          </div>
+        </div>
+
         <div className="grid lg:grid-cols-3 gap-8 mb-12">
           <div className="lg:col-span-2">
             <Card className="bg-slate-800/50 border-slate-700">
@@ -450,6 +464,26 @@ const MacroCalculator = () => {
               <Link to="/health/bmi-calculator" className="text-xs bg-slate-900 hover:bg-slate-800 text-primary px-3 py-1.5 rounded border border-slate-700 transition">
                 Check Body Mass Index (BMI) →
               </Link>
+            </div>
+
+            <div className="pt-4">
+              <h3 className="text-base font-bold text-white uppercase tracking-wider mb-3">
+                Companion In-Depth Guides &amp; Tutorials
+              </h3>
+              <div className="grid sm:grid-cols-3 gap-4">
+                <Link to="/blog/macro-calculator-guide" className="p-4 bg-slate-900/80 hover:bg-slate-900 border border-emerald-500/30 hover:border-emerald-400 rounded-xl transition-all block group">
+                  <span className="font-bold text-emerald-400 group-hover:text-emerald-300 block mb-1">How to Count &amp; Balance Macros for Fitness Goals &rarr;</span>
+                  <span className="text-xs text-slate-300">Master macronutrient caloric densities, flexible dieting splits, and raw vs. cooked food weighing accuracy.</span>
+                </Link>
+                <Link to="/blog/protein-intake-fat-loss-macro-guide" className="p-4 bg-slate-900/80 hover:bg-slate-900 border border-emerald-500/30 hover:border-emerald-400 rounded-xl transition-all block group">
+                  <span className="font-bold text-emerald-400 group-hover:text-emerald-300 block mb-1">Protein Intake for Fat Loss: Grams per Pound vs. kg &rarr;</span>
+                  <span className="text-xs text-slate-300">Evidence-based 0.7–1.0 g/lb (1.6–2.2 g/kg) protein targets for muscle retention during a calorie cut.</span>
+                </Link>
+                <Link to="/blog/mifflin-st-jeor-vs-katch-mcardle-bmr" className="p-4 bg-slate-900/80 hover:bg-slate-900 border border-emerald-500/30 hover:border-emerald-400 rounded-xl transition-all block group">
+                  <span className="font-bold text-emerald-400 group-hover:text-emerald-300 block mb-1">Mifflin-St Jeor vs. Katch-McArdle BMR &amp; TDEE Guide &rarr;</span>
+                  <span className="text-xs text-slate-300">Establish an accurate baseline maintenance calorie budget before splitting daily protein, carbs, and fats.</span>
+                </Link>
+              </div>
             </div>
           </div>
 

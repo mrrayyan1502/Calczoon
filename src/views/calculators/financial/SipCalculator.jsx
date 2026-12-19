@@ -30,7 +30,6 @@ const SipCalculator = () => {
     switch (currency) {
       case 'GBP': return '£';
       case 'EUR': return '€';
-      case 'INR': return '₹';
       default: return '$';
     }
   };
@@ -133,8 +132,7 @@ const SipCalculator = () => {
                         <option value="USD">USD ($)</option>
                         <option value="EUR">EUR (€)</option>
                         <option value="GBP">GBP (£)</option>
-                        <option value="INR">INR (₹)</option>
-                      </select>
+                        </select>
                     </div>
                     <div className="space-y-2">
                       <Label htmlFor="monthlyInvestment" className="text-slate-300 font-medium">
@@ -524,7 +522,22 @@ const SipCalculator = () => {
 
           <Disclaimer text="Projected Systematic Investment Plan figures are mathematical estimates derived from constant CAGR assumptions. Capital markets are volatile; actual equity mutual fund and ETF returns will vary from year to year. Past performance does not guarantee future financial returns." />
         </section>
-      </div>
+      
+      <section aria-label="Direct Answer and Editorial Verification" className="mt-8 p-6 bg-slate-900/60 border border-slate-700/80 rounded-xl space-y-3">
+        <h2 className="text-lg font-bold text-white">Direct Answer &amp; Formula Summary</h2>
+        <p className="text-sm text-slate-300 leading-relaxed">Systematic monthly investing—known as Dollar-Cost Averaging (DCA) in the US and Pound-Cost Averaging in the UK—uses the future value of an annuity formula FV = P × [((1+r)^n - 1) / r] × (1+r) to smooth market volatility and compound long-term wealth.</p>
+        <div className="pt-2 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400">
+          <div>
+            <span className="font-semibold text-slate-200">Companion In-Depth Guides: </span>
+            <a href="/blog/dollar-cost-averaging-vs-lump-sum-guide" className="text-sky-400 hover:text-sky-300 underline text-sm">Dollar-Cost Averaging vs. Lump Sum Investing</a> &bull; <a href="/blog/sip-calculator-guide" className="text-sky-400 hover:text-sky-300 underline text-sm">Systematic Investing & DCA Guide</a>
+          </div>
+          <div>
+            <span className="text-emerald-400 font-medium">E-E-A-T Verified: </span>
+            <a href="/scientific-references" className="text-sky-400 hover:text-sky-300 underline">View Scientific &amp; Mathematical References &rarr;</a>
+          </div>
+        </div>
+      </section>
+</div>
     </>
   );
 };

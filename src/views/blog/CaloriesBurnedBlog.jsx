@@ -1,179 +1,249 @@
 'use client';
 
 import React from 'react';
-import RelatedBlogs from '@/components/blog/RelatedBlogs';
-import Seo from '@/components/Seo';
-import Faq from '@/components/Faq';
-import { motion } from 'framer-motion';
+import { Clock, User, Calendar, ArrowLeft, Flame, Calculator, HelpCircle, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import Seo from '@/components/Seo';
+import RelatedBlogs from '@/components/blog/RelatedBlogs';
+import RelatedTools from '@/components/calculators/tdee/RelatedTools';
 
 const CaloriesBurnedBlog = () => {
-    const pageTitle = "Calories Burned Guide: MET Values, Exercise Physics & Caloric Expenditure";
-    const pageDescription = "Understand the clinical science behind exercise caloric burn. Learn how Metabolic Equivalent of Task (MET) values, body weight, and duration dictate workout expenditure.";
+    const pageTitle = "Calories Burned Guide: MET Values, Exercise Intensity & Weight Loss Math";
+    const pageDescription = "Understand how calories burned during exercise are calculated using MET values, body weight, and duration, plus why fitness trackers often overestimate energy expenditure.";
     const canonicalUrl = "/blog/calories-burned-guide";
 
     const faqItems = [
         {
-            question: "What is a MET (Metabolic Equivalent of Task) value?",
-            answer: "A MET is a standardized physiological measure representing the energy cost of physical activities. One MET (1.0) equals the resting metabolic rate of a seated adult, approximately 3.5 milliliters of oxygen consumption per kilogram of body weight per minute (or ~1 kcal/kg/hour)."
+            question: "What is a MET value in exercise science?",
+            answer: "A Metabolic Equivalent of Task (MET) measures the energy cost of physical activity relative to sitting quietly at rest. 1 MET equals 1 kcal/kg/hour. Running at 6 mph (10 min/mile) is roughly 9.8 METs, meaning it burns 9.8 times more calories per minute than resting."
         },
         {
-            question: "Why do heavier individuals burn more calories during the same workout?",
-            answer: "Moving a larger mass against gravity or resistance requires more mechanical work and oxygen consumption. Because the standard caloric equation scales directly with body weight in kilograms, a 90 kg individual expends more energy performing the same exercise than a 60 kg individual."
+            question: "How accurate are smartwatches and gym cardio machines for calories burned?",
+            answer: "Stanford University and UK sports science studies show that wrist-worn fitness trackers and treadmill consoles often overestimate calories burned by 15% to 40%, especially during strength training or interval workouts."
         },
         {
-            question: "How accurate are wearable fitness trackers compared to MET formulas?",
-            answer: "Consumer fitness trackers combine heart-rate photoplethysmography and accelerometers with proprietary algorithms. While helpful for tracking trends, validation studies show wearable error rates typically range between 10% and 25%. The Ainsworth Compendium MET equation provides a standardized clinical benchmark based on laboratory indirect calorimetry."
+            question: "Does a heavier person burn more calories doing the same workout?",
+            answer: "Yes. Moving a larger body mass against gravity requires more mechanical work. A 200 lb (90.7 kg) person running for 30 minutes burns roughly 33% more calories than a 150 lb (68 kg) person running at the exact same pace."
         },
         {
-            question: "Does strength training burn more or fewer calories than cardio?",
-            answer: "Traditional strength training burns fewer calories during the active session (MET 3.5 to 6.0) compared to vigorous running or cycling (MET 8.0 to 12.0). However, resistance training preserves and builds lean muscle tissue, which elevates resting metabolic rate and promotes excess post-exercise oxygen consumption (EPOC)."
+            question: "How many calories do I need to burn to lose 1 pound of fat?",
+            answer: "One pound (0.45 kg) of body fat stores approximately 3,500 kcal of energy. Creating a 500 kcal daily deficit through a combination of diet and exercise yields roughly 1 pound of fat loss per week."
         },
         {
-            question: "What is the difference between the clinical and simple caloric equations?",
-            answer: "The clinical formula (MET * weightInKg * 3.5 / 200 * minutes) accounts directly for standard human resting oxygen consumption (3.5 ml O2/kg/min). The simplified approximation (MET * weightInKg * hours) rounds 1 MET to exactly 1.0 kcal/kg/hour, producing nearly identical values suitable for quick estimates."
+            question: "Is walking or running better for burning calories?",
+            answer: "Running burns roughly twice as many calories per minute as walking, making it more time-efficient. However, brisk walking is low-impact, easier to recover from, and sustainable daily without increasing injury risk."
         }
     ];
 
     const blogSchema = {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    "mainEntityOfPage": {
-      "@type": "WebPage",
-      "@id": `https://calczoon.com${canonicalUrl}`
-    },
-    "headline": pageTitle,
-    "description": pageDescription,
-    "image": "https://calczoon.com/og-preview.png",
-    "author": {
-      "@type": "Organization",
-      "name": "CalcZoon"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "CalcZoon",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://calczoon.com/logo.png"
-      }
-    },
-    "datePublished": "2023-10-31",
-    "dateModified": "2026-11-14"
-  };
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": `https://calczoon.com${canonicalUrl}`
+        },
+        "headline": pageTitle,
+        "description": pageDescription,
+        "image": "https://calczoon.com/calczoon-logo-full.png",
+        "author": {
+            "@type": "Organization",
+            "name": "CalcZoon Editorial Team"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "CalcZoon",
+            "logo": {
+                "@type": "ImageObject",
+                "url": "https://calczoon.com/calczoon-logo-full.png"
+            }
+        },
+        "datePublished": "2023-10-31",
+        "dateModified": "2026-12-17"
+    };
 
-  return (
+    return (
         <>
-            <Seo title={pageTitle} description={pageDescription} canonicalUrl={canonicalUrl} schema={blogSchema} faqSchema={faqItems} />
-            <div className="w-full max-w-4xl mx-auto py-12 px-4 text-slate-300">
-                <motion.article 
-                    initial={{ opacity: 0, y: 20 }} 
-                    animate={{ opacity: 1, y: 0 }} 
-                    transition={{ duration: 0.5 }} 
-                    className="prose prose-lg prose-invert mx-auto"
-                >
-                    <header className="mb-8 text-center">
-                        <h1 className="text-4xl md:text-5xl font-extrabold text-white mb-4">
-                            Calories Burned Guide: MET Values, Exercise Physics & Caloric Expenditure
+            <Seo
+                title={pageTitle}
+                description={pageDescription}
+                canonicalUrl={canonicalUrl}
+                schema={blogSchema}
+                faqSchema={faqItems}
+            />
+            <div className="max-w-4xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+                <Link to="/blog" className="inline-flex items-center text-primary hover:text-primary/80 mb-8 transition-colors">
+                    <ArrowLeft className="h-4 w-4 mr-2" />
+                    Back to all articles
+                </Link>
+
+                <article>
+                    <header className="mb-10">
+                        <h1 className="text-3xl md:text-5xl font-extrabold text-white mb-6 leading-tight">
+                            Calories Burned Guide: MET Values, Exercise Intensity &amp; Weight Loss Math
                         </h1>
-                        <p className="text-lg text-slate-300">
-                            Demystify exercise energy expenditure. Discover how clinical exercise science quantifies the caloric impact of running, cycling, swimming, and strength training.
-                        </p>
+
+                        <div className="flex flex-wrap items-center gap-6 text-slate-400 text-sm mb-8">
+                            <div className="flex items-center">
+                                <User className="h-4 w-4 mr-2 text-primary" />
+                                <span>CalcZoon Editorial Team</span>
+                            </div>
+                            <div className="flex items-center">
+                                <Calendar className="h-4 w-4 mr-2 text-primary" />
+                                <span>Updated Late 2026</span>
+                            </div>
+                            <div className="flex items-center">
+                                <Clock className="h-4 w-4 mr-2 text-primary" />
+                                <span>8 min read</span>
+                            </div>
+                        </div>
+
+                        <div className="relative rounded-2xl overflow-hidden mb-10 shadow-2xl">
+                            <img
+                                src="https://images.unsplash.com/photo-1538805060514-97d9cc17730c?auto=format&fit=crop&w=1200&q=80"
+                                alt="Runner tracking exercise intensity and calories burned"
+                                width={1200}
+                                height={630}
+                                className="w-full h-64 md:h-96 object-cover"
+                            />
+                        </div>
+
+                        <div className="p-6 bg-slate-900/80 border-l-4 border-primary rounded-r-xl mb-8">
+                            <p className="text-slate-200 text-base leading-relaxed m-0">
+                                <strong className="text-white">Direct Answer:</strong> Exercise calorie burn is calculated using the Compendium of Physical Activities MET formula: Calories/min = (MET &times; 3.5 &times; Weight in kg) &divide; 200. A 75 kg (165 lb) adult running at 6 mph (9.8 METs) for 30 minutes burns approximately 386 kcal.
+                            </p>
+                        </div>
                     </header>
 
-                    <p>
-                        Whether your objective is fat loss, athletic conditioning, or maintaining energy balance, understanding how many calories your body expends during exercise is essential. However, gym equipment displays and smartwatch estimations frequently report wildly divergent numbers for the same workout. To determine reliable figures, exercise physiologists rely on standardized Metabolic Equivalent of Task (MET) ratings established in clinical research.
-                    </p>
-
-                    <h2 className="text-3xl font-bold text-white mt-12 mb-4">The Science of Metabolic Equivalents (METs)</h2>
-                    <p>
-                        The primary reference for activity energy expenditure is the <em>Compendium of Physical Activities</em> (Ainsworth et al., 2011). In this system:
-                    </p>
-                    <ul>
-                        <li><strong>1.0 MET:</strong> The energy consumed while sitting quietly at rest (defined as 3.5 ml of oxygen per kilogram of body weight per minute, or approximately 1 kcal per kilogram per hour).</li>
-                        <li><strong>Moderate-Intensity Activities (3.0 – 6.0 METs):</strong> Brisk walking (3.5–5.0 METs), general weight training (3.5 METs), or recreational cycling (4.0 METs).</li>
-                        <li><strong>Vigorous-Intensity Activities (&gt;6.0 METs):</strong> Freestyle swimming (7.0–10.0 METs), 6 mph running (9.8 METs), or jumping rope (11.0 METs).</li>
-                    </ul>
-
-                    <h2 className="text-3xl font-bold text-white mt-12 mb-4">The Clinical Caloric Expenditure Formula</h2>
-                    <p>
-                        To calculate the energy burned during an activity, clinical exercise science utilizes the oxygen-consumption equation:
-                    </p>
-                    <div className="bg-slate-800/80 p-5 rounded-xl border border-slate-700 my-6 text-center font-mono text-emerald-400 text-lg">
-                        Calories Burned / Minute = (MET &times; Weight in kg &times; 3.5) / 200
-                    </div>
-                    <p>
-                        Multiplying this rate by the total duration of the exercise session in minutes provides total caloric expenditure:
-                    </p>
-                    <div className="bg-slate-800/80 p-5 rounded-xl border border-slate-700 my-6 text-center font-mono text-emerald-400 text-lg">
-                        Total Energy Expended (kcal) = (Calories / Minute) &times; Duration (minutes)
-                    </div>
-
-                    <h2 className="text-3xl font-bold text-white mt-12 mb-4">Worked Calculation Examples</h2>
-
-                    <div className="bg-slate-800/60 p-6 rounded-xl border border-slate-700 my-6">
-                        <h3 className="text-xl font-bold text-white mb-2">Example 1: Running at 6 mph (10-minute mile pace)</h3>
-                        <p className="text-slate-300 text-sm mb-3">
-                            <strong>Athlete Weight:</strong> 70 kg (approx. 154 lbs)<br />
-                            <strong>Activity:</strong> Running, 6 mph (MET = 9.8)<br />
-                            <strong>Duration:</strong> 45 minutes
+                    <div className="prose prose-lg prose-invert max-w-none space-y-8 text-slate-300">
+                        <p>
+                            Whether you are training for a marathon in London, cycling in Colorado, or managing a daily calorie deficit, knowing how much energy your workouts actually expend prevents the classic "I earned this" overeating trap.
                         </p>
-                        <ul className="text-slate-300 text-sm space-y-1">
-                            <li><strong>Rate per minute:</strong> (9.8 &times; 70 &times; 3.5) / 200 = 2,401 / 200 = <strong>12.005 kcal/min</strong>.</li>
-                            <li><strong>Session total:</strong> 12.005 &times; 45 minutes = <strong>540 kcal</strong>.</li>
-                        </ul>
-                    </div>
 
-                    <div className="bg-slate-800/60 p-6 rounded-xl border border-slate-700 my-6">
-                        <h3 className="text-xl font-bold text-white mb-2">Example 2: Moderate Lap Cycling</h3>
-                        <p className="text-slate-300 text-sm mb-3">
-                            <strong>Athlete Weight:</strong> 85 kg (approx. 187 lbs)<br />
-                            <strong>Activity:</strong> Cycling, 12–14 mph moderate effort (MET = 8.0)<br />
-                            <strong>Duration:</strong> 60 minutes
+                        <h2 className="text-2xl font-bold text-white mt-10 mb-4">1. The MET Formula Explained</h2>
+                        <div className="p-5 bg-slate-900/70 rounded-xl border border-slate-800 space-y-2">
+                            <p className="font-mono text-primary text-sm md:text-base m-0">
+                                Total Calories Burned = Duration (min) &times; (MET &times; 3.5 &times; Weight in kg) &divide; 200
+                            </p>
+                        </div>
+
+                        <div className="overflow-x-auto my-8">
+                            <table className="w-full text-left border-collapse border border-slate-800 rounded-xl overflow-hidden">
+                                <thead>
+                                    <tr className="bg-slate-900 text-white">
+                                        <th className="p-4 border-b border-slate-800">Activity</th>
+                                        <th className="p-4 border-b border-slate-800">MET Value</th>
+                                        <th className="p-4 border-b border-slate-800">30 min (150 lb / 68 kg)</th>
+                                        <th className="p-4 border-b border-slate-800">30 min (190 lb / 86 kg)</th>
+                                    </tr>
+                                </thead>
+                                <tbody className="divide-y divide-slate-800 text-sm">
+                                    <tr className="bg-slate-950/50">
+                                        <td className="p-4 font-medium text-white">Brisk Walking (3.5 mph)</td>
+                                        <td className="p-4">4.3 METs</td>
+                                        <td className="p-4">154 kcal</td>
+                                        <td className="p-4">194 kcal</td>
+                                    </tr>
+                                    <tr className="bg-slate-900/30">
+                                        <td className="p-4 font-medium text-white">Weight Training (Vigorous)</td>
+                                        <td className="p-4">6.0 METs</td>
+                                        <td className="p-4">214 kcal</td>
+                                        <td className="p-4">271 kcal</td>
+                                    </tr>
+                                    <tr className="bg-slate-950/50">
+                                        <td className="p-4 font-medium text-white">Cycling (12–14 mph)</td>
+                                        <td className="p-4">8.0 METs</td>
+                                        <td className="p-4">286 kcal</td>
+                                        <td className="p-4">361 kcal</td>
+                                    </tr>
+                                    <tr className="bg-slate-900/30">
+                                        <td className="p-4 font-medium text-white">Running (6 mph / 10 min mile)</td>
+                                        <td className="p-4">9.8 METs</td>
+                                        <td className="p-4 text-emerald-400 font-semibold">350 kcal</td>
+                                        <td className="p-4 text-emerald-400 font-semibold">442 kcal</td>
+                                    </tr>
+                                    <tr className="bg-slate-950/50">
+                                        <td className="p-4 font-medium text-white">Swimming Laps (Moderate)</td>
+                                        <td className="p-4">7.0 METs</td>
+                                        <td className="p-4">250 kcal</td>
+                                        <td className="p-4">316 kcal</td>
+                                    </tr>
+                                    <tr className="bg-slate-900/30">
+                                        <td className="p-4 font-medium text-white">Jump Rope (100 skips/min)</td>
+                                        <td className="p-4">11.8 METs</td>
+                                        <td className="p-4 text-emerald-400 font-semibold">421 kcal</td>
+                                        <td className="p-4 text-emerald-400 font-semibold">533 kcal</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <h2 className="text-2xl font-bold text-white mt-10 mb-4">2. Gross vs. Net Calories Burned</h2>
+                        <p>
+                            Fitness trackers and treadmills often display <strong>gross calories</strong>—the total energy your body uses during the workout, including your Basal Metabolic Rate (BMR) that you would have burned just sitting on the sofa. To find your <strong>net calories burned</strong> (the true extra energy from exercise), subtract 1.0 MET (your resting metabolic rate) from the activity's MET value:
                         </p>
-                        <ul className="text-slate-300 text-sm space-y-1">
-                            <li><strong>Rate per minute:</strong> (8.0 &times; 85 &times; 3.5) / 200 = 2,380 / 200 = <strong>11.9 kcal/min</strong>.</li>
-                            <li><strong>Session total:</strong> 11.9 &times; 60 minutes = <strong>714 kcal</strong>.</li>
-                        </ul>
-                    </div>
-
-                    <h2 className="text-3xl font-bold text-white mt-12 mb-4">Important Real-World Limitations</h2>
-                    <ul>
-                        <li>
-                            <strong>Biomechanical Efficiency:</strong> Highly trained runners or swimmers move with greater mechanical efficiency and therefore burn slightly fewer calories at a given speed than untrained novices.
-                        </li>
-                        <li>
-                            <strong>Body Composition:</strong> Two individuals weighing 80 kg will have different metabolic rates if one has 12% body fat and the other has 28% body fat, as metabolically active muscle mass consumes more oxygen.
-                        </li>
-                        <li>
-                            <strong>Gross vs. Net Expenditure:</strong> Calorie calculators report <em>gross</em> energy expenditure, which includes the baseline calories your body would have burned resting during that same time period.
-                        </li>
-                    </ul>
-
-                    <div className="text-center mt-12 p-6 bg-slate-800/50 rounded-lg border border-slate-700">
-                        <h3 className="text-2xl font-bold text-white mb-2">Calculate Your Workout Calorie Burn</h3>
-                        <p className="mb-4 text-slate-300">
-                            Estimate your caloric expenditure across 18 distinct activities using our verified clinical calculation engine.
+                        <div className="p-5 bg-slate-900/70 rounded-xl border border-slate-800 space-y-2">
+                            <p className="font-mono text-primary text-sm md:text-base m-0">
+                                Net Calories = Duration (min) &times; ((MET - 1.0) &times; 3.5 &times; Weight in kg) &divide; 200
+                            </p>
+                        </div>
+                        <p>
+                            Understanding this distinction is crucial for weight management. Whether you are paying $150/month for a boutique US gym membership or £40/month for a UK leisure centre, overestimating workout burn by 100–150 kcal per session can easily stall fat loss if you eat those calories back.
                         </p>
-                        <Link 
-                            to="/health/calories-burned-calculator" 
-                            className="inline-block bg-primary text-slate-900 font-bold py-3 px-6 rounded-lg hover:bg-primary/90 transition-colors"
-                        >
-                            Open Calories Burned Calculator
-                        </Link>
+
+                        <h2 className="text-2xl font-bold text-white mt-10 mb-4">3. Two Detailed Worked Numerical Examples</h2>
+                        <div className="p-6 bg-slate-900/60 rounded-xl border border-slate-800 my-6">
+                            <h3 className="text-lg font-bold text-white mb-3 flex items-center gap-2">
+                                <Calculator className="h-5 w-5 text-primary" /> Example 1 (US): 165 lb (75 kg) Runner for 45 Minutes at 6 mph (9.8 METs)
+                            </h3>
+                            <ul className="text-sm space-y-1 text-slate-300 list-disc list-inside">
+                                <li><strong>Gross Burn Rate:</strong> (9.8 &times; 3.5 &times; 75) &divide; 200 = 2,572.5 &divide; 200 = <strong className="text-white">12.86 kcal/min</strong>.</li>
+                                <li><strong>Total Gross Calories (45 min):</strong> 12.86 &times; 45 = <strong className="text-emerald-400">579 kcal</strong>.</li>
+                                <li><strong>Net Calories (subtracting 1.0 MET resting):</strong> 45 &times; ((8.8 &times; 3.5 &times; 75) &divide; 200) = <strong className="text-white">520 kcal</strong>.</li>
+                            </ul>
+                        </div>
+
+                        <div className="p-6 bg-slate-900/60 rounded-xl border border-slate-800 my-6">
+                            <h3 className="text-lg font-bold text-white mb-3 flex items-center gap-2">
+                                <Calculator className="h-5 w-5 text-primary" /> Example 2 (UK): 68 kg Cyclist Commuting 40 Minutes at 13 mph (8.0 METs)
+                            </h3>
+                            <ul className="text-sm space-y-1 text-slate-300 list-disc list-inside">
+                                <li><strong>Gross Burn Rate:</strong> (8.0 &times; 3.5 &times; 68) &divide; 200 = 1,904 &divide; 200 = <strong className="text-white">9.52 kcal/min</strong>.</li>
+                                <li><strong>Total Gross Calories (40 min):</strong> 9.52 &times; 40 = <strong className="text-emerald-400">381 kcal</strong>.</li>
+                                <li><strong>Weekly Impact (5 days/week):</strong> 381 &times; 5 = <strong className="text-white">1,905 kcal/week</strong> (roughly 0.25 kg or 0.54 lbs of fat-energy equivalent, while saving £25–£40/week on UK rail or fuel costs).</li>
+                            </ul>
+                        </div>
+
+                        <h2 className="text-2xl font-bold text-white mt-12 mb-6">Frequently Asked Questions</h2>
+                        <div className="space-y-4 my-6">
+                            {faqItems.map((item, idx) => (
+                                <div key={idx} className="p-5 bg-slate-900/60 rounded-xl border border-slate-800">
+                                    <h3 className="text-base font-bold text-white mb-2 flex items-center gap-2">
+                                        <HelpCircle className="h-5 w-5 text-primary shrink-0" /> {item.question}
+                                    </h3>
+                                    <p className="text-sm text-slate-300 leading-relaxed m-0">{item.answer}</p>
+                                </div>
+                            ))}
+                        </div>
+
+                        <div className="p-6 bg-slate-900/80 rounded-xl border border-primary/30 my-8">
+                            <h3 className="text-lg font-bold text-white mb-2">Calculate Your Workout Energy Burn</h3>
+                            <p className="text-slate-300 text-sm mb-4">
+                                Use our Calories Burned Calculator to estimate energy expenditure across dozens of activities based on your exact weight and duration.
+                            </p>
+                            <Link
+                                to="/health/calories-burned-calculator"
+                                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary text-slate-950 font-bold hover:bg-primary/90 transition-colors"
+                            >
+                                <Calculator className="h-4 w-4" /> Open Calories Burned Calculator <ArrowRight className="h-4 w-4" />
+                            </Link>
+                        </div>
                     </div>
 
-                    <div className="mt-12">
-                        <h3 className="text-2xl font-bold text-white mb-4">Related Health & Fitness Calculators</h3>
-                        <ul className="list-none p-0 space-y-2">
-                            <li><Link to="/health/tdee-calculator" className="text-primary hover:underline">TDEE Calculator</Link>: Calculate your Total Daily Energy Expenditure and baseline BMR.</li>
-                            <li><Link to="/health/macro-calculator" className="text-primary hover:underline">Macro Calculator</Link>: Plan your daily protein, carbohydrate, and fat targets.</li>
-                            <li><Link to="/health/water-intake-calculator" className="text-primary hover:underline">Water Intake Calculator</Link>: Determine optimal hydration needs based on activity level.</li>
-                        </ul>
+                    <div className="mt-16 pt-8 border-t border-slate-800">
+                        <RelatedBlogs currentSlug="calories-burned-guide" />
+                        <RelatedTools category="health" />
                     </div>
-
-                    <RelatedBlogs category="health" />
-                </motion.article>
-                <Faq items={faqItems} className="mt-12" />
+                </article>
             </div>
         </>
     );

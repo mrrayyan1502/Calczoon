@@ -153,6 +153,8 @@ const SalaryNegotiationGuide = () => {
                             <img 
                                 src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=1200&q=80" 
                                 alt="Professional reviewing employment offer letter, total compensation breakdown, and salary negotiation calculations" 
+                                width={1200}
+                                height={630}
                                 className="w-full h-64 md:h-96 object-cover"
                             />
                         </div>

@@ -1,6 +1,12 @@
 import '@/index.css';
+import { Inter } from 'next/font/google';
 import ClientLayout from '@/components/ClientLayout';
-import Script from 'next/script';
+
+const inter = Inter({
+  subsets: ['latin'],
+  weight: ['400', '600', '700', '800'],
+  display: 'swap',
+});
 
 export const metadata = {
   metadataBase: new URL('https://calczoon.com'),
@@ -55,7 +61,7 @@ const orgSchema = {
       '@type': 'Organization',
       '@id': 'https://calczoon.com/#organization',
       name: 'CalcZoon',
-      url: 'https://calczoon.com/',
+      url: 'https://calczoon.com',
       logo: {
         '@type': 'ImageObject',
         '@id': 'https://calczoon.com/#logo',
@@ -68,7 +74,7 @@ const orgSchema = {
     {
       '@type': 'WebSite',
       '@id': 'https://calczoon.com/#website',
-      url: 'https://calczoon.com/',
+      url: 'https://calczoon.com',
       name: 'CalcZoon',
       description: 'Free online calculators for finance, mathematics, health, fitness and everyday calculations.',
       publisher: {
@@ -81,36 +87,17 @@ const orgSchema = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" className={inter.className}>
       <head>
         <meta name="version" content="v2.0-nextjs-ssg" />
         <meta name="google-adsense-account" content="ca-pub-1668581059091583" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap"
-          rel="stylesheet"
-        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }}
         />
       </head>
-      <body>
-        {/* Google Analytics */}
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-8S1TR6NVS5"
-          strategy="afterInteractive"
-        />
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-8S1TR6NVS5');
-          `}
-        </Script>
-
+      <body className={inter.className}>
+        {/* Google Analytics (G-8S1TR6NVS5) is loaded after user consent via CookieConsent */}
         {/* Google AdSense: Inactive during review to guarantee pristine Core Web Vitals and zero ad requests */}
 
         <ClientLayout>{children}</ClientLayout>

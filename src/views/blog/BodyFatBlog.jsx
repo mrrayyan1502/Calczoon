@@ -1,116 +1,243 @@
 ﻿'use client';
 
 import React from 'react';
-import RelatedBlogs from '@/components/blog/RelatedBlogs';
-import Seo from '@/components/Seo';
-import { motion } from 'framer-motion';
-import { BrainCircuit, Link as LinkIcon } from 'lucide-react';
-import Faq from '@/components/Faq';
+import { Clock, User, Calendar, ArrowLeft, Activity, Calculator, HelpCircle, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import Seo from '@/components/Seo';
+import RelatedBlogs from '@/components/blog/RelatedBlogs';
+import RelatedTools from '@/components/calculators/tdee/RelatedTools';
 
-const BlogPost = () => {
-  const pageTitle = "Body Fat Calculator: A Guide to Body Composition";
-  const pageDescription = "Learn how to use a body fat calculator to understand your body composition. Discover why it's a better metric than BMI for tracking your fitness progress.";
-  const canonicalUrl = "/blog/body-fat-percentage-guide";
+const BodyFatBlog = () => {
+    const pageTitle = "Body Fat Percentage Guide: US Navy Method, DEXA & Healthy Ranges";
+    const pageDescription = "Learn how to measure body fat percentage accurately using the US Navy circumference method, DEXA scans, and skinfold calipers, plus healthy ranges for men and women.";
+    const canonicalUrl = "/blog/body-fat-percentage-guide";
 
-  const faqItems = [
-    { question: "Why is body fat percentage more important than weight?", answer: "Body fat percentage provides a more accurate picture of health by distinguishing between fat mass and lean mass. A person can have a 'normal' weight but a high body fat percentage, putting them at risk for health issues." },
-    { question: "How accurate is the Navy method for calculating body fat?", answer: "The U.S. Navy method is a widely accepted and reliable estimation tool. While not as precise as a DEXA scan, it is excellent for tracking changes in body composition over time consistently and affordably." },
-    { question: "What are healthy body fat percentage ranges?", answer: "For men, a healthy range is typically 10-20%, while for women, it's 20-30%. These ranges can vary based on age and fitness level. Athletes often have lower percentages." },
-    { question: "How can I lower my body fat percentage?", answer: "Lowering body fat involves a combination of a calorie-controlled diet, regular strength training to build or maintain muscle, and cardiovascular exercise to increase calorie expenditure. Use our TDEE and Macro calculators to build a plan." },
-    { question: "Should I measure my body fat every day?", answer: "No, daily fluctuations can be misleading. It's best to measure body fat every 2-4 weeks, under the same conditions (e.g., in the morning before eating), to get an accurate sense of your progress." }
-  ];
+    const faqItems = [
+        {
+            question: "What is a healthy body fat percentage for men and women?",
+            answer: "According to the American Council on Exercise (ACE), an average healthy body fat range is 14% to 24% for men and 21% to 31% for women. Essential fat—the minimum required for basic physiological and hormonal function—is 2% to 5% for men and 10% to 13% for women."
+        },
+        {
+            question: "How accurate is the US Navy Body Fat formula?",
+            answer: "The US Navy circumference method is typically accurate within 3% to 4% of a clinical DEXA scan for most adults. It is far more reliable than standard BMI for muscular individuals because it accounts for waist, neck, and hip measurements."
+        },
+        {
+            question: "Why is body fat percentage better than BMI?",
+            answer: "Body Mass Index (BMI) only compares total weight to height and cannot distinguish between lean muscle mass and adipose fat tissue. A muscular athlete can have an 'overweight' BMI while carrying 10% body fat."
+        },
+        {
+            question: "How often should I measure my body fat percentage?",
+            answer: "Measure every 2 to 4 weeks under identical conditions—ideally first thing in the morning, fasted, and after using the bathroom. Daily fluctuations in water retention and glycogen can distort smart-scale readings."
+        },
+        {
+            question: "What is the most accurate way to measure body fat?",
+            answer: "A Dual-Energy X-ray Absorptiometry (DEXA) scan is the clinical gold standard, offering accuracy within 1% to 2% while also measuring bone mineral density and visceral fat. In the US and UK, private DEXA scans typically cost $75 to $150 or £80 to £150."
+        }
+    ];
 
-  const blogSchema = {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    "mainEntityOfPage": {
-      "@type": "WebPage",
-      "@id": `https://calczoon.com${canonicalUrl}`
-    },
-    "headline": pageTitle,
-    "description": pageDescription,
-    "image": "https://calczoon.com/og-preview.png",
-    "author": {
-      "@type": "Organization",
-      "name": "CalcZoon"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "CalcZoon",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://calczoon.com/logo.png"
-      }
-    },
-    "datePublished": "2023-10-31",
-    "dateModified": "2026-11-14"
-  };
+    const blogSchema = {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": `https://calczoon.com${canonicalUrl}`
+        },
+        "headline": pageTitle,
+        "description": pageDescription,
+        "image": "https://calczoon.com/calczoon-logo-full.png",
+        "author": {
+            "@type": "Organization",
+            "name": "CalcZoon Editorial Team"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "CalcZoon",
+            "logo": {
+                "@type": "ImageObject",
+                "url": "https://calczoon.com/calczoon-logo-full.png"
+            }
+        },
+        "datePublished": "2023-10-31",
+        "dateModified": "2026-12-17"
+    };
 
-  return (
-    <>
-      <Seo title={pageTitle} description={pageDescription} canonicalUrl={canonicalUrl} schema={blogSchema} faqSchema={faqItems} />
-      <div className="w-full max-w-4xl mx-auto py-12 px-4 sm:px-6 lg:px-8 text-slate-300">
-        <motion.article initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-          <header className="mb-8 text-center">
-            <h1 className="text-4xl md:text-5xl font-extrabold text-white mb-4">A Complete Guide to Understanding Your Body Fat Percentage</h1>
-            <p className="text-lg text-slate-300">Move beyond the scale and discover what your body is truly made of. This guide explores the importance of body fat percentage for your health and fitness journey.</p>
-          </header>
-
-          <div className="prose prose-lg prose-invert mx-auto">
-            <p>For decades, Body Mass Index (BMI) has been the go-to metric for assessing health based on weight and height. However, it has a significant flaw: it can't distinguish between fat and muscle. This is where measuring your body fat percentage becomes a game-changer. Our <Link to="/health/body-fat-calculator" className="text-primary hover:underline">Body Fat Calculator</Link> uses the U.S. Navy method to provide a more insightful look into your body composition, helping you track progress that the scale might miss.</p>
-
-            <h2 className="text-3xl font-bold text-white mt-12 mb-4">What Is Body Fat Percentage?</h2>
-            <p>Body fat percentage is the proportion of your total body weight that is fat. The rest is lean mass, which includes muscle, bones, organs, and water. A certain amount of fat is essential for bodily functions like hormone regulation, vitamin absorption, and temperature control. However, excess fat, particularly visceral fat around your organs, is linked to an increased risk of chronic diseases like type 2 diabetes and heart disease.</p>
-
-            <h2 className="text-3xl font-bold text-white mt-12 mb-4">How to Use the Body Fat Calculator</h2>
-            <p>Using our calculator is simple and requires only a tape measure. The tool uses a formula developed by the U.S. Navy, which relies on specific body measurements to estimate body fat.</p>
-            <ol>
-              <li><strong>Select Your Gender:</strong> The formula is different for men and women.</li>
-              <li><strong>Enter Your Measurements:</strong> You'll need your height, neck circumference, and waist circumference. Women will also need to measure their hips at the widest point.</li>
-              <li><strong>Get Your Results:</strong> The calculator instantly provides your estimated body fat percentage, fat mass, lean mass, and a classification of your fitness level.</li>
-            </ol>
-            <p>For the most accurate results, take measurements three times and average them. Ensure the tape measure is snug but not compressing the skin.</p>
-
-            <h2 className="text-3xl font-bold text-white mt-12 mb-4">Benefits of Tracking Body Fat Percentage</h2>
-            <ul>
-              <li><strong>Accurate Progress Tracking:</strong> If you're strength training, you might be building muscle and losing fat simultaneously, causing your weight to stay the same. Tracking body fat reveals these positive changes in composition.</li>
-              <li><strong>Better Health Indicator:</strong> It provides a clearer picture of your health risks compared to BMI, especially for athletic individuals.</li>
-              <li><strong>Informed Goal Setting:</strong> Knowing your starting point allows you to set realistic goals for fat loss or muscle gain. You can tailor your nutrition and training more effectively.</li>
-            </ul>
-
-            <h2 className="text-3xl font-bold text-white mt-12 mb-4">Common Mistakes When Measuring</h2>
-            <p>Consistency is key to tracking changes accurately. Avoid these common errors:</p>
-            <ul>
-                <li><strong>Inconsistent Timing:</strong> Your body's hydration levels change throughout the day. Measure at the same time, ideally in the morning.</li>
-                <li><strong>Incorrect Measurement Technique:</strong> Always measure at the same specific location on your body. For example, the waist should be measured at the navel level.</li>
-                <li><strong>Using a Stretchy Tape Measure:</strong> Use a non-stretchable tape for accurate readings.</li>
-            </ul>
-            
-            <div className="text-center mt-12 p-6 bg-slate-800/50 rounded-lg">
-                <h3 className="text-2xl font-bold text-white mb-2">Ready to Discover Your Body Composition?</h3>
-                <p className="mb-4">Take the first step towards a more accurate understanding of your health. Use our free calculator to find out your body fat percentage today.</p>
-                <Link to="/body-fat" className="inline-block bg-primary text-slate-900 font-bold py-3 px-6 rounded-lg hover:bg-primary/90 transition-colors">
-                    Use the Body Fat Calculator Now
+    return (
+        <>
+            <Seo
+                title={pageTitle}
+                description={pageDescription}
+                canonicalUrl={canonicalUrl}
+                schema={blogSchema}
+                faqSchema={faqItems}
+            />
+            <div className="max-w-4xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+                <Link to="/blog" className="inline-flex items-center text-primary hover:text-primary/80 mb-8 transition-colors">
+                    <ArrowLeft className="h-4 w-4 mr-2" />
+                    Back to all articles
                 </Link>
-            </div>
 
-            <div className="mt-12">
-                <h3 className="text-2xl font-bold text-white mb-4">Related Health Calculators</h3>
-                <ul className="list-none p-0 space-y-2">
-                    <li><Link to="/health/tdee-calculator" className="text-primary hover:underline">TDEE Calculator</Link>: Find your daily calorie needs to support your fat loss goals.</li>
-                    <li><Link to="/health/macro-calculator" className="text-primary hover:underline">Macro Calculator</Link>: Determine the right protein, carb, and fat intake.</li>
-                    <li><Link to="/health/bmi-calculator" className="text-primary hover:underline">BMI Calculator</Link>: A quick way to assess your weight status.</li>
-                </ul>
+                <article>
+                    <header className="mb-10">
+                        <h1 className="text-3xl md:text-5xl font-extrabold text-white mb-6 leading-tight">
+                            Body Fat Percentage Guide: US Navy Method, DEXA &amp; Healthy Ranges
+                        </h1>
+
+                        <div className="flex flex-wrap items-center gap-6 text-slate-400 text-sm mb-8">
+                            <div className="flex items-center">
+                                <User className="h-4 w-4 mr-2 text-primary" />
+                                <span>CalcZoon Editorial Team</span>
+                            </div>
+                            <div className="flex items-center">
+                                <Calendar className="h-4 w-4 mr-2 text-primary" />
+                                <span>Updated Late 2026</span>
+                            </div>
+                            <div className="flex items-center">
+                                <Clock className="h-4 w-4 mr-2 text-primary" />
+                                <span>8 min read</span>
+                            </div>
+                        </div>
+
+                        <div className="relative rounded-2xl overflow-hidden mb-10 shadow-2xl">
+                            <img
+                                src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1200&q=80"
+                                alt="Fitness training and body composition assessment"
+                                width={1200}
+                                height={630}
+                                className="w-full h-64 md:h-96 object-cover"
+                            />
+                        </div>
+
+                        <div className="p-6 bg-slate-900/80 border-l-4 border-primary rounded-r-xl mb-8">
+                            <p className="text-slate-200 text-base leading-relaxed m-0">
+                                <strong className="text-white">Direct Answer:</strong> Body fat percentage measures the proportion of your total body weight composed of fat tissue versus lean muscle, bone, and organs. Healthy fitness ranges are 14% to 24% for men and 21% to 31% for women. Using a tape measure with the US Navy formula provides a reliable, zero-cost estimate within 3% to 4% of clinical DEXA scans.
+                            </p>
+                        </div>
+                    </header>
+
+                    <div className="prose prose-lg prose-invert max-w-none space-y-8 text-slate-300">
+                        <p>
+                            A standard bathroom scale only tells you how much gravity pulls on your entire body—it cannot tell you whether weight loss came from stubborn adipose tissue or hard-earned skeletal muscle. Tracking body fat percentage gives you a far clearer picture of metabolic health, athletic readiness, and long-term fat loss progress.
+                        </p>
+
+                        <h2 className="text-2xl font-bold text-white mt-10 mb-4">1. Body Fat Categories (ACE Guidelines)</h2>
+                        <p>
+                            Women naturally carry higher essential fat than men to support reproductive and hormonal health. The American Council on Exercise (ACE) classifies body fat into five standard tiers:
+                        </p>
+
+                        <div className="overflow-x-auto my-8">
+                            <table className="w-full text-left border-collapse border border-slate-800 rounded-xl overflow-hidden">
+                                <thead>
+                                    <tr className="bg-slate-900 text-white">
+                                        <th className="p-4 border-b border-slate-800">Category</th>
+                                        <th className="p-4 border-b border-slate-800">Men</th>
+                                        <th className="p-4 border-b border-slate-800">Women</th>
+                                    </tr>
+                                </thead>
+                                <tbody className="divide-y divide-slate-800 text-sm">
+                                    <tr className="bg-slate-950/50">
+                                        <td className="p-4 font-medium text-white">Essential Fat</td>
+                                        <td className="p-4">2% – 5%</td>
+                                        <td className="p-4">10% – 13%</td>
+                                    </tr>
+                                    <tr className="bg-slate-900/30">
+                                        <td className="p-4 font-medium text-white">Athletes</td>
+                                        <td className="p-4 text-emerald-400">6% – 13%</td>
+                                        <td className="p-4 text-emerald-400">14% – 20%</td>
+                                    </tr>
+                                    <tr className="bg-slate-950/50">
+                                        <td className="p-4 font-medium text-white">Fitness</td>
+                                        <td className="p-4 text-emerald-400">14% – 17%</td>
+                                        <td className="p-4 text-emerald-400">21% – 24%</td>
+                                    </tr>
+                                    <tr className="bg-slate-900/30">
+                                        <td className="p-4 font-medium text-white">Average / Acceptable</td>
+                                        <td className="p-4">18% – 24%</td>
+                                        <td className="p-4">25% – 31%</td>
+                                    </tr>
+                                    <tr className="bg-slate-950/50">
+                                        <td className="p-4 font-medium text-white">Overweight / Borderline</td>
+                                        <td className="p-4 text-amber-400">25% – 29%</td>
+                                        <td className="p-4 text-amber-400">32% – 37%</td>
+                                    </tr>
+                                    <tr className="bg-slate-900/30">
+                                        <td className="p-4 font-medium text-white">Clinical Obesity Threshold</td>
+                                        <td className="p-4 text-rose-400">30%+</td>
+                                        <td className="p-4 text-rose-400">38%+</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <h2 className="text-2xl font-bold text-white mt-10 mb-4">2. The US Navy Circumference Method &amp; Formulas</h2>
+                        <p>
+                            Developed by the Naval Health Research Center, the US Navy method uses base-10 logarithmic equations based on height and simple tape-measure circumferences. Men measure neck and waist (at the navel); women measure neck, natural waist, and hips (at the widest point):
+                        </p>
+                        <div className="p-5 bg-slate-900/80 rounded-xl border border-slate-800 my-6 font-mono text-sm text-slate-200">
+                            <p className="m-0">Men (cm): %BF = 495 / (1.0324 - 0.19077 &times; log10(Waist - Neck) + 0.15456 &times; log10(Height)) - 450</p>
+                            <p className="mt-2 m-0">Women (cm): %BF = 495 / (1.29579 - 0.35004 &times; log10(Waist + Hip - Neck) + 0.22100 &times; log10(Height)) - 450</p>
+                        </div>
+                        <p>
+                            While a clinical DEXA scan in the US ($75 to $150) or UK (£80 to £150) remains the gold standard, the US Navy formula costs £0/$0 and tracks directional changes reliably when measured every 2 to 4 weeks.
+                        </p>
+
+                        <h2 className="text-2xl font-bold text-white mt-10 mb-4">3. Two Worked Examples: Lean Mass &amp; Navy Formula</h2>
+                        <div className="p-6 bg-slate-900/60 rounded-xl border border-slate-800 my-6">
+                            <h3 className="text-lg font-bold text-white mb-3 flex items-center gap-2">
+                                <Activity className="h-5 w-5 text-primary" /> Example 1 (US): 180 lb Adult at 18% Body Fat
+                            </h3>
+                            <ul className="text-sm space-y-1 text-slate-300 list-disc list-inside">
+                                <li>Fat Mass: 180 lbs &times; 0.18 = <strong className="text-white">32.4 lbs (14.7 kg)</strong></li>
+                                <li>Lean Body Mass: 180 lbs - 32.4 lbs = <strong className="text-emerald-400">147.6 lbs (66.9 kg)</strong></li>
+                                <li>Target Weight at 12% Body Fat (preserving lean mass): 147.6 &divide; 0.88 = <strong className="text-white">167.7 lbs (76.1 kg)</strong></li>
+                            </ul>
+                        </div>
+
+                        <div className="p-6 bg-slate-900/60 rounded-xl border border-slate-800 my-6">
+                            <h3 className="text-lg font-bold text-white mb-3 flex items-center gap-2">
+                                <Activity className="h-5 w-5 text-primary" /> Example 2 (UK): Female (165 cm, 72 cm Waist, 96 cm Hip, 33 cm Neck)
+                            </h3>
+                            <ul className="text-sm space-y-1 text-slate-300 list-disc list-inside">
+                                <li>Circumference Term: Waist + Hip - Neck = 72 + 96 - 33 = <strong className="text-white">135 cm</strong></li>
+                                <li>Logarithms: log10(135) = 2.1303, and log10(165) = 2.2175</li>
+                                <li>Denominator: 1.29579 - (0.35004 &times; 2.1303) + (0.22100 &times; 2.2175) = 1.29579 - 0.74569 + 0.49007 = <strong className="text-white">1.04017</strong></li>
+                                <li>Result: (495 &divide; 1.04017) - 450 = 475.88 - 450 = <strong className="text-emerald-400">25.9% Body Fat</strong> (Healthy Average range).</li>
+                            </ul>
+                        </div>
+
+                        <h2 className="text-2xl font-bold text-white mt-12 mb-6">Frequently Asked Questions</h2>
+                        <div className="space-y-4 my-6">
+                            {faqItems.map((item, idx) => (
+                                <div key={idx} className="p-5 bg-slate-900/60 rounded-xl border border-slate-800">
+                                    <h3 className="text-base font-bold text-white mb-2 flex items-center gap-2">
+                                        <HelpCircle className="h-5 w-5 text-primary shrink-0" /> {item.question}
+                                    </h3>
+                                    <p className="text-sm text-slate-300 leading-relaxed m-0">{item.answer}</p>
+                                </div>
+                            ))}
+                        </div>
+
+                        <div className="p-6 bg-slate-900/80 rounded-xl border border-primary/30 my-8">
+                            <h3 className="text-lg font-bold text-white mb-2">Estimate Your Body Fat Percentage</h3>
+                            <p className="text-slate-300 text-sm mb-4">
+                                Use our Body Fat Calculator with imperial (inches/lbs) or metric (cm/kg) measurements to find your body fat percentage, fat mass, and lean body mass.
+                            </p>
+                            <Link
+                                to="/health/body-fat-calculator"
+                                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary text-slate-950 font-bold hover:bg-primary/90 transition-colors"
+                            >
+                                <Calculator className="h-4 w-4" /> Open Body Fat Calculator <ArrowRight className="h-4 w-4" />
+                            </Link>
+                        </div>
+                    </div>
+
+                    <div className="mt-16 pt-8 border-t border-slate-800">
+                        <RelatedBlogs currentSlug="body-fat-percentage-guide" />
+                        <RelatedTools category="health" />
+                    </div>
+                </article>
             </div>
-          </div>
-          
-          <Faq items={faqItems} className="mt-12" />
-          <RelatedBlogs category="health" />
-      </motion.article>
-      </div>
-    </>
-  );
+        </>
+    );
 };
 
-export default BlogPost;
+export default BodyFatBlog;

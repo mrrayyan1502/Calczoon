@@ -24,10 +24,10 @@ const CookieConsent = () => {
     // Check if script is already injected
     if (document.getElementById('google-analytics-script')) return;
 
-    // Load gtag.js script
+    // Load single unified GA4 gtag.js script (G-8S1TR6NVS5) only after user consent
     const script = document.createElement('script');
     script.async = true;
-    script.src = 'https://www.googletagmanager.com/gtag/js?id=G-Q04GC32XEX';
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=G-8S1TR6NVS5';
     script.id = 'google-analytics-script';
     document.head.appendChild(script);
 
@@ -37,14 +37,12 @@ const CookieConsent = () => {
       window.dataLayer = window.dataLayer || [];
       window.gtag = function(){window.dataLayer.push(arguments);}
       window.gtag('js', new Date());
-      window.gtag('config', 'G-Q04GC32XEX', {
-        send_page_view: false,
+      window.gtag('config', 'G-8S1TR6NVS5', {
         cookie_flags: 'SameSite=None;Secure'
       });
     `;
     inlineScript.id = 'google-analytics-config';
     document.head.appendChild(inlineScript);
-    console.log('Google Analytics initialized via Cookie Consent.');
   };
 
   const handleAccept = () => {

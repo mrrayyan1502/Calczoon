@@ -141,7 +141,7 @@ const InvestmentRoiCalculator = () => {
       />
 
       <div className="max-w-4xl mx-auto py-8 px-4">
-        <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
+        <motion.div initial={{ opacity: 1, y: -20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
           <Card className="bg-slate-900/60 border-slate-800 backdrop-blur-md shadow-2xl rounded-2xl overflow-hidden">
             <CardHeader className="border-b border-slate-800/80 pb-6">
               <div className="flex items-center gap-3 mb-2">

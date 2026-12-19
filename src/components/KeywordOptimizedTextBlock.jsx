@@ -7,7 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 const KeywordOptimizedTextBlock = () => {
     const containerVariants = {
-        hidden: { opacity: 0 },
+        hidden: { opacity: 1 },
         visible: {
             opacity: 1,
             transition: { staggerChildren: 0.15, ease: "easeOut" }
@@ -15,7 +15,7 @@ const KeywordOptimizedTextBlock = () => {
     };
 
     const itemVariants = {
-        hidden: { y: 20, opacity: 0 },
+        hidden: { y: 0, opacity: 1 },
         visible: { y: 0, opacity: 1, transition: { duration: 0.6 } }
     };
 

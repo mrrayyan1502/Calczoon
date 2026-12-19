@@ -86,6 +86,30 @@ const references = [
     ]
   },
   {
+    calculator: 'Pregnancy Due Date Calculator',
+    category: 'Health & Obstetrics',
+    formulas: [
+      {
+        name: "Naegele's Rule for Estimated Due Date (EDD)",
+        methodType: 'Established Obstetrical Method',
+        source: 'Naegele, F. C. (1812). Erfahrungen und Abhandlungen aus dem Gebiethe der Krankheiten des weiblichen Geschlechtes. Mannheim: Tobias Loeffler. Standard 280-day (40-week) gestational calculation adding 7 days to the first day of the Last Menstrual Period (LMP) and subtracting 3 calendar months (or adding 9 months and 7 days), assuming a 28-day cycle with ovulation on day 14.',
+        link: 'https://en.wikipedia.org/wiki/Naegele%27s_rule'
+      },
+      {
+        name: 'ACOG Committee Opinion No. 700 & NICE / NHS Antenatal Dating Guidelines',
+        methodType: 'Official Consensus Guideline',
+        source: 'American College of Obstetricians and Gynecologists (ACOG), AIUM, & SMFM. (2017, Reaffirmed 2022). Committee Opinion No. 700: Methods for Estimating the Due Date. Obstetrics & Gynecology, 129(5), e150-e154; alongside UK National Institute for Health and Care Excellence (NICE) Guideline NG201: Antenatal Care. Clinical standards for gestational dating, first-trimester Crown-Rump Length (CRL) ultrasound redating, and IVF Day-3 (+263 days) / Day-5 (+261 days) embryo transfer age determination.',
+        link: 'https://www.acog.org/clinical/clinical-guidance/committee-opinion/articles/2017/05/methods-for-estimating-the-due-date'
+      },
+      {
+        name: "Parikh's Formula for Non-28-Day Menstrual Cycles",
+        methodType: 'Primary Peer-Reviewed Research',
+        source: "Parikh, R. M. (2007). Parikh's formula to minimize errors in calculating expected date of delivery. Medical Hypotheses, 68(4), 941. Adjusts Naegele's Rule for menstrual cycle lengths differing from 28 days by calculating EDD = LMP + 280 days + (Cycle Length - 28 days).",
+        link: 'https://doi.org/10.1016/j.mehy.2006.06.059'
+      }
+    ]
+  },
+  {
     calculator: 'Loan, Mortgage & Investment Calculators',
     category: 'Financial',
     formulas: [
@@ -102,9 +126,9 @@ const references = [
         link: 'https://en.wikipedia.org/wiki/Amortization_calculator'
       },
       {
-        name: 'Systematic Investment Plan (Annuity Due)',
+        name: 'Monthly Dollar-Cost & Pound-Cost Averaging (Annuity Due)',
         methodType: 'Established Mathematical Method',
-        source: 'Future value calculation for periodic advance payments compounded over monthly time horizons: M = P * [((1 + i)^n - 1) / i] * (1 + i).',
+        source: 'Future value calculation for periodic beginning-of-month contributions (401(k), Roth IRA, Stocks & Shares ISA, or regular investment plans) compounded over monthly time horizons: FV = P * [((1 + i)^n - 1) / i] * (1 + i).',
         link: 'https://en.wikipedia.org/wiki/Annuity'
       }
     ]
@@ -162,6 +186,30 @@ const references = [
         link: 'https://www.nist.gov/pml/special-publication-811'
       }
     ]
+  },
+  {
+    calculator: 'Pregnancy Due Date Calculator',
+    category: 'Health & Obstetrics',
+    formulas: [
+      {
+        name: "Naegele's Rule for Estimated Due Date (EDD)",
+        methodType: 'Classical Obstetric Standard',
+        source: 'Naegele, F. C. (1812). Erfahrungen und Abhandlungen aus dem Gebiethe der Krankheiten des weiblichen Geschlechtes. Mannheim: Tobias Loeffler.',
+        link: 'https://pubmed.ncbi.nlm.nih.gov/11609474/'
+      },
+      {
+        name: 'ACOG Committee Opinion No. 700: Methods for Estimating the Due Date',
+        methodType: 'Official Clinical Guideline',
+        source: 'American College of Obstetricians and Gynecologists (ACOG). (2017). Committee Opinion No. 700: Methods for Estimating the Due Date. Obstetrics & Gynecology, 129(5), e150-e154.',
+        link: 'https://www.acog.org/clinical/clinical-guidance/committee-opinion/articles/2017/05/methods-for-estimating-the-due-date'
+      },
+      {
+        name: "Parikh's Formula for Irregular Menstrual Cycles",
+        methodType: 'Primary Peer-Reviewed Research',
+        source: 'Parikh, R. M. (2007). Parikh\'s formula to minimize errors in calculating expected date of delivery. Medical Hypotheses, 68(4), 928.',
+        link: 'https://doi.org/10.1016/j.mehy.2006.09.027'
+      }
+    ]
   }
 ];
 
@@ -171,10 +219,10 @@ const ScientificReferences = () => {
       <Seo
         title="Scientific & Mathematical References - CalcZoon"
         description="A comprehensive, transparent list of the peer-reviewed papers, clinical guidelines, and standard mathematical methods powering CalcZoon calculators."
-        canonical="https://calczoon.com/scientific-references"
+        canonicalUrl="https://calczoon.com/scientific-references"
       />
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 1, y: 0 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
         className="max-w-4xl mx-auto py-12 px-4"

@@ -215,7 +215,7 @@ const DiscountCalculator = () => {
 
               {result && (
                 <motion.div 
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 1, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5 }}
                   className="p-6 bg-slate-800/30 border-t border-slate-700/40 space-y-6"
@@ -282,7 +282,22 @@ const DiscountCalculator = () => {
                         url={canonicalUrl} 
                       />
                     </div>
-                </motion.div>
+                
+      <section aria-label="Direct Answer and Editorial Verification" className="mt-8 p-6 bg-slate-900/60 border border-slate-700/80 rounded-xl space-y-3">
+        <h2 className="text-lg font-bold text-white">Direct Answer &amp; Formula Summary</h2>
+        <p className="text-sm text-slate-300 leading-relaxed">The Discount Calculator computes sale prices and total savings using Sale Price = Original Price × (1 - Discount% / 100), supporting stacked percentage discounts and sales tax/VAT adjustments in USD ($) and GBP (£).</p>
+        <div className="pt-2 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400">
+          <div>
+            <span className="font-semibold text-slate-200">Companion In-Depth Guides: </span>
+            <a href="/blog/discount-shopping-guide" className="text-sky-400 hover:text-sky-300 underline text-sm">Discount Shopping Guide</a> &bull; <a href="/blog/vat-tax-guide" className="text-sky-400 hover:text-sky-300 underline text-sm">VAT & Sales Tax Guide</a>
+          </div>
+          <div>
+            <span className="text-emerald-400 font-medium">E-E-A-T Verified: </span>
+            <a href="/scientific-references" className="text-sky-400 hover:text-sky-300 underline">View Scientific &amp; Mathematical References &rarr;</a>
+          </div>
+        </div>
+      </section>
+</motion.div>
               )}
             </Card>
           </div>
@@ -296,11 +311,11 @@ const DiscountCalculator = () => {
               </CardHeader>
               <CardContent className="space-y-4 text-slate-300 text-sm leading-relaxed">
                 <div>
-                  <h4 className="font-semibold text-white mb-1">Stackable Discounts</h4>
+                  <h3 className="font-semibold text-white mb-1">Stackable Discounts</h3>
                   <p className="text-slate-300 text-xs">If a retailer offers &quot;30% off clearance plus an extra 20% loyalty coupon&quot;, discounts apply sequentially. The net discount is 44%, not 50%.</p>
                 </div>
                 <div>
-                  <h4 className="font-semibold text-white mb-1">Sales Tax Impact</h4>
+                  <h3 className="font-semibold text-white mb-1">Sales Tax Impact</h3>
                   <p className="text-slate-300 text-xs">Store discounts reduce taxable subtotal, saving you extra money in sales tax compared to full-price purchases.</p>
                 </div>
               </CardContent>

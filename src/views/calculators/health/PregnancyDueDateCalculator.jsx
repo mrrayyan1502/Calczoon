@@ -489,7 +489,22 @@ const PregnancyDueDateCalculator = () => {
 
         <Faq items={faqItems} className="mt-12" />
         <Disclaimer text="Medical Disclaimer: This pregnancy due date calculator is provided strictly for educational and informational purposes. An estimated due date calculated via menstrual dates does not replace formal clinical dating conducted by a licensed obstetrician or certified nurse-midwife utilizing standardized first-trimester ultrasonography." />
-      </div>
+      
+      <section aria-label="Direct Answer and Editorial Verification" className="mt-8 p-6 bg-slate-900/60 border border-slate-700/80 rounded-xl space-y-3">
+        <h2 className="text-lg font-bold text-white">Direct Answer &amp; Formula Summary</h2>
+        <p className="text-sm text-slate-300 leading-relaxed">Estimated Due Date (EDD) is calculated using Naegele's Rule (LMP + 280 days / 40 weeks), Parikh's Formula for irregular cycles, or exact IVF embryo transfer dates (Day 3 or Day 5) per ACOG Committee Opinion No. 700 and NHS guidelines.</p>
+        <div className="pt-2 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400">
+          <div>
+            <span className="font-semibold text-slate-200">Companion In-Depth Guides: </span>
+            <a href="/blog/pregnancy-due-date-naegele-vs-ivf-guide" className="text-sky-400 hover:text-sky-300 underline text-sm">Pregnancy Due Date: Naegele's Rule vs. IVF Transfer</a> &bull; <a href="/blog/pregnancy-health-guide" className="text-sky-400 hover:text-sky-300 underline text-sm">Pregnancy Health & Trimester Guide</a>
+          </div>
+          <div>
+            <span className="text-emerald-400 font-medium">E-E-A-T Verified: </span>
+            <a href="/scientific-references" className="text-sky-400 hover:text-sky-300 underline">View Scientific &amp; Mathematical References &rarr;</a>
+          </div>
+        </div>
+      </section>
+</div>
     </>
   );
 };

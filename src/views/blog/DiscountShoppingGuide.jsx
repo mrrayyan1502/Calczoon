@@ -1,13 +1,40 @@
 'use client';
 
 import React from 'react';
-import { motion } from 'framer-motion';
 import { Clock, User, Calendar, ArrowLeft, Tag, ShoppingBag, Receipt, Percent, HelpCircle, ArrowRight, CheckCircle2, AlertTriangle, ShieldCheck } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Seo from '@/components/Seo';
+import RelatedBlogs from '@/components/blog/RelatedBlogs';
 import RelatedTools from '@/components/calculators/tdee/RelatedTools';
 
 const DiscountShoppingGuide = () => {
+    const faqItems = [
+        {
+            question: "What is the difference between markup and profit margin?",
+            answer: "Markup is the percentage added to wholesale cost to determine selling price: ((Price - Cost) ÷ Cost) × 100. Profit margin is the percentage of the selling price that constitutes profit: ((Price - Cost) ÷ Price) × 100. A 50% markup on a $100 wholesale item produces a $150 price, yielding a 33.3% profit margin."
+        },
+        {
+            question: "Does the order of applying sequential percentage discounts matter?",
+            answer: "Mathematically, no. Multiplication is commutative: Price × (1 - d1) × (1 - d2) = Price × (1 - d2) × (1 - d1). Whether you take 30% first then 10%, or 10% first then 30%, the resulting pre-tax subtotal is identical ($100 × 0.70 × 0.90 = $63.00). However, if one discount is a fixed-dollar/pound voucher and another is a percentage, the order does matter."
+        },
+        {
+            question: "If an item drops by 20% and then increases by 20%, is it back to the original price?",
+            answer: "No. If a $100 (£100) item drops by 20%, it costs $80 (£80). A subsequent 20% increase on $80 adds $16 ($80 × 0.20), bringing the price to $96 (£96), not $100. Percentage changes operate on the new base value, not the original starting point."
+        },
+        {
+            question: "How do US pre-tax retail discounts differ from UK VAT-inclusive sale prices?",
+            answer: "In the United States, sticker prices are pre-tax, so a 25% store discount lowers the taxable subtotal before state/local sales tax (e.g., 6%–10%) is added at checkout. In the United Kingdom, consumer retail tags already include 20% VAT, so a 25% markdown reduces the final out-the-door £ price directly by 25%."
+        },
+        {
+            question: "Why is a 30% discount plus an extra 20% coupon equal to 44% off instead of 50% off?",
+            answer: "Because retailers apply the second coupon to the already-discounted subtotal rather than the original sticker price. On a $100 item, 30% off leaves $70, and 20% off $70 removes $14, leaving a final price of $56 (an effective discount of 44%)."
+        },
+        {
+            question: "How do I reverse-calculate the original sticker price from a discounted sale price?",
+            answer: "Divide the discounted sale price by (1 - Discount Decimal). For example, an item on sale for £75 ($75) after a 25% discount originally cost 75 ÷ 0.75 = £100.00 ($100.00)."
+        }
+    ];
+
     const blogSchema = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -15,32 +42,33 @@ const DiscountShoppingGuide = () => {
       "@type": "WebPage",
       "@id": "https://calczoon.com/blog/discount-shopping-guide"
     },
-    "headline": "Stacked Discounts: How to Calculate Real Sale Savings | CalcZoon",
-    "description": "Master the mathematics of smart shopping: how to calculate true sales discounts, avoid the stacked coupon fallacy, account for sales tax, and evaluate promotional deals.",
-    "image": "https://calczoon.com/og-preview.png",
+    "headline": "Stacked Discounts: How to Calculate Real Sale Savings",
+    "description": "Master the mathematics of smart shopping in the US and UK: calculate true sales discounts, avoid the stacked coupon fallacy, and account for sales tax and VAT.",
+    "image": "https://calczoon.com/calczoon-logo-full.png",
     "author": {
       "@type": "Organization",
-      "name": "CalcZoon"
+      "name": "CalcZoon Editorial & Research Team"
     },
     "publisher": {
       "@type": "Organization",
       "name": "CalcZoon",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://calczoon.com/logo.png"
+        "url": "https://calczoon.com/calczoon-logo-full.png"
       }
     },
     "datePublished": "2023-10-31",
-    "dateModified": "2026-11-14"
+    "dateModified": "2026-12-17"
   };
 
   return (
         <>
             <Seo
-                title="Stacked Discounts: How to Calculate Real Sale Savings | CalcZoon"
-                description="Master the mathematics of smart shopping: how to calculate true sales discounts, avoid the stacked coupon fallacy, account for sales tax, and evaluate promotional deals."
+                title="Stacked Discounts: How to Calculate Real Sale Savings"
+                description="Master the mathematics of smart shopping in the US and UK: calculate true sales discounts, avoid the stacked coupon fallacy, and account for sales tax and VAT."
                 canonicalUrl="/blog/discount-shopping-guide"
-              schema={blogSchema}
+                schema={blogSchema}
+                faqSchema={faqItems}
             />
             <div className="max-w-4xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
                 <Link to="/blog" className="inline-flex items-center text-primary hover:text-primary/80 mb-8 transition-colors">
@@ -57,15 +85,15 @@ const DiscountShoppingGuide = () => {
                         <div className="flex flex-wrap items-center gap-6 text-slate-400 text-sm mb-8">
                             <div className="flex items-center">
                                 <User className="h-4 w-4 mr-2 text-primary" />
-                                <span>CalcZoon Editorial Team</span>
+                                <span>CalcZoon Editorial &amp; Research Team (Consumer Math Desk)</span>
                             </div>
                             <div className="flex items-center">
                                 <Calendar className="h-4 w-4 mr-2 text-primary" />
-                                <span>Updated Late 2026</span>
+                                <span>Updated December 2026</span>
                             </div>
                             <div className="flex items-center">
                                 <Clock className="h-4 w-4 mr-2 text-primary" />
-                                <span>7 min read</span>
+                                <span>9 min read</span>
                             </div>
                         </div>
 
@@ -73,6 +101,8 @@ const DiscountShoppingGuide = () => {
                             <img 
                                 src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=1200&q=80" 
                                 alt="Shopping bags and sale tags representing commercial retail discount math" 
+                                width="1200"
+                                height="630"
                                 className="w-full h-64 md:h-96 object-cover"
                             />
                         </div>
@@ -80,7 +110,7 @@ const DiscountShoppingGuide = () => {
 
                     <div className="prose prose-invert prose-lg max-w-none prose-headings:text-white prose-a:text-primary hover:prose-a:text-primary/80">
                         <p className="text-xl text-slate-300 leading-relaxed mb-8 border-l-4 border-primary pl-6">
-                            Retail promotional pricing is engineered to influence consumer perception. From &ldquo;Buy One, Get One 50% Off&rdquo; offers to stackable coupon codes during major sales events, marketing language frequently obscures the true percentage saved and the net cash required at the register.
+                            To calculate stacked retail discounts, multiply the original price by the complement of each discount sequentially: <strong>Sale Price = Price &times; (1 &minus; d₁) &times; (1 &minus; d₂)</strong>. Because the second coupon applies to the reduced subtotal, a 30% discount plus an extra 20% off equals a <strong>44% effective discount</strong>, never 50%.
                         </p>
 
                         <h2 className="text-2xl font-bold text-white mt-12 mb-6">1. The Fundamentals of Retail Discount Mathematics</h2>
@@ -351,41 +381,16 @@ const DiscountShoppingGuide = () => {
                         <h2 className="text-2xl font-bold text-white mt-12 mb-6">9. Frequently Asked Questions (FAQ)</h2>
                         
                         <div className="space-y-4 my-6">
-                            <div className="p-5 bg-slate-900/60 rounded-xl border border-slate-800">
-                                <h3 className="text-base font-bold text-white mb-2 flex items-center gap-2">
-                                    <HelpCircle className="h-5 w-5 text-primary" /> What is the difference between markup and profit margin?
-                                </h3>
-                                <p className="text-xs text-slate-300 leading-relaxed">
-                                    Markup is the percentage added to wholesale cost to determine selling price: <span className="font-mono text-slate-200">((Price &minus; Cost) &divide; Cost) &times; 100</span>. Profit margin is the percentage of the selling price that constitutes profit: <span className="font-mono text-slate-200">((Price &minus; Cost) &divide; Price) &times; 100</span>. A 50% markup on a $100 wholesale item produces a $150 price, yielding a 33.3% profit margin.
-                                </p>
-                            </div>
-
-                            <div className="p-5 bg-slate-900/60 rounded-xl border border-slate-800">
-                                <h3 className="text-base font-bold text-white mb-2 flex items-center gap-2">
-                                    <HelpCircle className="h-5 w-5 text-primary" /> Does the order of applying sequential discounts matter?
-                                </h3>
-                                <p className="text-xs text-slate-300 leading-relaxed">
-                                    Mathematically, no. Multiplication is commutative: <span className="font-mono text-slate-200">Price &times; (1 &minus; d₁) &times; (1 &minus; d₂) = Price &times; (1 &minus; d₂) &times; (1 &minus; d₁)</span>. Whether you take 30% first then 10%, or 10% first then 30%, the resulting pre-tax subtotal is identical ($100 &times; 0.70 &times; 0.90 = $63.00 vs $100 &times; 0.90 &times; 0.70 = $63.00). However, if one discount is a fixed-dollar coupon ($15 off) and another is a percentage (20% off), the order <em>does</em> matter significantly, and store policies dictate which applies first.
-                                </p>
-                            </div>
-
-                            <div className="p-5 bg-slate-900/60 rounded-xl border border-slate-800">
-                                <h3 className="text-base font-bold text-white mb-2 flex items-center gap-2">
-                                    <HelpCircle className="h-5 w-5 text-primary" /> If an item drops by 20% and then increases by 20%, is it back to the original price?
-                                </h3>
-                                <p className="text-xs text-slate-300 leading-relaxed">
-                                    No. If a $100 item drops by 20%, it costs $80. A subsequent 20% increase on $80 adds $16 ($80 &times; 0.20), bringing the price to $96, not $100. Percentage changes operate on the new base value, not the original starting point.
-                                </p>
-                            </div>
-
-                            <div className="p-5 bg-slate-900/60 rounded-xl border border-slate-800">
-                                <h3 className="text-base font-bold text-white mb-2 flex items-center gap-2">
-                                    <HelpCircle className="h-5 w-5 text-primary" /> How do cashback cards and loyalty rewards factor into total savings?
-                                </h3>
-                                <p className="text-xs text-slate-300 leading-relaxed">
-                                    Cashback credit cards (e.g. 2% to 5% cash back) and store rewards program points act as an additional delayed discount layer applied to the final post-tax transaction amount, effectively reducing your real out-of-pocket expenditure further.
-                                </p>
-                            </div>
+                            {faqItems.map((faq, idx) => (
+                                <div key={idx} className="p-5 bg-slate-900/60 rounded-xl border border-slate-800">
+                                    <h3 className="text-base font-bold text-white mb-2 flex items-center gap-2">
+                                        <HelpCircle className="h-5 w-5 text-primary shrink-0" /> {faq.question}
+                                    </h3>
+                                    <p className="text-xs text-slate-300 leading-relaxed">
+                                        {faq.answer}
+                                    </p>
+                                </div>
+                            ))}
                         </div>
 
                         <div className="p-6 bg-slate-900/80 rounded-xl border border-primary/30 my-8">
@@ -401,6 +406,12 @@ const DiscountShoppingGuide = () => {
                                     <Tag className="h-4 w-4" /> Open Discount Calculator
                                 </Link>
                                 <Link 
+                                    to="/math/percentage-calculator" 
+                                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-slate-800 text-slate-200 border border-slate-700 font-medium hover:bg-slate-700 transition-colors"
+                                >
+                                    Open Percentage Calculator
+                                </Link>
+                                <Link 
                                     to="/lifestyle-everyday-calculators" 
                                     className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-slate-800 text-slate-200 border border-slate-700 font-medium hover:bg-slate-700 transition-colors"
                                 >
@@ -410,16 +421,18 @@ const DiscountShoppingGuide = () => {
                         </div>
 
                         <div className="pt-6 border-t border-slate-800 text-xs text-slate-400 space-y-2">
-                            <h4 className="font-bold text-white uppercase tracking-wider">Statutory &amp; Academic References:</h4>
+                            <h3 className="font-bold text-white uppercase tracking-wider text-sm">Statutory &amp; Academic References:</h3>
                             <ul className="list-disc list-inside space-y-1">
                                 <li>Federal Trade Commission (US). <em>Guides Against Deceptive Pricing.</em> Title 16, Code of Federal Regulations, Part 233.</li>
-                                <li>European Parliament and Council. <em>Directive (EU) 2019/2161 on better enforcement and modernisation of Union consumer protection rules (Price Indication Directive amendments).</em> Official Journal of the European Union (2019).</li>
+                                <li>UK Chartered Trading Standards Institute (CTSI). <em>Guidance for Traders on Pricing Practices</em> &amp; Digital Markets, Competition and Consumers Act 2024.</li>
                                 <li>Monroe KB. <em>Pricing: Making Profitable Decisions.</em> McGraw-Hill/Irwin (3rd ed., 2002).</li>
                             </ul>
                         </div>
                     </div>
 
-                    <div className="mt-16 pt-8 border-t border-slate-800">
+                    <RelatedBlogs currentPath="/blog/discount-shopping-guide" category="lifestyle" />
+
+                    <div className="mt-12 pt-8 border-t border-slate-800">
                         <RelatedTools category="lifestyle" />
                     </div>
                 </article>

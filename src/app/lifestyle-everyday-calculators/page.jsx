@@ -2,7 +2,7 @@ import LifestyleCalculators from '@/pages/calculators/LifestyleCalculators';
 
 export const metadata = {
   title: 'Lifestyle & Everyday Calculators - CalcZoon',
-  description: 'A collection of free online calculators for various lifestyle and everyday needs, including age, GPA, fuel cost, sleep cycle, discounts, and more.',
+  description: 'Free online lifestyle and everyday calculators for chronological age, retail discounts, restaurant tips, date duration, unit conversions, and fuel costs.',
   alternates: {
     canonical: 'https://calczoon.com/lifestyle-everyday-calculators',
   },

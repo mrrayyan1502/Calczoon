@@ -17,7 +17,7 @@ const Community = () => {
         <meta property="og:description" content="Learn about Calczoon's commitment to the New York community through partnerships with local schools and non-profits." />
       </Helmet>
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 1, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
         className="max-w-4xl mx-auto py-12 px-4"

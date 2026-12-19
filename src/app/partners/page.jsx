@@ -1,9 +1,8 @@
 import Partners from '@/pages/Partners';
 
 export const metadata = {
-  title: 'Partners & Resources - CalcZoon',
-  description: 'How to contact CalcZoon about educational use, corrections, and technical integration inquiries.',
-  robots: { index: false, follow: true },
+  title: 'Academic Partners, Citations & Embed Resources | CalcZoon',
+  description: 'Explore CalcZoon academic citation standards, institutional partnerships, open educational resources, and verification methodology for educators and publishers.',
   alternates: {
     canonical: 'https://calczoon.com/partners',
   },

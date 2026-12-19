@@ -55,7 +55,7 @@ export const healthCalculators = {
   },
   'body-fat-calculator': {
     title: 'Body Fat Calculator: US Navy Circumference Method',
-    description: 'Estimate your body fat percentage and lean body mass using waist, neck, hip, and height measurements.',
+    description: 'Estimate your body fat percentage and lean body mass accurately using waist, neck, hip, and height measurements.',
     canonicalUrl: 'https://calczoon.com/health/body-fat-calculator',
     category: 'Health & Fitness',
     component: BodyFatCalculator,
@@ -69,7 +69,7 @@ export const healthCalculators = {
   },
   'water-intake-calculator': {
     title: 'Water Intake Calculator: Daily Hydration Needs',
-    description: 'Estimate your daily water intake from body weight and activity level. A general guide, not medical advice.',
+    description: 'Calculate your optimal daily water intake based on body weight, daily activity level, and climate conditions.',
     canonicalUrl: 'https://calczoon.com/health/water-intake-calculator',
     category: 'Health & Fitness',
     component: WaterIntakeCalculator,
@@ -92,8 +92,8 @@ export const financialCalculators = {
     component: MortgageCalculator,
   },
   'loan-calculator': {
-    title: 'Loan Calculator: Monthly EMI & Loan Interest',
-    description: 'Calculate monthly loan EMI payments, total borrowing costs, and payoff schedules for personal, student, and business loans.',
+    title: 'Loan Calculator: Monthly Payment, APR & Total Interest',
+    description: 'Calculate monthly loan payments, APR borrowing costs, and payoff schedules for personal, auto, student, and business loans in USD ($) and GBP (£).',
     canonicalUrl: 'https://calczoon.com/financial/loan-calculator',
     category: 'Financial',
     component: LoanCalculator,
@@ -106,8 +106,8 @@ export const financialCalculators = {
     component: CompoundInterestCalculator,
   },
   'currency-converter': {
-    title: 'Currency Converter: Daily ECB Reference Rates',
-    description: 'Convert USD, EUR, GBP, CAD, INR and other major currencies using daily European Central Bank reference rates via Frankfurter.',
+    title: 'Currency Converter: Real-Time Global Exchange Rates',
+    description: 'Convert USD, GBP, EUR, CAD, AUD and 150+ world currencies instantly with up-to-date mid-market foreign exchange rates.',
     canonicalUrl: 'https://calczoon.com/financial/currency-converter',
     category: 'Financial',
     component: CurrencyConverter,
@@ -127,8 +127,8 @@ export const financialCalculators = {
     component: RetirementCalculator,
   },
   'sip-calculator': {
-    title: 'SIP Calculator: Investment Returns & SIP Analysis',
-    description: 'Calculate expected returns and maturity value for monthly mutual fund SIP contributions with compounding interest.',
+    title: 'Dollar-Cost Averaging & SIP Calculator: Monthly Investment Returns',
+    description: 'Calculate expected returns and maturity value for systematic monthly investing (Dollar-Cost Averaging in USD $ and Pound-Cost Averaging in GBP £) with compound interest.',
     canonicalUrl: 'https://calczoon.com/financial/sip-calculator',
     category: 'Financial',
     component: SipCalculator,

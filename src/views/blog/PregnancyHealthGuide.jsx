@@ -8,6 +8,29 @@ import Seo from '@/components/Seo';
 import RelatedTools from '@/components/calculators/tdee/RelatedTools';
 
 const PregnancyHealthGuide = () => {
+    const faqItems = [
+        {
+            question: "How accurate is Naegele's Rule for estimating a due date?",
+            answer: "Naegele's Rule provides a reliable baseline estimate for women with regular 28-day menstrual cycles, placing delivery within two weeks of the 40-week mark for roughly 80% of births. However, only about 4% to 5% of babies arrive on their exact estimated due date, and a first-trimester ultrasound remains the clinical gold standard."
+        },
+        {
+            question: "What is the difference between gestational age and fetal (conception) age?",
+            answer: "Gestational age is measured from the first day of your last menstrual period (LMP) and spans 40 weeks (280 days). Fetal or conception age is measured from the actual date of ovulation and fertilization, which typically occurs around day 14, making fetal age roughly two weeks shorter than gestational age."
+        },
+        {
+            question: "How does cycle length affect my estimated due date?",
+            answer: "Standard due date formulas assume a 28-day cycle with ovulation on day 14. If your cycle is consistently longer (e.g., 35 days), ovulation occurs around day 21, so you should add 7 days to the standard calculation. If your cycle is shorter (e.g., 24 days), subtract 4 days."
+        },
+        {
+            question: "When does an ultrasound change an estimated due date?",
+            answer: "According to ACOG and NICE guidelines, if a first-trimester ultrasound (performed before 14 weeks) differs from the LMP-based due date by more than 5 to 7 days, clinicians typically adjust the official due date to match the ultrasound crown-rump length measurement."
+        },
+        {
+            question: "What are the three trimesters of pregnancy?",
+            answer: "The first trimester spans weeks 1 through 12, the second trimester covers weeks 13 through 26, and the third trimester runs from week 27 through week 40 (and beyond until delivery). Full term is clinically defined as 39 weeks 0 days through 40 weeks 6 days."
+        }
+    ];
+
     const blogSchema = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -16,8 +39,8 @@ const PregnancyHealthGuide = () => {
       "@id": "https://calczoon.com/blog/pregnancy-health-guide"
     },
     "headline": "Pregnancy Due Date & Trimester Milestones: Week-by-Week Guide | CalcZoon",
-    "description": "Understand Naegele",
-    "image": "https://calczoon.com/og-preview.png",
+    "description": "Understand Naegele's rule, cycle-length adjustments, gestational vs. conception age, trimester milestones, and clinical ultrasound dating standards.",
+    "image": "https://calczoon.com/calczoon-logo-full.png",
     "author": {
       "@type": "Organization",
       "name": "CalcZoon"
@@ -27,11 +50,11 @@ const PregnancyHealthGuide = () => {
       "name": "CalcZoon",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://calczoon.com/logo.png"
+        "url": "https://calczoon.com/calczoon-logo-full.png"
       }
     },
     "datePublished": "2023-10-31",
-    "dateModified": "2026-11-14"
+    "dateModified": "2026-12-17"
   };
 
   return (
@@ -40,7 +63,8 @@ const PregnancyHealthGuide = () => {
                 title="Pregnancy Due Date & Trimester Milestones: Week-by-Week Guide | CalcZoon"
                 description="Understand Naegele's rule, cycle-length adjustments, gestational vs. conception age, trimester milestones, and clinical ultrasound dating standards."
                 canonicalUrl="/blog/pregnancy-health-guide"
-              schema={blogSchema}
+                schema={blogSchema}
+                faqSchema={faqItems}
             />
             <div className="max-w-4xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
                 <Link to="/blog" className="inline-flex items-center text-primary hover:text-primary/80 mb-8 transition-colors">
@@ -73,6 +97,8 @@ const PregnancyHealthGuide = () => {
                             <img 
                                 src="https://images.unsplash.com/photo-1544126592-807ade215a0b?auto=format&fit=crop&w=1200&q=80" 
                                 alt="Maternal health, prenatal care, and gestational milestone tracking" 
+                                width={1200}
+                                height={630}
                                 className="w-full h-64 md:h-96 object-cover"
                             />
                         </div>
@@ -348,6 +374,18 @@ const PregnancyHealthGuide = () => {
                             <li><strong>Calcium (1,000 mg daily) &amp; Vitamin D (600 IU daily):</strong> Supports fetal skeletal ossification and preserves maternal bone density.</li>
                             <li><strong>Avoid High-Dose Vitamin A (Retinoids):</strong> Excess preformed vitamin A exceeding 10,000 IU/day is teratogenic and must be avoided; beta-carotene from vegetables is safe.</li>
                         </ul>
+
+                        <h2 className="text-2xl font-bold text-white mt-12 mb-6">Frequently Asked Questions</h2>
+                        <div className="space-y-4 my-6">
+                            {faqItems.map((item, idx) => (
+                                <div key={idx} className="p-5 bg-slate-900/60 rounded-xl border border-slate-800">
+                                    <h3 className="text-base font-bold text-white mb-2 flex items-center gap-2">
+                                        <HelpCircle className="h-5 w-5 text-primary shrink-0" /> {item.question}
+                                    </h3>
+                                    <p className="text-sm text-slate-300 leading-relaxed">{item.answer}</p>
+                                </div>
+                            ))}
+                        </div>
 
                         <div className="p-6 bg-slate-900/80 rounded-xl border border-primary/30 my-8">
                             <h3 className="text-lg font-bold text-white mb-2">Calculate Your Estimated Due Date &amp; Clinical Milestones</h3>

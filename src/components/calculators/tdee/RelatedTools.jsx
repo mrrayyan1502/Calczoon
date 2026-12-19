@@ -19,7 +19,7 @@ const toolsByCategory = {
       { name: 'Mortgage Calculator', path: '/financial/mortgage-calculator', icon: <Landmark className="w-6 h-6" /> },
       { name: 'Loan Calculator', path: '/financial/loan-calculator', icon: <DollarSign className="w-6 h-6" /> },
       { name: 'Compound Interest', path: '/financial/compound-interest-calculator', icon: <TrendingUp className="w-6 h-6" /> },
-      { name: 'SIP Calculator', path: '/financial/sip-calculator', icon: <TrendingUp className="w-6 h-6" /> },
+      { name: 'Monthly DCA / ISA', path: '/financial/sip-calculator', icon: <TrendingUp className="w-6 h-6" /> },
     ]
   },
   math: {
