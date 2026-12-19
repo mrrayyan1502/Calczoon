@@ -85,8 +85,8 @@ export const healthCalculators = {
 
 export const financialCalculators = {
   'mortgage-calculator': {
-    title: 'Mortgage Calculator: Monthly Principal & Interest',
-    description: 'Calculate your monthly mortgage payments, total interest, property taxes, home insurance, and complete amortization schedule.',
+    title: '15 & 30-Year Fixed Mortgage Calculator (US & UK)',
+    description: 'Calculate 15-year vs 30-year fixed mortgage payments, extra principal savings, total interest, and full amortization schedules in USD ($) or GBP (£).',
     canonicalUrl: 'https://calczoon.com/financial/mortgage-calculator',
     category: 'Financial',
     component: MortgageCalculator,
@@ -151,15 +151,15 @@ export const mathCalculators = {
     component: FractionCalculator,
   },
   'scientific-calculator': {
-    title: 'Scientific Calculator Online: Advanced Math & Trig',
-    description: 'Comprehensive web scientific calculator with sine, cosine, tangent, square roots, factorials, logarithms, and constants.',
+    title: 'Free Online Scientific Calculator — Sin, Cos, Log & History',
+    description: 'Use our free online scientific calculator for trigonometry (sin, cos, tan), logarithms, roots, fractions, and instant calculation history. No signup required.',
     canonicalUrl: 'https://calczoon.com/math/scientific-calculator',
     category: 'Math & Science',
     component: ScientificCalculator,
   },
   'triangle-calculator': {
-    title: 'Triangle Calculator: Solve Triangle Area & Sides',
-    description: 'Solve triangles using Heron’s formula, SSS, SAS, ASA, Pythagorean theorem, and right-triangle trigonometry with step-by-step proofs.',
+    title: 'Triangle Calculator — Area, Sides & Angles Step-by-Step',
+    description: 'Solve any triangle (SSS, SAS, ASA, AAS) using Heron’s formula and the Law of Cosines with instant area, perimeter, and angle proofs.',
     canonicalUrl: 'https://calczoon.com/math/triangle-calculator',
     category: 'Math & Science',
     component: TriangleCalculator,
@@ -189,8 +189,8 @@ export const lifestyleCalculators = {
     component: DiscountCalculator,
   },
   'tip-calculator': {
-    title: 'Tip Calculator: Restaurant & Dinner Bill Splitter',
-    description: 'Easily calculate tip amounts and split restaurant or service bills equally among friends with custom percentages.',
+    title: 'Tip & Catering Gratuity Calculator — Split Bills Fast',
+    description: 'Calculate restaurant, delivery, and catering tips (15%, 18%, 20%+) pre-tax or post-tax and split group bills fairly in seconds.',
     canonicalUrl: 'https://calczoon.com/lifestyle/tip-calculator',
     category: 'Lifestyle & Everyday',
     component: TipCalculator,
