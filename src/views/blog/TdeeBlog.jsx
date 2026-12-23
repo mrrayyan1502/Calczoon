@@ -98,7 +98,7 @@ const TdeeBlog = () => {
                 TDEE &amp; Energy Balance Guide: Mifflin-St Jeor, NEAT &amp; Clinical Deficit Math
               </h1>
               <div className="flex flex-wrap items-center justify-center gap-4 text-sm text-slate-300">
-                <span>By CalcZoon Editorial &amp; Research Team</span>
+                <span>By Muhammad Qureshi</span>
                 <span>&bull;</span>
                 <span>Updated November 2026</span>
                 <span>&bull;</span>

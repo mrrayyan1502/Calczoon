@@ -80,7 +80,7 @@ const financialFaqs = [
   {
     question: 'What is the mathematical difference between loan amortization and compound investment growth?',
     answer:
-      'Both use exponential time-value-of-money mathematics, but in opposite directions. Loan amortization applies a fixed periodic rate (r = APR / 12) to a declining principal balance, meaning early payments are heavily weighted toward interest while later payments accelerate principal reduction. Compound investment growth reinvests earned interest back into the principal base so each subsequent period earns interest on prior interest.',
+      'Both use exponential time-value-of-money mathematics, but in opposite directions. Fixed-rate loan repayment applies a fixed periodic rate (r = APR / 12) to a declining principal balance, meaning early payments are heavily weighted toward interest while later payments accelerate principal reduction. Compound investment growth reinvests earned interest back into the principal base so each subsequent period earns interest on prior interest.',
   },
   {
     question: 'How do I choose between the Compound Interest Calculator and the DCA & SIP Investment Calculator?',
@@ -122,7 +122,7 @@ const FinancialCalculators = () => {
     <>
       <Seo
         title="Free Online Financial Calculators: Loans, Mortgages & Investing | CalcZoon"
-        description="Access CalcZoon's 7 verified financial calculators for US/UK mortgages, APR loan payments, compound interest, monthly index investing, retirement planning, savings goals, and currency exchange."
+        description="Access CalcZoon's 7 financial calculators for US/UK mortgages, APR loan payments, compound interest, monthly investing, retirement planning, savings goals, and daily ECB currency exchange."
         canonicalUrl="/financial-calculators"
         schema={faqSchema}
       />
@@ -143,7 +143,7 @@ const FinancialCalculators = () => {
           {/* 40-60 Word Direct Answer Block */}
           <div className="bg-slate-900/70 border-l-4 border-emerald-400 p-5 rounded-r-2xl text-left shadow-lg">
             <p className="text-sm md:text-base text-slate-200 leading-relaxed">
-              <strong>Direct Summary:</strong> CalcZoon&apos;s <strong>Financial Calculators Hub</strong> features 7 precision tools for US and UK debt amortization, wealth compounding, 401(k)/ISA retirement forecasting, and foreign exchange conversion. Each calculator implements standard actuarial banking equations—such as reducing-balance amortization <code className="text-emerald-300">M = P[r(1+r)^n]/[(1+r)^n&minus;1]</code> and periodic compound growth—executing 100% locally in your browser.
+              <strong>Direct Summary:</strong> CalcZoon&apos;s <strong>Financial Calculators Hub</strong> features 7 tools for US and UK loan payments, wealth compounding, 401(k)/ISA retirement forecasting, and daily ECB currency conversion. Each calculator implements standard banking equations—such as reducing-balance payment <code className="text-emerald-300">M = P[r(1+r)^n]/[(1+r)^n&minus;1]</code> and periodic compound growth—running directly in your browser.
             </p>
           </div>
         </motion.div>
@@ -224,7 +224,7 @@ const FinancialCalculators = () => {
               <thead>
                 <tr className="border-b border-slate-700 bg-slate-800/70 text-white">
                   <th className="p-3.5 font-bold">Calculator</th>
-                  <th className="p-3.5 font-bold">Core Actuarial Formula</th>
+                  <th className="p-3.5 font-bold">Core Formula</th>
                   <th className="p-3.5 font-bold">Key Inputs</th>
                   <th className="p-3.5 font-bold">Primary Output &amp; Decision Use</th>
                 </tr>
@@ -234,8 +234,8 @@ const FinancialCalculators = () => {
                   <td className="p-3.5 font-semibold text-emerald-400">
                     <Link to="/financial/mortgage-calculator" className="hover:underline">Mortgage Calculator</Link>
                   </td>
-                  <td className="p-3.5 font-mono text-xs">M = P[r(1+r)^n]/[(1+r)^n&minus;1] + Tax/Ins</td>
-                  <td className="p-3.5">Home price, down payment, APR, term (15/25/30 yr), PITI</td>
+                  <td className="p-3.5 font-mono text-xs">M = P[r(1+r)^n]/[(1+r)^n&minus;1]</td>
+                  <td className="p-3.5">Home price, down payment, APR, term (15/25/30 yr)</td>
                   <td className="p-3.5">Monthly P&amp;I payment &amp; total interest summary</td>
                 </tr>
                 <tr className="hover:bg-slate-800/30">
@@ -370,11 +370,11 @@ const FinancialCalculators = () => {
           <div className="flex items-center gap-3 mb-4">
             <BookOpen className="w-6 h-6 text-emerald-400" />
             <h2 className="text-2xl md:text-3xl font-bold text-white">
-              In-Depth Financial Planning &amp; Amortization Guides
+              In-Depth Financial Planning Guides
             </h2>
           </div>
           <p className="text-slate-300 text-sm md:text-base mb-6">
-            Explore our complete library of published US and UK financial tutorials, worked amortization proofs, tax breakdowns, and wealth-building case studies:
+            Explore our US and UK financial guides, worked payment examples, tax breakdowns, and savings comparisons:
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
             {financialGuides.map((guide) => (

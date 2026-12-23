@@ -111,7 +111,7 @@ const MacroCalculator = () => {
             <strong>Direct Answer &amp; Formula Summary:</strong> A Macro Calculator partitions your daily calorie target into exact gram allocations using Atwater physiological energy densities: <code>Protein (g) = (Calories × P%) ÷ 4</code>, <code>Carbohydrates (g) = (Calories × C%) ÷ 4</code>, and <code>Dietary Fats (g) = (Calories × F%) ÷ 9</code>, helping US and UK athletes preserve lean muscle mass during fat loss or hypertrophy.
           </p>
           <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800 text-xs text-slate-400">
-            <span className="text-emerald-400 font-semibold">✓ Verified by CalcZoon Mathematical &amp; Clinical Research Team</span>
+            <span className="text-emerald-400 font-semibold">Published Reference Formula (4 / 4 / 9 kcal/g)</span>
             <p className="text-xs text-amber-300/90 bg-amber-500/10 border border-amber-500/20 rounded-lg p-3 mb-3"><strong>Not medical advice:</strong> Macronutrient targets are educational estimates only and do not replace medical or dietetic advice. Sources: Mifflin-St Jeor (1990); Institute of Medicine (IOM) Dietary Reference Intakes (2005) AMDR.</p>
           <div className="flex flex-wrap gap-3">
               <Link to="/scientific-references" className="text-sky-400 hover:underline font-medium">Formula Standards &amp; Citations &rarr;</Link>

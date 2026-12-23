@@ -62,7 +62,7 @@ const Disclaimer = () => {
                     <Link to="/financial/retirement-calculator" className="text-emerald-400 hover:underline">Retirement</Link>,{' '}
                     <Link to="/financial/currency-converter" className="text-emerald-400 hover:underline">Currency</Link>, and{' '}
                     <Link to="/financial/sip-calculator" className="text-emerald-400 hover:underline">DCA &amp; SIP</Link>{' '}
-                    tools) apply standard actuarial equations to compute hypothetical projections from the numbers you supply.
+                    tools) apply standard mathematical equations to compute hypothetical projections from the numbers you supply.
                   </p>
                   <p>
                     These deterministic projections cannot account for individual credit scores, lender origination fees, Private Mortgage Insurance (PMI), UK Stamp Duty or US property tax assessments, changing Federal Reserve or Bank of England base rates, or equity market volatility. Similarly, tax and retirement discussions involving US 401(k)/Roth IRA or UK ISA/SIPP accounts are educational overviews rather than individualized tax counsel.
@@ -111,7 +111,7 @@ const Disclaimer = () => {
                   <h2 className="text-xl font-bold text-white">3. Mathematical, Conversion &amp; Third-Party Data Notice</h2>
                 </div>
                 <p className="text-sm text-slate-300 leading-relaxed">
-                  While our engineering team benchmarks every algorithm against NIST SP 811 constants and documented mathematical proofs (detailed on our{' '}
+                  While CalcZoon aims to match NIST SP 811 constants and documented mathematical formulas (detailed on our{' '}
                   <Link to="/scientific-references" className="text-sky-400 hover:underline">Scientific References</Link>{' '}
                   page), math, date, fuel cost, and unit conversion tools are provided &quot;as-is.&quot; Reference foreign exchange rates displayed in the Currency Converter reflect third-party daily ECB feeds and differ from retail bank or wire transfer quotes. Always independently verify critical engineering, legal, or commercial figures.
                 </p>
@@ -126,7 +126,7 @@ const Disclaimer = () => {
                   <h2 className="text-xl font-bold text-white">4. No Fiduciary, Medical, or Client Relationship</h2>
                 </div>
                 <p className="text-sm text-slate-300 leading-relaxed">
-                  Using CalcZoon calculators, reading our educational guides, or contacting our team via email does not establish an adviser-client, doctor-patient, or fiduciary relationship between you and CalcZoon. Outbound links to external institutions are provided strictly for citation and verification convenience.
+                  Using CalcZoon calculators, reading our educational guides, or contacting CalcZoon via email does not establish an adviser-client, doctor-patient, or fiduciary relationship between you and CalcZoon or Muhammad Qureshi. Outbound links to external institutions are provided strictly for reference convenience.
                 </p>
               </div>
 

@@ -25,12 +25,12 @@ const LoanBlog = () => {
       answer: "Making one extra monthly payment per year (or dividing 1/12th of your monthly installment and adding it to every payment as extra principal) typically shortens a 60-month loan by 5 to 6 months and cuts cumulative interest charges by 8% to 11%. On 10-year student or home-improvement loans, early curtailments eliminate 15% to 22% of total interest."
     },
     {
-      question: "What is the difference between daily simple interest and monthly actuarial amortization?",
-      answer: "Monthly actuarial loans charge exactly 1/12th of the annual interest rate regardless of calendar days in the month. Daily simple interest loans—widely used in US auto financing and UK personal installment loans—accrue interest daily via (Principal × Annual Rate ÷ 365) × Days Elapsed, meaning paying several days before your due date reduces total interest paid."
+      question: "What is the difference between daily simple interest and monthly fixed-rate amortization?",
+      answer: "Monthly fixed-rate loans charge exactly 1/12th of the annual interest rate regardless of calendar days in the month. Daily simple interest loans—widely used in US auto financing and UK personal installment loans—accrue interest daily via (Principal × Annual Rate ÷ 365) × Days Elapsed, meaning paying several days before your due date reduces total interest paid."
     },
     {
       question: "Are there early repayment penalties on US and UK personal installment loans?",
-      answer: "In the United States, federal student loans, credit union loans, and most prime online personal lenders charge zero prepayment penalties. In the United Kingdom, borrowers have a statutory right to early settlement under Section 94 of the Consumer Credit Act 1974, though lenders may apply up to 28 to 58 days of actuarial interest adjustment upon full payoff."
+      answer: "In the United States, federal student loans, credit union loans, and most prime online personal lenders charge zero prepayment penalties. In the United Kingdom, borrowers have a statutory right to early settlement under Section 94 of the Consumer Credit Act 1974, though lenders may apply up to 28 to 58 days of interest adjustment upon full payoff."
     },
     {
       question: "Should I refinance my installment loan or make extra principal payments on my current contract?",
@@ -88,7 +88,7 @@ const LoanBlog = () => {
             <div className="flex flex-wrap items-center gap-6 text-slate-400 text-sm mb-8">
               <div className="flex items-center">
                 <User className="h-4 w-4 mr-2 text-primary" />
-                <span>CalcZoon Editorial &amp; Research Team</span>
+                <span>By Muhammad Qureshi</span>
               </div>
               <div className="flex items-center">
                 <Calendar className="h-4 w-4 mr-2 text-primary" />
@@ -113,7 +113,7 @@ const LoanBlog = () => {
 
           <div className="prose prose-invert prose-lg max-w-none prose-headings:text-white prose-a:text-primary hover:prose-a:text-primary/80">
             <p className="text-xl text-slate-300 leading-relaxed mb-8 border-l-4 border-primary pl-6">
-              Loan amortization extinguishes installment debt through fixed monthly payments using the actuarial equation M = P &times; [r(1 + r)<sup>n</sup>] &divide; [(1 + r)<sup>n</sup> &minus; 1]. Because interest accrues directly on the unpaid principal balance each billing cycle, applying extra principal payments early in the term eliminates front-loaded interest charges and compresses total repayment duration.
+              Loan amortization extinguishes installment debt through fixed monthly payments using the standard annuity equation M = P &times; [r(1 + r)<sup>n</sup>] &divide; [(1 + r)<sup>n</sup> &minus; 1]. Because interest accrues directly on the unpaid principal balance each billing cycle, applying extra principal payments early in the term eliminates front-loaded interest charges and compresses total repayment duration.
             </p>
 
             <p className="text-slate-300 leading-relaxed mb-6">
@@ -121,7 +121,7 @@ const LoanBlog = () => {
             </p>
 
             <h2 className="text-2xl md:text-3xl font-bold text-white mt-12 mb-6">
-              1. The Actuarial Mathematics of Fixed-Rate Loan Amortization
+              1. The Mathematics of Fixed-Rate Loan Amortization
             </h2>
             <p className="text-slate-300 leading-relaxed mb-4">
               Closed-end consumer installment loans—including US auto loans, federal and private student loans, and UK regulated personal bank loans—operate as level-payment amortizing annuities. While your contractual monthly installment remains constant from Month 1 through final payoff, the internal proportion allocated to interest expense versus debt reduction shifts every single month.

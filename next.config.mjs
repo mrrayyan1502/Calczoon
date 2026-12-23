@@ -24,6 +24,7 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      { source: '/partners', destination: '/about', permanent: true },
       // 25 Active Calculators -> Permanent 301 Redirect from Root to Category Canonical
       { source: '/bmi-calculator', destination: '/health/bmi-calculator', permanent: true },
       { source: '/tdee-calculator', destination: '/health/tdee-calculator', permanent: true },

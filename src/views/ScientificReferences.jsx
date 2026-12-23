@@ -265,7 +265,7 @@ const ScientificReferences = () => {
                           rel="noopener noreferrer"
                           className="text-sm text-sky-400 hover:text-sky-300 hover:underline inline-flex items-center gap-1"
                         >
-                          View Verified Reference &rarr;
+                          View Source Reference &rarr;
                         </a>
                       </div>
                     ))}

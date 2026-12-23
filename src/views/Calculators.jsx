@@ -12,27 +12,27 @@ const directoryFaqs = [
   {
     question: 'How do I choose the right calculator for my financial or health decision?',
     answer:
-      'Start by identifying whether your goal involves fixed debt repayment, compound asset growth, metabolic energy balance, or everyday unit conversions. Use our Tool Selection Matrix below to match your exact question—such as comparing a US 30-year fixed mortgage or UK overpayment allowance, or estimating daily macronutrient targets—to the verified calculator and its primary mathematical equation.',
+      'Start by identifying whether your goal involves fixed debt repayment, compound asset growth, metabolic energy balance, or everyday unit conversions. Use our Tool Selection Matrix below to match your exact question—such as estimating a US 30-year fixed mortgage payment or daily macronutrient targets—to the right calculator and its primary mathematical equation.',
   },
   {
     question: 'Are all 25 calculators on CalcZoon completely free and private?',
     answer:
-      'Yes. Every calculator in the CalcZoon directory is 100% free to use with no paywalls, registration forms, or email gates. All mathematical operations execute locally inside your web browser using client-side JavaScript, meaning your personal financial figures and health measurements are never transmitted to or stored on external servers.',
+      'Yes. Every calculator in the CalcZoon directory is 100% free to use with no paywalls, registration forms, or email gates. Mathematical calculations run directly inside your web browser (only the Currency Converter fetches daily ECB reference rates via /api/currency), and recent history is saved only in your browser localStorage.',
   },
   {
-    question: 'What mathematical and clinical standards back CalcZoon calculators?',
+    question: 'What mathematical and health standards back CalcZoon calculators?',
     answer:
-      'Our financial calculators implement standard actuarial reducing-balance amortization and compound interest formulas used by US and UK banking institutions. Our health calculators use published clinical equations, including the Mifflin-St Jeor BMR equation (1990), the U.S. Navy circumference body fat method (Hodgdon & Beckett, 1984), WHO BMI cutoffs, Ainsworth Compendium MET values, and ACOG/NHS pregnancy dating guidelines.',
+      'Our financial calculators implement standard reducing-balance payment and compound interest formulas. Our health calculators use published equations, including the Mifflin-St Jeor BMR equation (1990), the U.S. Navy circumference body fat method (Hodgdon & Beckett, 1984), WHO BMI cutoffs, Ainsworth Compendium MET values, and ACOG/NHS pregnancy dating guidelines.',
   },
   {
     question: 'Can I view the exact formula and worked examples on every calculator page?',
     answer:
-      'Yes. Unlike black-box calculator tools that only output a number, every CalcZoon calculator includes a transparent formula breakdown, variable legend, step-by-step worked numerical examples, static benchmark reference tables, and links to companion long-form editorial guides.',
+      'Yes. Every CalcZoon calculator includes a formula breakdown, variable legend, step-by-step worked numerical examples, static benchmark reference tables, and links to companion guides.',
   },
   {
     question: 'How does CalcZoon handle USD ($), GBP (£), and Metric versus Imperial units?',
     answer:
-      'Our health and lifestyle calculators support instant toggling between Metric (kilograms, centimeters, liters, kilometers) and US Customary / UK Imperial units (pounds, feet/inches, fluid ounces, miles). Financial tools work seamlessly across US Dollars ($), British Pounds (£), and Euros (€) because amortization, 401(k)/Roth IRA, UK ISA/SIPP, and compound growth equations are scale-invariant across decimal currencies.',
+      'Our health and lifestyle calculators support instant toggling between Metric (kilograms, centimeters, liters, kilometers) and US Customary / UK Imperial units (pounds, feet/inches, fluid ounces, miles). Financial tools work seamlessly across US Dollars ($), British Pounds (£), and Euros (€) because loan payment and compound growth equations are scale-invariant across decimal currencies.',
   },
 ];
 
@@ -76,14 +76,14 @@ const Calculators = () => {
           {/* 40-60 Word Direct Answer Block */}
           <div className="bg-slate-900/70 border-l-4 border-emerald-400 p-5 rounded-r-2xl text-left shadow-lg">
             <p className="text-sm md:text-base text-slate-200 leading-relaxed">
-              <strong>Direct Summary:</strong> CalcZoon provides <strong>25 free, verified online calculators</strong> organized into four core domains: <strong>Financial Planning (7 tools)</strong>, <strong>Health &amp; Fitness (7 tools)</strong>, <strong>Math &amp; Science (5 tools)</strong>, and <strong>Lifestyle &amp; Everyday Utilities (6 tools)</strong>. Every tool executes 100% client-side in your browser and includes documented formulas, worked examples, and benchmark tables.
+              <strong>Direct Summary:</strong> CalcZoon provides <strong>25 free online calculators</strong> organized into four core domains: <strong>Financial Planning (7 tools)</strong>, <strong>Health &amp; Fitness (7 tools)</strong>, <strong>Math &amp; Science (5 tools)</strong>, and <strong>Lifestyle &amp; Everyday Utilities (6 tools)</strong>. Calculations run in your browser (Currency Converter fetches daily ECB rates via <code>/api/currency</code>) and include documented formulas, worked examples, and benchmark tables.
             </p>
           </div>
         
       <section aria-label="CalcZoon Methodology and Directory Overview" className="mt-12 p-8 bg-slate-900/60 border border-slate-700/80 rounded-2xl space-y-5 text-slate-300 leading-relaxed max-w-5xl mx-auto">
         <h2 className="text-2xl font-bold text-white">Why Choose CalcZoon for Financial, Health, Math &amp; Everyday Calculations?</h2>
         <p>
-          CalcZoon was built to solve a frustrating problem across the modern web: most online calculators are either buried under intrusive pop-ups, rely on outdated or opaque formulas, or track your personal financial and health inputs on remote servers. Every tool in our 25-calculator directory runs 100% client-side in your browser, meaning your salary, mortgage balance, body measurements, and tax figures never leave your device. Whether you are a homeowner in Austin, Texas comparing 30-year fixed mortgage amortization in USD ($), or an investor in London evaluating a Stocks &amp; Shares ISA or Pound-Cost Averaging strategy in GBP (£), CalcZoon delivers instant, transparent, and mathematically verified results.
+          CalcZoon was built to provide straightforward online calculators without registration walls or opaque math. Calculations run directly in your browser (only the Currency Converter fetches daily ECB reference rates via <code>/api/currency</code>), and recent calculation history is stored only in your browser&apos;s <code>localStorage</code>. Whether you are a homeowner comparing 30-year fixed mortgage payments in USD ($), or an investor in the UK evaluating an ISA or Pound-Cost Averaging example in GBP (£), CalcZoon shows the formula behind each result.
         </p>
         <h3 className="text-xl font-semibold text-white">Four Core Pillars Built for UK &amp; USA (Tier-1) Accuracy</h3>
         <p>

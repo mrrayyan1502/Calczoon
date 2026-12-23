@@ -28,8 +28,8 @@ import AboutSection from '@/components/AboutSection';
 import AccuracyStandardsSection from '@/components/AccuracyStandardsSection';
 
 const searchableCalculators = [
-  { name: 'Mortgage Calculator', category: 'Financial', path: '/financial/mortgage-calculator', description: 'Estimate monthly home payments, principal, interest, and taxes.', keywords: 'mortgage home loan payment property amortization' },
-  { name: 'Loan EMI Calculator', category: 'Financial', path: '/financial/loan-calculator', description: 'Calculate monthly loan EMI payments and total borrowing costs.', keywords: 'loan emi personal car auto borrowing schedule interest' },
+  { name: 'Mortgage Calculator', category: 'Financial', path: '/financial/mortgage-calculator', description: 'Estimate monthly home payments, principal, and total interest.', keywords: 'mortgage home loan payment property interest' },
+  { name: 'Loan EMI Calculator', category: 'Financial', path: '/financial/loan-calculator', description: 'Calculate monthly loan EMI payments and total borrowing costs.', keywords: 'loan emi personal car auto borrowing interest' },
   { name: 'Compound Interest Calculator', category: 'Financial', path: '/financial/compound-interest-calculator', description: 'Project long-term compound growth on savings and investments.', keywords: 'compound interest savings wealth investment growth multiplier' },
   { name: 'Currency Converter', category: 'Financial', path: '/financial/currency-converter', description: 'Daily ECB reference exchange rates for USD, GBP, EUR, CAD, AUD, and major currencies.', keywords: 'currency forex exchange rate usd gbp eur cad aud money' },
   { name: 'Savings Goal Calculator', category: 'Financial', path: '/financial/savings-calculator', description: 'Plan monthly contributions needed to reach your savings target.', keywords: 'savings goal emergency fund target nest egg deposit' },
@@ -115,7 +115,7 @@ const tools = [
   {
     icon: <DollarSign className="w-8 h-8 text-green-400" />,
     name: 'Loan Calculator',
-    description: 'Estimate monthly payments, interest rates, and total amortization details.',
+    description: 'Estimate monthly payments, interest rates, and total borrowing costs.',
     path: '/financial/loan-calculator',
     category: "Financial"
   },
