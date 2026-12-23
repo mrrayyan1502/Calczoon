@@ -115,7 +115,7 @@ const tools = [
   {
     icon: <DollarSign className="w-8 h-8 text-green-400" />,
     name: 'Loan Calculator',
-    description: 'Estimate monthly payments, interest rates, and total borrowing costs.',
+    description: 'Estimate monthly payments, interest rates, and total interest.',
     path: '/financial/loan-calculator',
     category: "Financial"
   },

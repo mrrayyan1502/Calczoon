@@ -505,7 +505,7 @@ const SavingsCalculator = () => {
                 Systematic Investment Plan (SIP) →
               </Link>
               <Link to="/financial/loan-calculator" className="text-xs bg-slate-900 hover:bg-slate-800 text-emerald-400 px-3 py-1.5 rounded border border-slate-700 transition">
-                Calculate Loan Amortization →
+                Loan Payment Calculator →
               </Link>
             </div>
           </div>

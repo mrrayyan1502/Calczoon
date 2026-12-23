@@ -336,7 +336,7 @@ const DiscountCalculator = () => {
               A <strong>discount calculator</strong> is a specialized commercial computation utility designed to calculate precise markdown amounts, determine net register sales prices, compute effective compound savings across multiple stacked promotional vouchers, and incorporate statutory sales taxes. In modern retail merchandising, price discounts represent the primary mechanism for inventory turnover, clearance liquidation, and consumer promotional campaigns.
             </p>
             <p>
-              Consumers frequently encounter intricate pricing strategies—including seasonal markdown percentages, VIP club rewards, flash coupons, and clearance blowouts. However, psychological pricing structures can be deceptive: multiple stacked discounts do not add together arithmetically, and sales taxes vary significantly based on whether promotions are merchant-funded or manufacturer-reimbursed. Using a verified computational engine ensures total clarity before tendering payment at the cash register.
+              Consumers frequently encounter intricate pricing strategies—including seasonal markdown percentages, VIP club rewards, flash coupons, and clearance blowouts. However, psychological pricing structures can be deceptive: multiple stacked discounts do not add together arithmetically, and sales taxes vary significantly based on whether promotions are merchant-funded or manufacturer-reimbursed. Checking the sequential math ahead of time helps you confirm the final register total before you pay.
             </p>
           </div>
 
