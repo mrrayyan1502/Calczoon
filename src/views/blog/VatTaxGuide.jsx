@@ -47,7 +47,7 @@ const VatTaxGuide = () => {
     "image": "https://calczoon.com/calczoon-logo-full.png",
     "author": {
       "@type": "Organization",
-      "name": "CalcZoon Editorial & Research Team"
+      "name": "Muhammad Qureshi"
     },
     "publisher": {
       "@type": "Organization",
@@ -360,7 +360,12 @@ const VatTaxGuide = () => {
                         </div>
                     </div>
 
-                    <RelatedBlogs currentPath="/blog/vat-tax-guide" category="financial" />
+                    
+          <section aria-label="Official Reference Sources" className="mt-8 pt-6 border-t border-slate-800 text-xs text-slate-400">
+            <p><strong className="text-slate-200">Official Reference Sources:</strong> <a href="https://www.gov.uk/vat-rates" target="_blank" rel="noopener noreferrer" className="text-sky-400 hover:underline">GOV.UK: VAT Rates</a> &bull; <a href="https://www.census.gov/programs-surveys/stc.html" target="_blank" rel="noopener noreferrer" className="text-sky-400 hover:underline">US Census: State & Local Sales Taxes</a></p>
+          </section>
+
+          <RelatedBlogs currentPath="/blog/vat-tax-guide" category="financial" />
 
                     <div className="mt-12 pt-8 border-t border-slate-800">
                         <RelatedTools category="financial" />

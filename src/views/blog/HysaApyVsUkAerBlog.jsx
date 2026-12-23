@@ -18,7 +18,7 @@ const BlogPost = () => {
     },
     {
       question: "Are US HYSAs and UK savings accounts safe?",
-      answer: "Yes, provided they are insured. US banks offer FDIC insurance up to $250,000 per depositor, while UK banks offer FSCS protection up to £85,000 per person."
+      answer: "Yes, provided they are insured. US banks offer FDIC insurance up to $250,000 per depositor, while UK banks offer FSCS protection up to £120,000 per person."
     },
     {
       question: "Do I pay tax on savings interest in the US and UK?",
@@ -81,7 +81,7 @@ const BlogPost = () => {
           <div className="bg-slate-800/60 border border-slate-700 rounded-xl p-6 mb-8">
             <h2 className="text-xl font-bold text-white mb-2">Quick Answer</h2>
             <p className="text-slate-200 leading-relaxed">
-              US Annual Percentage Yield (APY) and UK Annual Equivalent Rate (AER) are identical concepts: both show the true annual return on your savings including compound interest. Both markets protect your cash—up to $250,000 via FDIC in the US and £85,000 via FSCS in the UK—making high-yield accounts ideal for emergency funds.
+              US Annual Percentage Yield (APY) and UK Annual Equivalent Rate (AER) are identical concepts: both show the true annual return on your savings including compound interest. Both markets protect your cash—up to $250,000 via FDIC in the US and £120,000 via FSCS in the UK—making high-yield accounts ideal for emergency funds.
             </p>
           </div>
 
@@ -126,7 +126,7 @@ const BlogPost = () => {
                   <tr className="bg-slate-800/40">
                     <td className="p-3 border border-slate-700 font-semibold text-white">Deposit Protection</td>
                     <td className="p-3 border border-slate-700">FDIC ($250,000 per depositor)</td>
-                    <td className="p-3 border border-slate-700">FSCS (£85,000 per person)</td>
+                    <td className="p-3 border border-slate-700">FSCS (£120,000 per eligible person)</td>
                   </tr>
                   <tr>
                     <td className="p-3 border border-slate-700 font-semibold text-white">Tax Treatment</td>
@@ -141,7 +141,7 @@ const BlogPost = () => {
                   <tr>
                     <td className="p-3 border border-slate-700 font-semibold text-white">Annual Contribution Cap</td>
                     <td className="p-3 border border-slate-700">Unlimited (HYSA)</td>
-                    <td className="p-3 border border-slate-700">£20,000/yr (Cash ISA); Unlimited (Easy Access)</td>
+                    <td className="p-3 border border-slate-700">£20,000 in 2026–27 (£12,000 under-65s / £20,000 age 65+ from 6 Apr 2027; £20,000 overall ISA)</td>
                   </tr>
                   <tr className="bg-slate-800/40">
                     <td className="p-3 border border-slate-700 font-semibold text-white">Withdrawal Flexibility</td>
@@ -172,6 +172,11 @@ const BlogPost = () => {
           </div>
 
           <Faq items={faqItems} />
+          
+          <section aria-label="Official Reference Sources" className="mt-8 pt-6 border-t border-slate-800 text-xs text-slate-400">
+            <p><strong className="text-slate-200">Official Reference Sources:</strong> <a href="https://www.fdic.gov/resources/deposit-insurance/" target="_blank" rel="noopener noreferrer" className="text-sky-400 hover:underline">FDIC: Deposit Insurance Coverage</a> &bull; <a href="https://www.fscs.org.uk/what-we-cover/banks-building-societies/" target="_blank" rel="noopener noreferrer" className="text-sky-400 hover:underline">UK FSCS: Banks & Building Societies Protection</a> &bull; <a href="https://www.gov.uk/government/publications/reduction-in-the-cash-individual-savings-account-isa-limit/cash-individual-savings-account-isa-limit-reduction" target="_blank" rel="noopener noreferrer" className="text-sky-400 hover:underline">GOV.UK: Cash ISA Limit Reduction (Apr 2027)</a></p>
+          </section>
+
           <RelatedBlogs currentSlug={canonicalUrl} />
         </article>
       </div>

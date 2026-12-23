@@ -9,7 +9,7 @@ import RelatedBlogs from '@/components/blog/RelatedBlogs';
 const FinancialBlog = () => {
   const pageTitle = "Essential Financial Calculators for Long-Term Planning: Amortization & Wealth Math";
   const pageDescription = "Master the 7 core financial calculators for US and UK long-term wealth planning: mortgage amortization, personal loans, compound interest, savings, DCA/PCA index investing, retirement, and FX.";
-  const canonicalUrl = "/blog/top-financial-calculators-for-financial-planning";
+  const canonicalUrl = "/financial-calculators";
 
   const faqItems = [
     {
@@ -50,7 +50,7 @@ const FinancialBlog = () => {
     "image": "https://calczoon.com/calczoon-logo-full.png",
     "author": {
       "@type": "Organization",
-      "name": "CalcZoon Editorial & Research Team"
+      "name": "Muhammad Qureshi"
     },
     "publisher": {
       "@type": "Organization",
@@ -213,7 +213,7 @@ const FinancialBlog = () => {
               Residential Mortgage Amortization (<Link to="/financial/mortgage-calculator" className="text-primary hover:underline">Mortgage Calculator</Link>)
             </h3>
             <p className="text-slate-300 leading-relaxed mb-4">
-              For homebuyers in the US evaluating 15-year versus 30-year fixed conforming mortgages—or UK homeowners structuring 25-year repayment mortgages across 2-year and 5-year fixed-rate tranches—the <Link to="/financial/mortgage-calculator" className="text-primary hover:underline font-semibold">Mortgage Calculator</Link> separates principal reduction from interest and escrow overhead. Because first-decade mortgage payments are heavily front-loaded with interest, testing recurring monthly principal overpayments (even $150 to $300 or £150 to £250 per month) demonstrates how rapidly you can eliminate years of payments and drop into lower Loan-to-Value (LTV) brackets. Explore the full strategy in our <Link to="/blog/mortgage-payoff-guide" className="text-primary hover:underline">Mortgage Payoff Guide</Link>.
+              For homebuyers in the US evaluating 15-year versus 30-year fixed conforming mortgages—or UK homeowners structuring 25-year repayment mortgages across 2-year and 5-year fixed-rate tranches—the <Link to="/financial/mortgage-calculator" className="text-primary hover:underline font-semibold">Mortgage Calculator</Link> separates principal reduction from interest and escrow overhead. Because first-decade mortgage payments are heavily front-loaded with interest, testing recurring monthly principal overpayments (even $150 to $300 or £150 to £250 per month) demonstrates how rapidly you can eliminate years of payments and drop into lower Loan-to-Value (LTV) brackets. Explore the full strategy in our <Link to="/blog/extra-mortgage-payment-interest-savings" className="text-primary hover:underline">Mortgage Payoff Guide</Link>.
             </p>
 
             <h3 className="text-xl font-bold text-white mt-8 mb-3">
@@ -240,14 +240,14 @@ const FinancialBlog = () => {
               Effective APY / AER = (1 + r<sub>nominal</sub> &divide; m)<sup>m</sup> &minus; 1
             </div>
             <p className="text-slate-300 leading-relaxed mb-6">
-              Review complete derivations and doubling-time rules in our <Link to="/blog/compound-interest-guide" className="text-primary hover:underline">Compound Interest Guide</Link>.
+              Review complete derivations and doubling-time rules in our <Link to="/financial/compound-interest-calculator" className="text-primary hover:underline">Compound Interest Guide</Link>.
             </p>
 
             <h3 className="text-xl font-bold text-white mt-8 mb-3">
               Liquid Goal Reserves vs. Monthly Equity Index Investing (DCA &amp; PCA)
             </h3>
             <p className="text-slate-300 leading-relaxed mb-6">
-              Short-term savings goals (1 to 5 years)—such as a 6-month emergency fund or house deposit held in an FDIC-insured High-Yield Savings Account or UK Cash ISA—belong in the <Link to="/financial/savings-calculator" className="text-primary hover:underline font-semibold">Savings Calculator</Link> (see our <Link to="/blog/savings-goal-guide" className="text-primary hover:underline">Savings Goal Guide</Link>). By contrast, long-term market wealth (7 to 35+ years) relies on automated monthly index-fund investing—commonly termed <strong>Dollar-Cost Averaging (DCA)</strong> in the US, <strong>Pound-Cost Averaging (PCA)</strong> in the UK, or a Systematic Investment Plan (SIP). Our <Link to="/financial/sip-calculator" className="text-primary hover:underline font-semibold">Monthly Index / SIP Calculator</Link> models beginning-of-month automated direct debits into low-cost S&amp;P 500 or FTSE All-World index trackers (detailed in our <Link to="/blog/sip-calculator-guide" className="text-primary hover:underline">Automated Monthly Index Investing Guide</Link>).
+              Short-term savings goals (1 to 5 years)—such as a 6-month emergency fund or house deposit held in an FDIC-insured High-Yield Savings Account or UK Cash ISA—belong in the <Link to="/financial/savings-calculator" className="text-primary hover:underline font-semibold">Savings Calculator</Link> (see our <Link to="/blog/savings-goal-guide" className="text-primary hover:underline">Savings Goal Guide</Link>). By contrast, long-term market wealth (7 to 35+ years) relies on automated monthly index-fund investing—commonly termed <strong>Dollar-Cost Averaging (DCA)</strong> in the US, <strong>Pound-Cost Averaging (PCA)</strong> in the UK, or a Systematic Investment Plan (SIP). Our <Link to="/financial/sip-calculator" className="text-primary hover:underline font-semibold">Monthly Index / SIP Calculator</Link> models beginning-of-month automated direct debits into low-cost S&amp;P 500 or FTSE All-World index trackers (detailed in our <Link to="/blog/dollar-cost-averaging-vs-lump-sum-guide" className="text-primary hover:underline">Automated Monthly Index Investing Guide</Link>).
             </p>
 
             <h3 className="text-xl font-bold text-white mt-8 mb-3">
@@ -365,7 +365,7 @@ const FinancialBlog = () => {
             </div>
 
             <p className="text-slate-300 leading-relaxed mb-6">
-              Waiting just 10 years from Age 25 to Age 35 at a 7.5% return saves 60,000 ($ or £) in deposits, yet forfeits <strong>827,350 ($ or £) in final retirement wealth</strong> (1,511,911 vs. 684,561). To organize your monthly budget ratios so you can start investing immediately, read our companion <Link to="/blog/financial-wellness-guide" className="text-primary hover:underline">Complete Financial Wellness Guide</Link>.
+              Waiting just 10 years from Age 25 to Age 35 at a 7.5% return saves 60,000 ($ or £) in deposits, yet forfeits <strong>827,350 ($ or £) in final retirement wealth</strong> (1,511,911 vs. 684,561). To organize your monthly budget ratios so you can start investing immediately, read our companion <Link to="/blog/retirement-planning-guide" className="text-primary hover:underline">Complete Financial Wellness Guide</Link>.
             </p>
 
             <div className="bg-slate-800/50 p-8 rounded-2xl border border-slate-700 text-center my-10">
@@ -408,7 +408,7 @@ const FinancialBlog = () => {
             </div>
           </div>
 
-          <RelatedBlogs currentPath="/blog/top-financial-calculators-for-financial-planning" category="financial" />
+          <RelatedBlogs currentPath="/financial-calculators" category="financial" />
         </article>
       </div>
     </>

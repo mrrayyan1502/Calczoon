@@ -1,8 +1,8 @@
 import LifestyleCalculators from '@/pages/calculators/LifestyleCalculators';
 
 export const metadata = {
-  title: 'Lifestyle & Everyday Calculators - CalcZoon',
-  description: 'Free online lifestyle and everyday calculators for chronological age, retail discounts, restaurant tips, date duration, unit conversions, and fuel costs.',
+  title: 'Everyday Calculators: Tip, Discount, Age & Fuel Tools',
+  description: 'Calculate exact chronological age, stacked store discounts, restaurant tips, date intervals, NIST unit conversions, and road trip fuel costs.',
   alternates: {
     canonical: 'https://calczoon.com/lifestyle-everyday-calculators',
   },

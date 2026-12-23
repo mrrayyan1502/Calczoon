@@ -53,23 +53,18 @@ const SampleVsPopulationSdBlog = dynamic(() => import('@/pages/blog/SampleVsPopu
 
 export const blogPosts = {
   'macro-calculator-guide': {
-    title: 'How to Count & Balance Macros for Fitness Goals',
-    description: 'Learn how to calculate and balance your macronutrients (protein, carbs, fats) to optimize muscle gain, fat loss, and athletic performance.',
+    title: 'Macro Calculator Guide: Protein, Carbs & Fat Splits',
+    description: 'Learn how macronutrient ratios convert calories into daily grams for cutting, maintenance, and muscle gain, with worked US and UK examples today.',
     component: MacroCalculatorGuide,
   },
-  'sip-calculator-guide': {
-    title: 'How SIP Investing Works: Systematic Compounding Guide',
-    description: 'Understand the power of compound interest and systematic investment plans (SIP). Discover how small monthly contributions grow exponentially.',
-    component: SipCalculatorGuide,
-  },
   'understanding-bmi': {
-    title: 'Understanding BMI: Clinical History, Ranges & Health',
-    description: 'Explore the origins of the Body Mass Index, clinical strengths, limitations, and how to accurately interpret your personal score.',
+    title: 'Understanding BMI: WHO Cutoffs & Key Clinical Limits',
+    description: 'Explore how Body Mass Index (weight/height^2) works, WHO and CDC adult weight categories, and why BMI misses muscle mass and fat distribution.',
     component: BmiCalculatorGuide,
   },
   'tdee-calculator-guide': {
-    title: 'TDEE & Energy Balance: How Daily Calories Are Burned',
-    description: 'Demystify Total Daily Energy Expenditure. Learn how basal metabolic rate and activity levels determine your daily calorie requirements.',
+    title: 'TDEE Guide: How Your Daily Calorie Burn Is Calculated',
+    description: 'Understand Basal Metabolic Rate (BMR), physical activity multipliers (1.2 to 1.9), and how to set a sustainable daily calorie deficit or surplus.',
     component: TdeeBlog,
   },
   // Consolidated in Phase 8A: Merged into 'understanding-bmi' and 301 redirected to /blog/understanding-bmi
@@ -81,23 +76,13 @@ export const blogPosts = {
   },
   */
   'loan-calculator-guide': {
-    title: 'How Loan Amortization Reduces Total Interest Costs',
-    description: 'Uncover amortization schedules, prepayments, and loan terms to minimize total borrowing costs on personal and car loans.',
+    title: 'Loan Amortization Guide: Monthly Payments & Interest',
+    description: 'See how fixed-rate loan amortization splits payments between principal and interest across 2 to 7-year terms, with worked $25k and $20k tables.',
     component: LoanBlog,
   },
-  'body-fat-percentage-guide': {
-    title: 'Body Fat Percentage Guide: Measurement Methods & Health',
-    description: 'Compare the U.S. Navy circumference method with DEXA scans. Understand healthy body fat ranges for men and women.',
-    component: BodyFatBlog,
-  },
-  'mortgage-payoff-guide': {
-    title: 'How Extra Mortgage Payments Cut Loan Years & Interest',
-    description: 'See how bi-weekly payments and small principal additions dramatically reduce lifetime interest payments on your home loan.',
-    component: MortgageBlog,
-  },
   'savings-goal-guide': {
-    title: 'How to Calculate & Reach Your Personal Savings Goals',
-    description: 'Calculate how much to save monthly for emergency funds, down payments, or dream vacations using compound growth.',
+    title: 'Savings Goal Guide: Monthly Deposits & UK/US Limits',
+    description: 'Calculate how monthly deposits grow at 4.5% APY/AER over 1 to 5 years, plus US FDIC ($250k), UK FSCS (£120k), and UK Cash ISA rules for savers.',
     component: SavingsBlog,
   },
   // Temporarily unregistered in Phase 3A: Corresponding calculator removed in Phase 1
@@ -108,11 +93,6 @@ export const blogPosts = {
     component: RoiBlog,
   },
   */
-  'calories-burned-guide': {
-    title: 'How Exercise Burns Calories: MET Values & Energy Guide',
-    description: 'Learn how MET values, body weight, and duration impact caloric burn during running, cycling, swimming, and weight lifting.',
-    component: CaloriesBurnedBlog,
-  },
   // Temporarily unregistered in Phase 3A: Corresponding calculator removed in Phase 1
   /*
   'sleep-cycle-guide': {
@@ -138,129 +118,100 @@ export const blogPosts = {
   },
   */
   'retirement-planning-guide': {
-    title: 'Retirement Planning Guide: Estimating Your Nest Egg',
-    description: 'Use the 4% rule, projected living expenses, and inflation assumptions to build a foolproof retirement nest egg.',
+    title: 'Retirement Planning Guide: 2026 Limits & The 4% Rule',
+    description: 'Compare starting ages 25 to 50 at 6% returns, the 4% withdrawal guideline, and 2026 US 401(k) ($24,500) and UK ISA (£20,000) savings allowances.',
     component: RetirementPlanningGuide,
   },
-  'freelancer-tax-guide': {
-    noindex: true, // No matching calculator / named reviewer yet (AdSense audit 2026-12-19)
-    title: 'Freelancer Tax Guide: Estimating Self-Employment Tax',
-    description: 'Understand self-employment tax, deductible expenses, quarterly estimated payments, and net profit calculations.',
-    component: FreelancerTaxGuide,
-  },
   'water-intake-guide': {
-    title: 'Daily Water Intake: The Science of Proper Hydration',
-    description: 'Calculate optimal fluid intake based on body weight, climate, and exercise level for physical and cognitive health.',
+    title: 'Water Intake Guide: The 35 mL/kg Rule vs NHS Advice',
+    description: 'Compare the 35 mL/kg hydration rule of thumb against NHS fluid guidance and exercise sweat replacement, with worked daily volume tables inside.',
     component: WaterIntakeGuide,
   },
   'debt-to-income-guide': {
     noindex: true, // No matching calculator / named reviewer yet (AdSense audit 2026-12-19)
-    title: 'Understanding Debt-to-Income Ratio (DTI) for Loans',
-    description: 'Learn why lenders evaluate front-end and back-end DTI ratios and actionable steps to lower your score before applying.',
+    title: 'Debt-to-Income (DTI) Guide: Front & Back-End Ratios',
+    description: 'Learn how mortgage lenders calculate front-end and back-end DTI ratios, what counts as recurring debt, and how to lower DTI before applying.',
     component: DebtToIncomeGuide,
-  },
-  'crypto-profit-guide': {
-    noindex: true, // No matching calculator / named reviewer yet (AdSense audit 2026-12-19)
-    title: 'Calculating Crypto Profit, Loss & Capital Gains Tax',
-    description: 'Calculate return on investment, realized gains, cost basis, and trading fees for Bitcoin, Ethereum, and altcoins.',
-    component: CryptoProfitGuide,
-  },
-  'pregnancy-health-guide': {
-    title: 'Pregnancy Milestones: Trimesters & Fetal Development',
-    description: 'Understand Naegele’s rule, conception calculations, and key developmental markers throughout the three trimesters.',
-    component: PregnancyHealthGuide,
-  },
-  'vat-tax-guide': {
-    noindex: true, // No matching calculator / named reviewer yet (AdSense audit 2026-12-19)
-    title: 'Understanding Value-Added Tax (VAT): Global Rates Guide',
-    description: 'Calculate gross price, net price, and input tax credits across UK, European, and international tax frameworks.',
-    component: VatTaxGuide,
   },
   'investment-roi-guide-advanced': {
     noindex: true, // No matching calculator / named reviewer yet (AdSense audit 2026-12-19)
-    title: 'Investment Analysis: ROI, Annualized Return, IRR & NPV',
-    description: 'Deep dive into financial valuation metrics for entrepreneurs, real estate investors, and portfolio managers.',
+    title: 'Investment ROI Guide: Simple ROI, CAGR, IRR and NPV',
+    description: 'Compare simple ROI, compound annual growth rate (CAGR), internal rate of return (IRR), and net present value (NPV) with 8% discount examples.',
     component: InvestmentRoiGuide,
   },
-  'salary-negotiation-guide': {
-    noindex: true, // No matching calculator / named reviewer yet (AdSense audit 2026-12-19)
-    title: 'Salary Negotiation: Conversion, Total Comp & Offers',
-    description: 'Master salary negotiation with pay conversions, total compensation formulas, gross vs. net calculations, practical scripts, and worked examples.',
-    component: SalaryNegotiationGuide,
-  },
   'mid-market-exchange-rate-vs-bank-markup': {
-    title: 'Mid-Market Exchange Rate vs Bank Markup Guide',
-    description: 'Learn how the mid-market exchange rate differs from bank markups in the US and UK, with worked USD and GBP transfer examples.',
+    title: 'Mid-Market Exchange Rate vs Bank FX Markup Pricing',
+    description: 'Calculate hidden foreign exchange spreads on USD and GBP transfers and compare mid-market rates against high-street banks, cards, and kiosks.',
     component: MidMarketExchangeRateBlog,
   },
   'extra-mortgage-payment-interest-savings': {
-    title: 'Extra Mortgage Payments: Interest Savings Guide',
-    description: 'Discover how extra mortgage payments slash interest costs and shave years off US and UK home loans, with worked USD and GBP examples.',
+    title: 'Extra Mortgage Payments: Principal & Interest Math',
+    description: 'See how $100 to $1,000 monthly extra principal cuts years and interest off a $350,000 mortgage at 6.5%, with US and UK overpayment scenarios.',
     component: ExtraMortgagePaymentBlog,
   },
   'us-401k-roth-ira-vs-uk-isa-investing': {
-    title: 'US 401(k) & Roth IRA vs UK ISA Investing Guide',
-    description: 'Compare US 401(k) and Roth IRA accounts against UK Stocks & Shares ISAs and SIPPs, including tax relief and worked USD/GBP examples.',
+    title: 'US 401k & Roth IRA vs UK ISA: 2026 Contribution Caps',
+    description: 'Compare 2026 US 401(k) ($24,500) and Roth IRA ($7,500) caps with UK SIPP (£60,000) and ISA (£20,000; £12,000 Cash ISA under-65 from Apr 2027).',
     component: Us401kRothVsUkIsaBlog,
   },
   'dollar-cost-averaging-vs-lump-sum-guide': {
-    title: 'Dollar-Cost Averaging vs Lump Sum Investing',
-    description: 'Compare dollar-cost averaging (DCA) vs lump sum investing using historical market data, behavioural psychology, and worked USD/GBP examples.',
+    title: 'Dollar-Cost Averaging vs Lump Sum Investing Basics',
+    description: 'Compare monthly Dollar-Cost and Pound-Cost Averaging against lump-sum investing, cash drag, and sequence-of-returns risk in USD ($) and GBP (£).',
     component: DollarCostAveragingBlog,
   },
   'apr-vs-interest-rate-personal-loans': {
-    title: 'APR vs Interest Rate on Personal Loans Guide',
-    description: 'Understand the difference between APR and interest rate on US and UK personal loans, including origination fees and worked USD/GBP examples.',
+    title: 'APR vs Interest Rate on Personal Loans (US and UK)',
+    description: 'See how origination fees raise true APR above the nominal rate on US and UK personal loans with a worked $10,000 3-year loan cost comparison.',
     component: AprVsInterestRateBlog,
   },
   'profit-margin-vs-markup-formula': {
-    title: 'Profit Margin vs Markup: Formula & Examples',
-    description: 'Learn the exact difference between profit margin and markup with simple formulas, a conversion chart, and worked USD and GBP examples.',
+    title: 'Profit Margin vs Markup: Formula & Conversion Chart',
+    description: 'Convert between markup percentage and gross profit margin from 15% to 200% with exact formulas and worked USD ($) and GBP (£) pricing examples.',
     component: ProfitMarginVsMarkupBlog,
   },
   'hysa-apy-vs-uk-aer-savings-guide': {
-    title: 'US HYSA (APY) vs UK Savings (AER) Guide',
-    description: 'Compare US High-Yield Savings Accounts (APY) with UK Easy Access & Cash ISA accounts (AER), including compounding and FDIC/FSCS protection.',
+    title: 'US HYSA (APY) vs UK Cash ISA (AER): 2026-27 Limits',
+    description: 'Compare US High-Yield Savings (APY, FDIC $250k) with UK Easy Access and Cash ISAs (AER, FSCS £120k, and April 2027 £12k under-65 allowance).',
     component: HysaApyVsUkAerBlog,
   },
   'met-values-exercise-chart-guide': {
-    title: 'MET Values & Exercise Calorie Burn Chart Guide',
-    description: 'Learn how MET values calculate calories burned during running, cycling, swimming, and walking, with a complete exercise chart.',
+    title: 'MET Values Chart & Exercise Calorie Burn Equations',
+    description: 'Use the Compendium of Physical Activities MET formula (MET x 3.5 x kg / 200) across walking, lifting, cycling, running, and vigorous swimming.',
     component: MetValuesExerciseBlog,
   },
   'mifflin-st-jeor-vs-katch-mcardle-bmr': {
-    title: 'Mifflin-St Jeor vs Katch-McArdle BMR Guide',
-    description: 'Compare the Mifflin-St Jeor and Katch-McArdle BMR equations to find which calorie formula is most accurate for your body composition.',
+    title: 'Mifflin-St Jeor vs Katch-McArdle BMR Equation Math',
+    description: 'Compare the Mifflin-St Jeor and Katch-McArdle resting metabolic rate formulas to see when lean body mass improves daily calorie estimation math.',
     component: MifflinVsKatchBmrBlog,
   },
   'us-navy-body-fat-formula-accuracy': {
-    title: 'US Navy Body Fat Formula: Accuracy & Guide',
-    description: 'Learn how the US Navy circumference body fat formula works, how accurate it is compared to DEXA scans, and how to measure at home.',
+    title: 'U.S. Navy Body Fat Formula vs DEXA Accuracy Method',
+    description: 'Compare U.S. Navy circumference equations against DEXA scans and smart scales, plus ACE body fat percentage category ranges for men and women.',
     component: UsNavyBodyFatBlog,
   },
   'protein-intake-fat-loss-macro-guide': {
-    title: 'Protein Intake for Fat Loss: Macro Guide',
-    description: 'Learn how much protein you need per day for fat loss and muscle retention, with worked gram targets in pounds and kilograms.',
+    title: 'Protein Intake for Fat Loss: Grams per lb & kg Math',
+    description: 'Calculate daily protein targets (1.6 to 2.2 g/kg) for muscle retention during fat loss across 55 kg to 90 kg body weights with calorie totals.',
     component: ProteinIntakeFatLossBlog,
   },
   'pregnancy-due-date-naegele-vs-ivf-guide': {
-    title: 'Pregnancy Due Date: Naegele Rule vs IVF Guide',
-    description: 'Learn how pregnancy due dates are calculated using Naegele Rule (LMP) versus IVF embryo transfer dates.',
+    title: 'Pregnancy Due Date: Naegele Rule vs IVF Transfer Math',
+    description: 'Compare Naegele’s Rule (+280 days), cycle-length adjustment, ovulation dating (+266 days), and Day-3/Day-5 IVF embryo transfer calculations.',
     component: PregnancyDueDateNaegeleBlog,
   },
   'uk-mpg-vs-us-mpg-fuel-cost-guide': {
-    title: 'UK MPG vs US MPG: Fuel Cost & Conversion Guide',
-    description: 'Why is UK MPG 20% higher than US MPG? Learn the exact gallon difference, conversion formulas, and worked USD/GBP fuel cost examples.',
+    title: 'UK MPG vs US MPG: Gallon Size and Fuel Cost Explained',
+    description: 'Understand why UK Imperial MPG is 20% higher than US MPG (4.546 L vs 3.785 L) with L/100km conversions and 12,000-mile annual fuel cost math.',
     component: UkMpgVsUsMpgBlog,
   },
   'us-tipping-vs-uk-service-charge-guide': {
-    title: 'US Tipping vs UK Service Charge Etiquette Guide',
-    description: 'Compare US tipping norms (18%-22% pre-tax) with UK discretionary service charges (10%-12.5%), with worked USD and GBP bill examples.',
+    title: 'US Tipping vs UK Service Charge: Dining & Bill Math',
+    description: 'Compare US pre-tax restaurant tipping (18%–22%) with UK discretionary service charges (10%–12.5%) across dining, pubs, taxis, and food delivery.',
     component: UsTippingVsUkServiceBlog,
   },
   'sample-vs-population-standard-deviation': {
-    title: 'Sample vs Population Standard Deviation Guide',
-    description: 'Learn when to divide by n vs n-1 (Bessel correction) in sample vs population standard deviation, with worked examples.',
+    title: 'Sample vs Population Standard Deviation (n-1 vs N)',
+    description: 'Learn when to use Bessel’s correction (n - 1) for sample standard deviation versus N for population data, with Excel and Google Sheets formulas.',
     component: SampleVsPopulationSdBlog,
   },
 };

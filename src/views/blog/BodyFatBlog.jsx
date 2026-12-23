@@ -47,7 +47,7 @@ const BodyFatBlog = () => {
         "image": "https://calczoon.com/calczoon-logo-full.png",
         "author": {
             "@type": "Organization",
-            "name": "CalcZoon Editorial Team"
+            "name": "Muhammad Qureshi"
         },
         "publisher": {
             "@type": "Organization",
@@ -85,7 +85,7 @@ const BodyFatBlog = () => {
                         <div className="flex flex-wrap items-center gap-6 text-slate-400 text-sm mb-8">
                             <div className="flex items-center">
                                 <User className="h-4 w-4 mr-2 text-primary" />
-                                <span>CalcZoon Editorial Team</span>
+                                <span>Muhammad Qureshi</span>
                             </div>
                             <div className="flex items-center">
                                 <Calendar className="h-4 w-4 mr-2 text-primary" />
@@ -231,7 +231,12 @@ const BodyFatBlog = () => {
                     </div>
 
                     <div className="mt-16 pt-8 border-t border-slate-800">
-                        <RelatedBlogs currentSlug="body-fat-percentage-guide" />
+                        
+          <section aria-label="Official Reference Sources" className="mt-8 pt-6 border-t border-slate-800 text-xs text-slate-400">
+            <p><strong className="text-slate-200">Official Reference Sources:</strong> <a href="https://apps.dtic.mil/sti/citations/ADA144156" target="_blank" rel="noopener noreferrer" className="text-sky-400 hover:underline">Hodgdon & Beckett (1984) - DTIC</a> &bull; <a href="https://www.cdc.gov/healthy-weight-growth/assessing/" target="_blank" rel="noopener noreferrer" className="text-sky-400 hover:underline">CDC: Assessing Your Weight</a></p>
+          </section>
+
+          <RelatedBlogs currentSlug="body-fat-percentage-guide" />
                         <RelatedTools category="health" />
                     </div>
                 </article>

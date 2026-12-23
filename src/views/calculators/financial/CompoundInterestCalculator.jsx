@@ -433,13 +433,14 @@ const CompoundInterestCalculator = () => {
       <section aria-label="Direct Answer and Editorial Verification" className="mt-8 p-6 bg-slate-900/60 border border-slate-700/80 rounded-xl space-y-3">
         <h2 className="text-lg font-bold text-white">Direct Answer &amp; Formula Summary</h2>
         <p className="text-sm text-slate-300 leading-relaxed">Compound interest grows wealth exponentially via A = P(1 + r/n)^(nt) plus recurring monthly contributions. Increasing compounding frequency (daily or monthly) and extending your investment time horizon dramatically accelerates long-term returns in USD ($) and GBP (£).</p>
+        <p className="text-xs text-amber-300/90 bg-amber-500/10 border border-amber-500/20 rounded-lg p-3"><strong>Not financial advice:</strong> Compound growth projections are mathematical illustrations, not financial or investment advice. Formula: Standard discrete compounding A = P(1 + r/n)^(nt) plus future value of an ordinary annuity.</p>
         <div className="pt-2 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400">
           <div>
             <span className="font-semibold text-slate-200">Companion In-Depth Guides: </span>
-            <a href="/blog/compound-interest-guide" className="text-sky-400 hover:text-sky-300 underline text-sm">Compound Interest Guide</a> &bull; <a href="/blog/hysa-apy-vs-uk-aer-savings-guide" className="text-sky-400 hover:text-sky-300 underline text-sm">High-Yield Savings Account APY vs. UK AER</a>
+            <a href="/financial/compound-interest-calculator" className="text-sky-400 hover:text-sky-300 underline text-sm">Compound Interest Guide</a> &bull; <a href="/blog/hysa-apy-vs-uk-aer-savings-guide" className="text-sky-400 hover:text-sky-300 underline text-sm">High-Yield Savings Account APY vs. UK AER</a>
           </div>
           <div>
-            <span className="text-emerald-400 font-medium">E-E-A-T Verified: </span>
+            <span className="text-emerald-400 font-medium">Formula Reference: </span>
             <a href="/scientific-references" className="text-sky-400 hover:text-sky-300 underline">View Scientific &amp; Mathematical References &rarr;</a>
           </div>
         </div>

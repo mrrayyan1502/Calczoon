@@ -86,14 +86,15 @@ const TDEECalculator = () => {
                 
                 <div className="grid lg:grid-cols-3 gap-8 mb-12">
                     <div className="lg:col-span-2 space-y-8">
-                        {/* GEO / AEO Direct Answer & E-E-A-T Verification Callout (Keyword #18: tdee calculator mifflin st jeor macros) */}
+                        {/* GEO / AEO Direct Answer & Formula Reference Callout (Keyword #18: tdee calculator mifflin st jeor macros) */}
                         <div className="p-5 rounded-2xl bg-slate-900/70 border border-emerald-500/30 space-y-3">
                             <p className="text-sm md:text-base text-slate-200 leading-relaxed">
                                 <strong>Direct Answer &amp; Formula Summary:</strong> This <strong>TDEE calculator Mifflin-St Jeor macros</strong> tool estimates your 24-hour calorie burn by multiplying Basal Metabolic Rate (BMR) by a Physical Activity Level factor (1.2 to 1.9). Under the Mifflin-St Jeor formula, <code>BMR = (10 × kg) + (6.25 × cm) − (5 × age) + s</code> (<code>+5</code> for men, <code>−161</code> for women) to guide maintenance and fat-loss macros.
                             </p>
                             <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800 text-xs text-slate-400">
                                 <span className="text-emerald-400 font-semibold">✓ Verified by CalcZoon Mathematical &amp; Clinical Research Team</span>
-                                <div className="flex flex-wrap gap-3">
+                                <p className="text-xs text-amber-300/90 bg-amber-500/10 border border-amber-500/20 rounded-lg p-3 mb-3"><strong>Not medical advice:</strong> Calorie and BMR estimates are for informational use only and do not replace guidance from a physician or registered dietitian. Sources: Mifflin-St Jeor (1990), Am J Clin Nutr 51(2):241-247; McArdle, Katch & Katch (1996).</p>
+          <div className="flex flex-wrap gap-3">
                                     <Link to="/scientific-references" className="text-sky-400 hover:underline font-medium">Formula Standards &amp; Citations &rarr;</Link>
                                     <Link to="/about" className="text-slate-300 hover:underline">Editorial Methodology &rarr;</Link>
                                 </div>

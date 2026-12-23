@@ -167,9 +167,9 @@ function App() {
             <Route path="blog/how-to-use-tdee-calculator" element={<Navigate to="/blog/tdee-calculator-guide" replace />} />
             <Route path="blog/what-is-bmi" element={<Navigate to="/blog/understanding-bmi" replace />} />
             <Route path="blog/how-loan-calculator-saves-money" element={<Navigate to="/blog/loan-calculator-guide" replace />} />
-            <Route path="blog/how-to-calculate-compound-interest" element={<Navigate to="/blog/compound-interest-guide" replace />} />
-            <Route path="blog/what-is-body-fat-percentage" element={<Navigate to="/blog/body-fat-percentage-guide" replace />} />
-            <Route path="blog/how-to-save-on-mortgage" element={<Navigate to="/blog/mortgage-payoff-guide" replace />} />
+            <Route path="blog/how-to-calculate-compound-interest" element={<Navigate to="/financial/compound-interest-calculator" replace />} />
+            <Route path="blog/what-is-body-fat-percentage" element={<Navigate to="/blog/us-navy-body-fat-formula-accuracy" replace />} />
+            <Route path="blog/how-to-save-on-mortgage" element={<Navigate to="/blog/extra-mortgage-payment-interest-savings" replace />} />
 
 
             {/* Calculator category pages */}

@@ -98,7 +98,7 @@ const TermsAndConditions = () => {
               </div>
 
               <div className="pt-4 space-y-2">
-                <h2 className="text-xl font-bold text-white">6. Third-Party Links, Live Exchange Rates &amp; Advertising</h2>
+                <h2 className="text-xl font-bold text-white">6. Third-Party Links, Reference Exchange Rates &amp; Advertising</h2>
                 <p className="text-sm leading-relaxed">
                   CalcZoon may display advertisements (such as Google AdSense) and include outbound links to authoritative government, academic, or financial resources (such as WHO, NIH, CDC, NIST, IRS, or HMRC). We do not control or assume liability for external websites or third-party data feeds (including live foreign exchange APIs). Please review our{' '}
                   <Link to="/privacy" className="text-primary hover:underline font-medium">

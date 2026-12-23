@@ -91,14 +91,15 @@ const BodyFatCalculator = () => {
             <div className="w-full max-w-7xl mx-auto py-8 px-4">
                 <PageHeader title="Body Fat Calculator" description={pageDescription} icon={BrainCircuit} />
 
-                {/* GEO / AEO Direct Answer & E-E-A-T Verification Callout (Keyword #19: us navy body fat percentage calculator) */}
+                {/* GEO / AEO Direct Answer & Formula Reference Callout (Keyword #19: us navy body fat percentage calculator) */}
                 <div className="mb-8 p-5 rounded-2xl bg-slate-900/70 border border-emerald-500/30 space-y-3">
                     <p className="text-sm md:text-base text-slate-200 leading-relaxed">
                         <strong>Direct Answer &amp; Formula Summary:</strong> This <strong>US Navy body fat percentage calculator</strong> estimates adipose fat mass and lean body mass from waist, neck, hip, and height tape measurements in inches or centimeters without calipers. Using Hodgdon and Beckett&apos;s Naval Health Research Center logarithmic equations, <code>%BF (Men) = 495 ÷ [1.0324 − 0.19077 × log₁₀(waist − neck) + 0.15456 × log₁₀(height)] − 450</code>.
                     </p>
                     <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800 text-xs text-slate-400">
                         <span className="text-emerald-400 font-semibold">✓ Verified by CalcZoon Mathematical &amp; Clinical Research Team</span>
-                        <div className="flex flex-wrap gap-3">
+                        <p className="text-xs text-amber-300/90 bg-amber-500/10 border border-amber-500/20 rounded-lg p-3 mb-3"><strong>Not medical advice:</strong> Circumference-based body fat estimates have margin of error and are not a medical diagnosis. Source: Hodgdon & Beckett (1984), U.S. Navy Naval Health Research Center Report No. 84-11 & 84-29.</p>
+          <div className="flex flex-wrap gap-3">
                             <Link to="/scientific-references" className="text-sky-400 hover:underline font-medium">Formula Standards &amp; Citations &rarr;</Link>
                             <Link to="/about" className="text-slate-300 hover:underline">Editorial Methodology &rarr;</Link>
                         </div>

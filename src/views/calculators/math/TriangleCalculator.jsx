@@ -548,10 +548,10 @@ const TriangleCalculator = () => {
         <div className="pt-2 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400">
           <div>
             <span className="font-semibold text-slate-200">Companion In-Depth Guides: </span>
-            <a href="/blog/triangle-area-guide" className="text-sky-400 hover:text-sky-300 underline text-sm">Triangle Area Guide</a> &bull; <a href="/blog/simplifying-complex-math" className="text-sky-400 hover:text-sky-300 underline text-sm">Simplifying Complex Math</a>
+            <a href="/math/triangle-calculator" className="text-sky-400 hover:text-sky-300 underline text-sm">Triangle Area Guide</a> &bull; <a href="/math-science-calculators" className="text-sky-400 hover:text-sky-300 underline text-sm">Simplifying Complex Math</a>
           </div>
           <div>
-            <span className="text-emerald-400 font-medium">E-E-A-T Verified: </span>
+            <span className="text-emerald-400 font-medium">Formula Reference: </span>
             <a href="/scientific-references" className="text-sky-400 hover:text-sky-300 underline">View Scientific &amp; Mathematical References &rarr;</a>
           </div>
         </div>

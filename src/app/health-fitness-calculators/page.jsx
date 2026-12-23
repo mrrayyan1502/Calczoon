@@ -1,8 +1,8 @@
 import HealthCalculators from '@/pages/calculators/HealthCalculators';
 
 export const metadata = {
-  title: 'Health and Fitness Calculators Online - CalcZoon',
-  description: 'Explore online fitness and health calculators. Track your wellness journey with tools like BMI, TDEE, macro, calorie burn, and more.',
+  title: 'Health & Fitness Calculators: BMI, TDEE & Macro Tools',
+  description: 'Estimate BMI, TDEE, daily macros, U.S. Navy body fat, exercise calorie burn, water intake, and pregnancy due dates using published equations.',
   alternates: {
     canonical: 'https://calczoon.com/health-fitness-calculators',
   },

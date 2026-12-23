@@ -31,7 +31,7 @@ const searchableCalculators = [
   { name: 'Mortgage Calculator', category: 'Financial', path: '/financial/mortgage-calculator', description: 'Estimate monthly home payments, principal, interest, and taxes.', keywords: 'mortgage home loan payment property amortization' },
   { name: 'Loan EMI Calculator', category: 'Financial', path: '/financial/loan-calculator', description: 'Calculate monthly loan EMI payments and total borrowing costs.', keywords: 'loan emi personal car auto borrowing schedule interest' },
   { name: 'Compound Interest Calculator', category: 'Financial', path: '/financial/compound-interest-calculator', description: 'Project long-term compound growth on savings and investments.', keywords: 'compound interest savings wealth investment growth multiplier' },
-  { name: 'Live Currency Converter', category: 'Financial', path: '/financial/currency-converter', description: 'Real-time exchange rates for USD, GBP, EUR, CAD, AUD, and 150+ currencies.', keywords: 'currency forex exchange rate usd gbp eur cad aud money' },
+  { name: 'Currency Converter', category: 'Financial', path: '/financial/currency-converter', description: 'Daily ECB reference exchange rates for USD, GBP, EUR, CAD, AUD, and major currencies.', keywords: 'currency forex exchange rate usd gbp eur cad aud money' },
   { name: 'Savings Goal Calculator', category: 'Financial', path: '/financial/savings-calculator', description: 'Plan monthly contributions needed to reach your savings target.', keywords: 'savings goal emergency fund target nest egg deposit' },
   { name: 'Retirement Savings Calculator', category: 'Financial', path: '/financial/retirement-calculator', description: 'Forecast retirement nest egg, 401(k)/ISA growth, and safe withdrawal rates.', keywords: 'retirement pension 401k roth ira isa sipp nest egg safe withdrawal' },
   { name: 'DCA & SIP Investment Calculator', category: 'Financial', path: '/financial/sip-calculator', description: 'Calculate index fund returns on systematic monthly Dollar-Cost or Pound-Cost Averaging plans.', keywords: 'dca dollar cost averaging pound cost averaging sip index fund monthly compounding return' },
@@ -66,7 +66,7 @@ const tools = [
   {
     icon: <Globe className="w-8 h-8 text-blue-400" />,
     name: 'Currency Converter',
-    description: 'Convert global currencies using live exchange rates.',
+    description: 'Convert major currencies using daily ECB reference rates.',
     path: '/financial/currency-converter',
     category: "Financial"
   },

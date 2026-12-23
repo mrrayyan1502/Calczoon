@@ -23,7 +23,7 @@ const RetirementPlanningGuide = () => {
         },
         {
             question: "How do UK Workplace Pensions compare to US 401(k) plans?",
-            answer: "Both offer tax-advantaged growth and employer matching. In the UK, auto-enrollment mandates a minimum 8% total contribution (at least 3% from the employer) with tax relief added automatically. In the US, 401(k) plans allow higher annual employee deferrals ($23,500+ depending on the tax year) with optional Roth after-tax buckets."
+            answer: "Both offer tax-advantaged growth and employer matching. In the UK, auto-enrollment mandates a minimum 8% total contribution (at least 3% from the employer) with tax relief added automatically. In the US, 401(k) plans allow higher annual employee deferrals ($24,500 in 2026) with optional Roth after-tax buckets."
         },
         {
             question: "Should I account for inflation in my retirement calculator?",
@@ -47,7 +47,7 @@ const RetirementPlanningGuide = () => {
         "image": "https://calczoon.com/calczoon-logo-full.png",
         "author": {
             "@type": "Organization",
-            "name": "CalcZoon Editorial Team"
+            "name": "Muhammad Qureshi"
         },
         "publisher": {
             "@type": "Organization",
@@ -85,7 +85,7 @@ const RetirementPlanningGuide = () => {
                         <div className="flex flex-wrap items-center gap-6 text-slate-400 text-sm mb-8">
                             <div className="flex items-center">
                                 <User className="h-4 w-4 mr-2 text-primary" />
-                                <span>CalcZoon Editorial Team</span>
+                                <span>Muhammad Qureshi</span>
                             </div>
                             <div className="flex items-center">
                                 <Calendar className="h-4 w-4 mr-2 text-primary" />
@@ -222,7 +222,7 @@ const RetirementPlanningGuide = () => {
                                 Use our Retirement Calculator to test contribution rates, employer matches, and inflation-adjusted returns.
                             </p>
                             <Link
-                                to="/finance/retirement-calculator"
+                                to="/financial/retirement-calculator"
                                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary text-slate-950 font-bold hover:bg-primary/90 transition-colors"
                             >
                                 <Calculator className="h-4 w-4" /> Open Retirement Calculator <ArrowRight className="h-4 w-4" />
@@ -231,7 +231,12 @@ const RetirementPlanningGuide = () => {
                     </div>
 
                     <div className="mt-16 pt-8 border-t border-slate-800">
-                        <RelatedBlogs currentSlug="retirement-planning-guide" />
+                        
+          <section aria-label="Official Reference Sources" className="mt-8 pt-6 border-t border-slate-800 text-xs text-slate-400">
+            <p><strong className="text-slate-200">Official Reference Sources:</strong> <a href="https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-401k-and-profit-sharing-plan-contribution-limits" target="_blank" rel="noopener noreferrer" className="text-sky-400 hover:underline">IRS: 401(k) Contribution Limits</a> &bull; <a href="https://www.gov.uk/individual-savings-accounts" target="_blank" rel="noopener noreferrer" className="text-sky-400 hover:underline">GOV.UK: Individual Savings Accounts (ISA)</a> &bull; <a href="https://www.gov.uk/government/publications/reduction-in-the-cash-individual-savings-account-isa-limit/cash-individual-savings-account-isa-limit-reduction" target="_blank" rel="noopener noreferrer" className="text-sky-400 hover:underline">GOV.UK: Cash ISA Limit Reduction (Apr 2027)</a></p>
+          </section>
+
+          <RelatedBlogs currentSlug="retirement-planning-guide" />
                         <RelatedTools category="finance" />
                     </div>
                 </article>

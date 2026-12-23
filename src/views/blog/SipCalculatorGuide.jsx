@@ -50,7 +50,7 @@ const SipCalculatorGuide = () => {
     "image": "https://calczoon.com/calczoon-logo-full.png",
     "author": {
       "@type": "Organization",
-      "name": "CalcZoon Editorial & Research Team"
+      "name": "Muhammad Qureshi"
     },
     "publisher": {
       "@type": "Organization",
@@ -322,6 +322,11 @@ const SipCalculatorGuide = () => {
                 </div>
               ))}
             </div>
+          </section>
+
+          
+          <section aria-label="Official Reference Sources" className="mt-8 pt-6 border-t border-slate-800 text-xs text-slate-400">
+            <p><strong className="text-slate-200">Official Reference Sources:</strong> <a href="https://www.investor.gov/introduction-investing/investing-basics/glossary/dollar-cost-averaging" target="_blank" rel="noopener noreferrer" className="text-sky-400 hover:underline">U.S. SEC Investor.gov: Dollar-Cost Averaging</a> &bull; <a href="https://www.moneyhelper.org.uk/en/savings/investing" target="_blank" rel="noopener noreferrer" className="text-sky-400 hover:underline">UK MoneyHelper: Investing Basics</a></p>
           </section>
 
           <RelatedBlogs currentPath="/blog/sip-calculator-guide" category="financial" />

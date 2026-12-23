@@ -12,7 +12,7 @@ const financialCalculators = [
   {
     name: 'Mortgage Calculator',
     description:
-      'Estimate monthly home payments, principal, interest, property taxes, homeowners insurance, and full US/UK amortization schedules.',
+      'Estimate monthly principal-and-interest payments and total mortgage interest in USD ($), GBP (£), or EUR (€).',
     path: '/financial/mortgage-calculator',
   },
   {
@@ -28,9 +28,9 @@ const financialCalculators = [
     path: '/financial/compound-interest-calculator',
   },
   {
-    name: 'Live Currency Converter',
+    name: 'Currency Converter',
     description:
-      'Convert 150+ world currencies instantly using mid-market foreign exchange rates and compare bank markup spreads on USD and GBP.',
+      'Convert major ECB-tracked currencies using daily European Central Bank reference exchange rates and compare bank markup spreads on USD and GBP.',
     path: '/financial/currency-converter',
   },
   {
@@ -60,20 +60,20 @@ const financialGuides = [
   { title: 'APR vs. Interest Rate on Personal Loans (US & UK)', path: '/blog/apr-vs-interest-rate-personal-loans' },
   { title: 'High-Yield Savings APY vs. UK Cash ISA AER Guide', path: '/blog/hysa-apy-vs-uk-aer-savings-guide' },
   { title: 'Mid-Market Exchange Rate vs. Bank Markup Fee Guide', path: '/blog/mid-market-exchange-rate-vs-bank-markup' },
-  { title: 'How Extra Mortgage Payments Cut Loan Years & Interest', path: '/blog/mortgage-payoff-guide' },
+  { title: 'How Extra Mortgage Payments Cut Loan Years & Interest', path: '/blog/extra-mortgage-payment-interest-savings' },
   { title: 'Understanding Debt-to-Income Ratio (DTI) for Loans', path: '/blog/debt-to-income-guide' },
   { title: 'How Loan Amortization Reduces Total Interest Costs', path: '/blog/loan-calculator-guide' },
-  { title: 'How Compound Interest Works: Formula & Growth Examples', path: '/blog/compound-interest-guide' },
-  { title: 'Systematic Monthly Investing & Compounding Guide', path: '/blog/sip-calculator-guide' },
+  { title: 'How Compound Interest Works: Formula & Growth Examples', path: '/financial/compound-interest-calculator' },
+  { title: 'Systematic Monthly Investing & Compounding Guide', path: '/blog/dollar-cost-averaging-vs-lump-sum-guide' },
   { title: 'How to Calculate & Reach Your Personal Savings Goals', path: '/blog/savings-goal-guide' },
   { title: 'Retirement Planning Guide: Estimating Your Nest Egg', path: '/blog/retirement-planning-guide' },
   { title: 'Investment Analysis: ROI, Annualized Return, IRR & NPV', path: '/blog/investment-roi-guide-advanced' },
-  { title: 'Salary Negotiation: Conversion, Total Comp & Offers', path: '/blog/salary-negotiation-guide' },
-  { title: 'Freelancer Tax Guide: US IRS & UK HMRC Self-Employment', path: '/blog/freelancer-tax-guide' },
-  { title: 'Understanding Value-Added Tax (VAT): UK & Global Rates', path: '/blog/vat-tax-guide' },
-  { title: 'Calculating Crypto Profit, Loss & Capital Gains Tax', path: '/blog/crypto-profit-guide' },
-  { title: 'Personal Finance Roadmap: Budgeting & Debt Strategies', path: '/blog/financial-wellness-guide' },
-  { title: 'Essential Financial Calculators for Long-Term Planning', path: '/blog/top-financial-calculators-for-financial-planning' },
+  { title: 'Salary Negotiation: Conversion, Total Comp & Offers', path: '/blog/us-401k-roth-ira-vs-uk-isa-investing' },
+  { title: 'Freelancer Tax Guide: US IRS & UK HMRC Self-Employment', path: '/blog/retirement-planning-guide' },
+  { title: 'Understanding Value-Added Tax (VAT): UK & Global Rates', path: '/blog/profit-margin-vs-markup-formula' },
+  { title: 'Calculating Crypto Profit, Loss & Capital Gains Tax', path: '/blog/investment-roi-guide-advanced' },
+  { title: 'Personal Finance Roadmap: Budgeting & Debt Strategies', path: '/blog/retirement-planning-guide' },
+  { title: 'Essential Financial Calculators for Long-Term Planning', path: '/financial-calculators' },
 ];
 
 const financialFaqs = [
@@ -88,9 +88,9 @@ const financialFaqs = [
       'Use the Compound Interest Calculator when you have an existing lump-sum deposit (or a combination of a starting balance plus optional monthly additions) and want to compare daily, monthly, quarterly, or annual compounding frequencies. Use the DCA & SIP Investment Calculator when modeling recurring monthly index fund or ETF contributions where Dollar-Cost Averaging ($) or Pound-Cost Averaging (£) drives long-term wealth accumulation.',
   },
   {
-    question: 'Why does my bank quote a different exchange rate than the Live Currency Converter?',
+    question: 'Why does my bank quote a different exchange rate than the Currency Converter?',
     answer:
-      'Our Live Currency Converter displays the real-time mid-market interbank rate—the midpoint between global institutional buy and sell orders. Retail banks, card networks, and airport kiosks typically embed a hidden 2% to 6% FX markup spread into the USD/GBP or EUR rate they quote consumers, even when advertising "zero commission."',
+      'Our Currency Converter displays the daily European Central Bank (ECB) reference rate—a mid-market benchmark published once per working day. Retail banks, card networks, and airport kiosks typically embed a hidden 2% to 6% FX markup spread into the USD/GBP or EUR rate they quote consumers, even when advertising "zero commission."',
   },
   {
     question: 'How does inflation affect long-term 401(k), Roth IRA, and UK ISA/SIPP retirement projections?',
@@ -236,7 +236,7 @@ const FinancialCalculators = () => {
                   </td>
                   <td className="p-3.5 font-mono text-xs">M = P[r(1+r)^n]/[(1+r)^n&minus;1] + Tax/Ins</td>
                   <td className="p-3.5">Home price, down payment, APR, term (15/25/30 yr), PITI</td>
-                  <td className="p-3.5">Monthly PITI payment &amp; lifetime amortization schedule</td>
+                  <td className="p-3.5">Monthly P&amp;I payment &amp; total interest summary</td>
                 </tr>
                 <tr className="hover:bg-slate-800/30">
                   <td className="p-3.5 font-semibold text-emerald-400">
@@ -284,7 +284,7 @@ const FinancialCalculators = () => {
                   </td>
                   <td className="p-3.5 font-mono text-xs">Target = Base Amount &times; (QuoteFX / BaseFX)</td>
                   <td className="p-3.5">Source currency (USD/GBP/EUR), target currency, amount</td>
-                  <td className="p-3.5">Instant mid-market conversion across 150+ currencies</td>
+                  <td className="p-3.5">Daily ECB reference conversion for major currencies</td>
                 </tr>
               </tbody>
             </table>
@@ -328,7 +328,7 @@ const FinancialCalculators = () => {
               </h3>
               <ul className="space-y-3 text-sm md:text-base text-slate-300 leading-relaxed list-disc list-inside">
                 <li>
-                  <strong>Reducing-Balance Amortization:</strong> Our mortgage and loan engines compute exact monthly principal-and-interest splits assuming standard monthly compounding, matching US Truth in Lending (Reg Z) and UK FCA Representative APR amortization schedules.
+                  <strong>Reducing-Balance Formulas:</strong> Our mortgage and loan engines compute exact monthly principal-and-interest payments and total interest assuming standard monthly compounding, matching US Truth in Lending (Reg Z) and UK FCA Representative APR math.
                 </li>
                 <li>
                   <strong>Multi-Frequency Compounding:</strong> Compare daily (365/yr), monthly (12/yr), quarterly (4/yr), and annual (1/yr) compounding intervals to measure the exact divergence between nominal rate and effective US APY or UK AER.
@@ -374,7 +374,7 @@ const FinancialCalculators = () => {
             </h2>
           </div>
           <p className="text-slate-300 text-sm md:text-base mb-6">
-            Explore our complete library of peer-reviewed US and UK financial tutorials, worked amortization proofs, tax breakdowns, and wealth-building case studies:
+            Explore our complete library of published US and UK financial tutorials, worked amortization proofs, tax breakdowns, and wealth-building case studies:
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
             {financialGuides.map((guide) => (

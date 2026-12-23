@@ -40,14 +40,14 @@ const DiscountShoppingGuide = () => {
     "@type": "BlogPosting",
     "mainEntityOfPage": {
       "@type": "WebPage",
-      "@id": "https://calczoon.com/blog/discount-shopping-guide"
+      "@id": "https://calczoon.com/lifestyle/discount-calculator"
     },
     "headline": "Stacked Discounts: How to Calculate Real Sale Savings",
     "description": "Master the mathematics of smart shopping in the US and UK: calculate true sales discounts, avoid the stacked coupon fallacy, and account for sales tax and VAT.",
     "image": "https://calczoon.com/calczoon-logo-full.png",
     "author": {
       "@type": "Organization",
-      "name": "CalcZoon Editorial & Research Team"
+      "name": "Muhammad Qureshi"
     },
     "publisher": {
       "@type": "Organization",
@@ -66,7 +66,7 @@ const DiscountShoppingGuide = () => {
             <Seo
                 title="Stacked Discounts: How to Calculate Real Sale Savings"
                 description="Master the mathematics of smart shopping in the US and UK: calculate true sales discounts, avoid the stacked coupon fallacy, and account for sales tax and VAT."
-                canonicalUrl="/blog/discount-shopping-guide"
+                canonicalUrl="/lifestyle/discount-calculator"
                 schema={blogSchema}
                 faqSchema={faqItems}
             />
@@ -430,7 +430,7 @@ const DiscountShoppingGuide = () => {
                         </div>
                     </div>
 
-                    <RelatedBlogs currentPath="/blog/discount-shopping-guide" category="lifestyle" />
+                    <RelatedBlogs currentPath="/lifestyle/discount-calculator" category="lifestyle" />
 
                     <div className="mt-12 pt-8 border-t border-slate-800">
                         <RelatedTools category="lifestyle" />

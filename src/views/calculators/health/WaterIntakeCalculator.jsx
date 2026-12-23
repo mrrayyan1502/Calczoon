@@ -459,13 +459,14 @@ const WaterIntakeCalculator = () => {
       <section aria-label="Direct Answer and Editorial Verification" className="mt-8 p-6 bg-slate-900/60 border border-slate-700/80 rounded-xl space-y-3">
         <h2 className="text-lg font-bold text-white">Direct Answer &amp; Formula Summary</h2>
         <p className="text-sm text-slate-300 leading-relaxed">Daily hydration needs are estimated from body weight (~30–35 mL per kg, or 0.5–0.6 fl oz per lb) plus additional fluid for exercise duration and climate. Adequate hydration supports thermoregulation, cognitive focus, and kidney function.</p>
+        <p className="text-xs text-amber-300/90 bg-amber-500/10 border border-amber-500/20 rounded-lg p-3"><strong>Not medical advice:</strong> Hydration estimates are informational only and not medical advice. Formula note: Uses a general dietetic rule of thumb (35 mL/kg + 700 mL/hr exercise), not a formal IOM weight-multiplied guideline (IOM 2004 lists fixed Adequate Intake totals of 3.7 L men / 2.7 L women).</p>
         <div className="pt-2 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400">
           <div>
             <span className="font-semibold text-slate-200">Companion In-Depth Guides: </span>
             <a href="/blog/water-intake-guide" className="text-sky-400 hover:text-sky-300 underline text-sm">Water Intake & Hydration Guide</a> &bull; <a href="/blog/tdee-calculator-guide" className="text-sky-400 hover:text-sky-300 underline text-sm">TDEE Calculator Guide</a>
           </div>
           <div>
-            <span className="text-emerald-400 font-medium">E-E-A-T Verified: </span>
+            <span className="text-emerald-400 font-medium">Formula Reference: </span>
             <a href="/scientific-references" className="text-sky-400 hover:text-sky-300 underline">View Scientific &amp; Mathematical References &rarr;</a>
           </div>
         </div>

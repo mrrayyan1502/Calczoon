@@ -461,10 +461,10 @@ const StatisticsCalculator = () => {
         <div className="pt-2 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400">
           <div>
             <span className="font-semibold text-slate-200">Companion In-Depth Guides: </span>
-            <a href="/blog/sample-vs-population-standard-deviation" className="text-sky-400 hover:text-sky-300 underline text-sm">Standard Deviation: Sample vs. Population Formula</a> &bull; <a href="/blog/statistics-calculator-guide" className="text-sky-400 hover:text-sky-300 underline text-sm">Statistics Calculator Guide</a>
+            <a href="/blog/sample-vs-population-standard-deviation" className="text-sky-400 hover:text-sky-300 underline text-sm">Standard Deviation: Sample vs. Population Formula</a> &bull; <a href="/blog/sample-vs-population-standard-deviation" className="text-sky-400 hover:text-sky-300 underline text-sm">Statistics Calculator Guide</a>
           </div>
           <div>
-            <span className="text-emerald-400 font-medium">E-E-A-T Verified: </span>
+            <span className="text-emerald-400 font-medium">Formula Reference: </span>
             <a href="/scientific-references" className="text-sky-400 hover:text-sky-300 underline">View Scientific &amp; Mathematical References &rarr;</a>
           </div>
         </div>

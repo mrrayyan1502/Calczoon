@@ -14,7 +14,7 @@ const InvestmentRoiGuide = () => {
         "description": "Comprehensive corporate finance guide explaining Return on Investment (ROI), Compound Annual Growth Rate (CAGR), Internal Rate of Return (IRR), and Net Present Value (NPV) with worked numerical case studies.",
         "author": {
             "@type": "Organization",
-            "name": "CalcZoon Editorial Team",
+            "name": "Muhammad Qureshi",
             "url": "https://calczoon.com"
         },
         "publisher": {
@@ -110,7 +110,7 @@ const InvestmentRoiGuide = () => {
                         <div className="flex flex-wrap items-center gap-6 text-slate-400 text-sm mb-8">
                             <div className="flex items-center">
                                 <User className="h-4 w-4 mr-2 text-primary" />
-                                <span>CalcZoon Editorial Team</span>
+                                <span>Muhammad Qureshi</span>
                             </div>
                             <div className="flex items-center">
                                 <Calendar className="h-4 w-4 mr-2 text-primary" />
@@ -646,7 +646,7 @@ const InvestmentRoiGuide = () => {
                                 <h3 className="text-xl font-bold text-white">Put the Formulas to Work with CalcZoon Tools</h3>
                             </div>
                             <p className="text-sm text-slate-300 leading-relaxed">
-                                Explore our full suite of institutional-grade financial calculators to simulate compound wealth accumulation, analyze mortgage amortization schedules, plan retirement nest eggs, and model systematic investments:
+                                Explore our full suite of financial calculators to simulate compound wealth accumulation, estimate monthly mortgage payments, plan retirement nest eggs, and model systematic investments:
                             </p>
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs pt-2">
                                 <Link to="/financial/compound-interest-calculator" className="p-3 bg-slate-950 rounded-lg border border-slate-800 hover:border-emerald-500/50 flex items-center justify-between group transition-colors">

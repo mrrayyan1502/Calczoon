@@ -9,7 +9,7 @@ import RelatedBlogs from '@/components/blog/RelatedBlogs';
 const CompoundInterestBlog = () => {
   const pageTitle = "Compound Interest Guide: APY, AER & Exponential Wealth Math";
   const pageDescription = "Master compound interest math for US 401(k)s, Roth IRAs, and UK ISAs. Compare daily vs. monthly compounding, APY vs. AER, and worked USD ($) and GBP (£) examples.";
-  const canonicalUrl = "/blog/compound-interest-guide";
+  const canonicalUrl = "/financial/compound-interest-calculator";
 
   const faqItems = [
     {
@@ -50,7 +50,7 @@ const CompoundInterestBlog = () => {
     "image": "https://calczoon.com/calczoon-logo-full.png",
     "author": {
       "@type": "Organization",
-      "name": "CalcZoon Editorial & Research Team"
+      "name": "Muhammad Qureshi"
     },
     "publisher": {
       "@type": "Organization",
@@ -291,7 +291,7 @@ const CompoundInterestBlog = () => {
             </div>
           </section>
 
-          <RelatedBlogs currentPath="/blog/compound-interest-guide" category="financial" />
+          <RelatedBlogs currentPath="/financial/compound-interest-calculator" category="financial" />
         </article>
       </div>
     </>

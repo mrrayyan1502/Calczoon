@@ -30,7 +30,7 @@ const BlogPost = () => {
     },
     {
       question: "How much can I contribute to a UK ISA vs a US Roth IRA?",
-      answer: "The UK ISA allowance is £20,000 per tax year across all ISAs. In the US, the standard Roth IRA limit is much smaller ($7,000 under age 50), though 401(k) limits are much higher ($23,500+)."
+      answer: "The UK ISA allowance is £20,000 per tax year across all ISAs. In the US, the standard Roth IRA limit is much smaller ($7,500 under age 50), though 401(k) limits are much higher ($24,500+)."
     }
   ];
 
@@ -106,7 +106,7 @@ const BlogPost = () => {
               A <strong>Roth IRA</strong> and a <strong>UK Stocks & Shares ISA</strong> both use after-tax money. You get no upfront tax deduction, but every dollar or pound of capital gains, dividends, and withdrawals is 100% tax-free.
             </p>
             <p>
-              Where they differ dramatically is flexibility and contribution size. A UK resident can shelter up to <strong>£20,000 every tax year</strong> inside an ISA and withdraw the money at any age—whether for a house deposit, a career break, or early retirement—with zero penalties. By contrast, a US Roth IRA has a much smaller annual cap (around $7,000 for those under 50), income phase-out limits for high earners, and a 10% penalty if you withdraw investment earnings before age 59½.
+              Where they differ dramatically is flexibility and contribution size. A UK resident can shelter up to <strong>£20,000 every tax year</strong> inside an ISA and withdraw the money at any age—whether for a house deposit, a career break, or early retirement—with zero penalties. By contrast, a US Roth IRA has a much smaller annual cap (around $7,500 for those under 50), income phase-out limits for high earners, and a 10% penalty if you withdraw investment earnings before age 59½.
             </p>
 
             <h2 className="text-3xl font-bold text-white mt-12 mb-4">Side-by-Side Comparison Table</h2>
@@ -188,8 +188,8 @@ const BlogPost = () => {
                   </tr>
                   <tr>
                     <td className="p-3 font-medium text-white">Annual Contribution Cap</td>
-                    <td className="p-3">$23,000+ (401k) / $7,000 (Roth IRA)</td>
-                    <td className="p-3">£60,000 (SIPP) / £20,000 (ISA)</td>
+                    <td className="p-3">$24,500 (401k, 2026) / $7,500 (Roth IRA, 2026)</td>
+                    <td className="p-3">£60,000 (SIPP) / £20,000 overall ISA (Cash ISA £12,000 under-65s from 6 Apr 2027; £20,000 age 65+)</td>
                   </tr>
                   <tr>
                     <td className="p-3 font-medium text-white">Early Access Penalty</td>
@@ -233,6 +233,11 @@ const BlogPost = () => {
           </div>
 
           <Faq items={faqItems} />
+          
+          <section aria-label="Official Reference Sources" className="mt-8 pt-6 border-t border-slate-800 text-xs text-slate-400">
+            <p><strong className="text-slate-200">Official Reference Sources:</strong> <a href="https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-ira-contribution-limits" target="_blank" rel="noopener noreferrer" className="text-sky-400 hover:underline">IRS: 401(k) & Roth IRA Limits</a> &bull; <a href="https://www.gov.uk/individual-savings-accounts" target="_blank" rel="noopener noreferrer" className="text-sky-400 hover:underline">GOV.UK: Individual Savings Accounts (ISA)</a> &bull; <a href="https://www.gov.uk/government/publications/reduction-in-the-cash-individual-savings-account-isa-limit/cash-individual-savings-account-isa-limit-reduction" target="_blank" rel="noopener noreferrer" className="text-sky-400 hover:underline">GOV.UK: Cash ISA Limit Reduction (Apr 2027)</a></p>
+          </section>
+
           <RelatedBlogs currentSlug={canonicalUrl} />
         </article>
       </div>

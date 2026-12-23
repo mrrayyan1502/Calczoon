@@ -90,7 +90,7 @@ const BlogPost = () => {
               When you shop for a personal loan—whether to consolidate credit card debt in the US or fund home improvements in the UK—lenders often advertise two different percentages: the interest rate and the APR. Seeing a 7.5% interest rate next to a 9.4% APR can be confusing, and choosing the wrong loan based on the headline rate alone can cost you hundreds of dollars or pounds.
             </p>
             <p>
-              Before signing any loan agreement, run your numbers through our <Link to="/financial/loan-calculator" className="text-primary hover:underline">Loan Calculator</Link> and check how the monthly payment fits your budget with our <Link to="/financial/debt-to-income-calculator" className="text-primary hover:underline">Debt-to-Income Calculator</Link>.
+              Before signing any loan agreement, run your numbers through our <Link to="/financial/loan-calculator" className="text-primary hover:underline">Loan Calculator</Link> and check how the monthly payment fits your budget with our <Link to="/financial-calculators" className="text-primary hover:underline">Debt-to-Income Calculator</Link>.
             </p>
 
             <h2 className="text-3xl font-bold text-white mt-12 mb-4">Interest Rate vs APR: The Core Difference</h2>
@@ -149,8 +149,8 @@ const BlogPost = () => {
                   </tr>
                   <tr>
                     <td className="p-3 border border-slate-700 font-semibold text-white">Total Interest + Fees</td>
-                    <td className="p-3 border border-slate-700">$1,780.96</td>
-                    <td className="p-3 border border-slate-700">$1,531.88</td>
+                    <td className="p-3 border border-slate-700">$1,781.09</td>
+                    <td className="p-3 border border-slate-700">$1,531.86</td>
                   </tr>
                   <tr className="bg-slate-800/40">
                     <td className="p-3 border border-slate-700 font-semibold text-white">True APR</td>
@@ -190,6 +190,11 @@ const BlogPost = () => {
           </div>
 
           <Faq items={faqItems} />
+          
+          <section aria-label="Official Reference Sources" className="mt-8 pt-6 border-t border-slate-800 text-xs text-slate-400">
+            <p><strong className="text-slate-200">Official Reference Sources:</strong> <a href="https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-mortgage-interest-rate-and-an-apr-en-135/" target="_blank" rel="noopener noreferrer" className="text-sky-400 hover:underline">CFPB: Interest Rate vs. APR</a></p>
+          </section>
+
           <RelatedBlogs currentSlug={canonicalUrl} />
         </article>
       </div>

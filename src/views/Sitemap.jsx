@@ -24,7 +24,7 @@ const financialCalculators = [
   { path: '/financial/mortgage-calculator', name: 'Mortgage Calculator — US/UK PITI & Amortization' },
   { path: '/financial/loan-calculator', name: 'Loan Payment & APR Calculator — Monthly Schedules' },
   { path: '/financial/compound-interest-calculator', name: 'Compound Interest Calculator — Multi-Frequency Growth' },
-  { path: '/financial/currency-converter', name: 'Live Currency Converter — 150+ Global FX Rates' },
+  { path: '/financial/currency-converter', name: 'Currency Converter — Daily ECB Reference Rates' },
   { path: '/financial/savings-calculator', name: 'Savings Goal Calculator — HYSA APY & UK ISA Targets' },
   { path: '/financial/retirement-calculator', name: 'Retirement Savings Calculator — 401(k), IRA & SIPP' },
   { path: '/financial/sip-calculator', name: 'DCA & SIP Investment Calculator — Monthly Index Compounding' },
@@ -93,7 +93,7 @@ const Sitemap = () => {
         <div>
           <h1 className="text-3xl md:text-4xl font-bold text-white mb-4">CalcZoon HTML Sitemap &amp; Site Directory</h1>
           <p className="text-slate-300 max-w-4xl leading-relaxed text-sm md:text-base">
-            Welcome to the complete HTML sitemap for CalcZoon.com. Use this structured directory to navigate directly to all 25 active online calculators across Personal Finance, Health &amp; Fitness, Mathematics &amp; Science, and Everyday Lifestyle utilities, alongside our {dynamicBlogPages.length} peer-reviewed educational guides, scientific formula citations, and institutional privacy and legal policies. Every calculator and guide listed below is free to access without registration and executes locally inside your browser.
+            Welcome to the complete HTML sitemap for CalcZoon.com. Use this structured directory to navigate directly to all 25 active online calculators across Personal Finance, Health &amp; Fitness, Mathematics &amp; Science, and Everyday Lifestyle utilities, alongside our {dynamicBlogPages.length} published educational guides, scientific formula citations, and institutional privacy and legal policies. Every calculator and guide listed below is free to access without registration and executes locally inside your browser.
           </p>
         </div>
 
@@ -102,7 +102,7 @@ const Sitemap = () => {
             <div>
               <PageList
                 title="Core Platform, Trust &amp; Policy Pages"
-                description="Institutional overview, 4-step verification methodology, scientific citations, privacy compliance, and editorial contact channels."
+                description="Institutional overview, automated unit testing methodology, scientific citations, privacy compliance, and editorial contact channels."
                 pages={mainPages}
               />
               <PageList
@@ -114,7 +114,7 @@ const Sitemap = () => {
             <div>
               <PageList
                 title="Financial Calculators (7 Tools)"
-                description="Actuarial debt amortization, compound savings, retirement forecasting, dollar-cost averaging, and live FX conversion tools."
+                description="Actuarial debt math, compound savings, retirement forecasting, dollar-cost averaging, and daily ECB reference FX conversion tools."
                 pages={financialCalculators}
               />
               <PageList

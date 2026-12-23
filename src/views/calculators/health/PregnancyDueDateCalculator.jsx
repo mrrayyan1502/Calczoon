@@ -446,7 +446,8 @@ const PregnancyDueDateCalculator = () => {
                 <p><strong>Cycle Duration:</strong> 32 days (4 days longer than standard 28-day baseline)</p>
                 <p><strong>Standard 280-Day Date:</strong> January 15, 2027</p>
                 <p><strong>Cycle Length Adjustment:</strong> Add 4 days to account for late ovulation on Day 18</p>
-                <div className="pt-2 border-t border-slate-800">
+                <p className="text-xs text-amber-300/90 bg-amber-500/10 border border-amber-500/20 rounded-lg p-3"><strong>Not medical advice:</strong> Estimated due dates are informational only and do not replace prenatal care or ultrasound dating from a qualified OB/GYN or midwife. Sources: ACOG Committee Opinion No. 700 (2017); Naegele (1812); Parikh RM (2007).</p>
+        <div className="pt-2 border-t border-slate-800">
                   <p className="text-emerald-300 font-semibold">Adjusted Estimated Due Date (EDD): January 19, 2027</p>
                   <p className="text-slate-300 text-xs mt-1">Clinical Note: Prevents premature post-date induction scheduling by accurately reflecting a 4-day later ovulation.</p>
                 </div>
@@ -496,10 +497,10 @@ const PregnancyDueDateCalculator = () => {
         <div className="pt-2 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400">
           <div>
             <span className="font-semibold text-slate-200">Companion In-Depth Guides: </span>
-            <a href="/blog/pregnancy-due-date-naegele-vs-ivf-guide" className="text-sky-400 hover:text-sky-300 underline text-sm">Pregnancy Due Date: Naegele's Rule vs. IVF Transfer</a> &bull; <a href="/blog/pregnancy-health-guide" className="text-sky-400 hover:text-sky-300 underline text-sm">Pregnancy Health & Trimester Guide</a>
+            <a href="/blog/pregnancy-due-date-naegele-vs-ivf-guide" className="text-sky-400 hover:text-sky-300 underline text-sm">Pregnancy Due Date: Naegele's Rule vs. IVF Transfer</a> &bull; <a href="/blog/pregnancy-due-date-naegele-vs-ivf-guide" className="text-sky-400 hover:text-sky-300 underline text-sm">Pregnancy Health & Trimester Guide</a>
           </div>
           <div>
-            <span className="text-emerald-400 font-medium">E-E-A-T Verified: </span>
+            <span className="text-emerald-400 font-medium">Formula Reference: </span>
             <a href="/scientific-references" className="text-sky-400 hover:text-sky-300 underline">View Scientific &amp; Mathematical References &rarr;</a>
           </div>
         </div>

@@ -47,7 +47,7 @@ const CryptoProfitGuide = () => {
     "image": "https://calczoon.com/calczoon-logo-full.png",
     "author": {
       "@type": "Organization",
-      "name": "CalcZoon Editorial & Research Team"
+      "name": "Muhammad Qureshi"
     },
     "publisher": {
       "@type": "Organization",
@@ -358,7 +358,12 @@ const CryptoProfitGuide = () => {
                         </div>
                     </div>
 
-                    <RelatedBlogs currentPath="/blog/crypto-profit-guide" category="financial" />
+                    
+          <section aria-label="Official Reference Sources" className="mt-8 pt-6 border-t border-slate-800 text-xs text-slate-400">
+            <p><strong className="text-slate-200">Official Reference Sources:</strong> <a href="https://www.irs.gov/individuals/international-taxpayers/frequently-asked-questions-on-virtual-currency-transactions" target="_blank" rel="noopener noreferrer" className="text-sky-400 hover:underline">IRS: Digital Assets & Virtual Currency</a> &bull; <a href="https://www.gov.uk/guidance/check-if-you-need-to-pay-tax-when-you-sell-cryptoassets" target="_blank" rel="noopener noreferrer" className="text-sky-400 hover:underline">GOV.UK: HMRC Cryptoassets Tax</a></p>
+          </section>
+
+          <RelatedBlogs currentPath="/blog/crypto-profit-guide" category="financial" />
 
                     <div className="mt-12 pt-8 border-t border-slate-800">
                         <RelatedTools category="financial" />

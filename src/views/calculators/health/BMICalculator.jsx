@@ -112,14 +112,15 @@ const BMICalculator = () => {
       <div className="w-full max-w-7xl mx-auto py-8 px-4">
         <PageHeader title={pageTitle} description={pageDescription} icon={HeartPulse} />
 
-        {/* GEO / AEO Direct Answer & E-E-A-T Verification Callout */}
+        {/* GEO / AEO Direct Answer & Formula Reference Callout */}
         <div className="mb-8 p-5 rounded-2xl bg-slate-900/70 border border-emerald-500/30 space-y-3">
           <p className="text-sm md:text-base text-slate-200 leading-relaxed">
             <strong>Direct Answer &amp; Formula Summary:</strong> Body Mass Index (BMI) measures adult weight relative to height using the metric equation <code>BMI = Weight (kg) ÷ [Height (m)]²</code> or the US/UK imperial formula <code>BMI = 703 × Weight (lbs) ÷ [Height (in)]²</code>. Under World Health Organization (WHO), CDC, and NHS clinical benchmarks, a normal adult BMI ranges from 18.5 to 24.9 kg/m².
           </p>
           <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800 text-xs text-slate-400">
             <span className="text-emerald-400 font-semibold">✓ Verified by CalcZoon Mathematical &amp; Clinical Research Team</span>
-            <div className="flex flex-wrap gap-3">
+            <p className="text-xs text-amber-300/90 bg-amber-500/10 border border-amber-500/20 rounded-lg p-3 mb-3"><strong>Not medical advice:</strong> BMI is a general screening ratio (weight in kg / height in m^2) and does not replace a clinical evaluation by a doctor. Source: WHO (1995) & CDC adult BMI classifications.</p>
+          <div className="flex flex-wrap gap-3">
               <Link to="/scientific-references" className="text-sky-400 hover:underline font-medium">Formula Standards &amp; Citations &rarr;</Link>
               <Link to="/about" className="text-slate-300 hover:underline">Editorial Methodology &rarr;</Link>
             </div>
@@ -378,7 +379,7 @@ const BMICalculator = () => {
                   <span className="font-bold text-emerald-400 group-hover:text-emerald-300 block mb-1">Understanding BMI: Clinical History, Ranges &amp; Health &rarr;</span>
                   <span className="text-xs text-slate-300">Explore Quetelet&apos;s index derivation, WHO/CDC/NHS thresholds, muscularity limitations, and waist-to-height ratios.</span>
                 </Link>
-                <Link to="/blog/body-fat-percentage-guide" className="p-4 bg-slate-900/80 hover:bg-slate-900 border border-emerald-500/30 hover:border-emerald-400 rounded-xl transition-all block group">
+                <Link to="/blog/us-navy-body-fat-formula-accuracy" className="p-4 bg-slate-900/80 hover:bg-slate-900 border border-emerald-500/30 hover:border-emerald-400 rounded-xl transition-all block group">
                   <span className="font-bold text-emerald-400 group-hover:text-emerald-300 block mb-1">Body Fat Percentage Guide: Measurement Methods &amp; Health &rarr;</span>
                   <span className="text-xs text-slate-300">Compare BMI against body fat percentage, essential vs. visceral fat, and healthy male/female ranges.</span>
                 </Link>

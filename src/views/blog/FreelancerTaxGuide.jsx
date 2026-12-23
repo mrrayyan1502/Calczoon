@@ -47,7 +47,7 @@ const FreelancerTaxGuide = () => {
         "image": "https://calczoon.com/calczoon-logo-full.png",
         "author": {
             "@type": "Organization",
-            "name": "CalcZoon Editorial Team"
+            "name": "Muhammad Qureshi"
         },
         "publisher": {
             "@type": "Organization",
@@ -85,7 +85,7 @@ const FreelancerTaxGuide = () => {
                         <div className="flex flex-wrap items-center gap-6 text-slate-400 text-sm mb-8">
                             <div className="flex items-center">
                                 <User className="h-4 w-4 mr-2 text-primary" />
-                                <span>CalcZoon Editorial Team</span>
+                                <span>Muhammad Qureshi</span>
                             </div>
                             <div className="flex items-center">
                                 <Calendar className="h-4 w-4 mr-2 text-primary" />
@@ -228,7 +228,12 @@ const FreelancerTaxGuide = () => {
                     </div>
 
                     <div className="mt-16 pt-8 border-t border-slate-800">
-                        <RelatedBlogs currentSlug="freelancer-tax-guide" />
+                        
+          <section aria-label="Official Reference Sources" className="mt-8 pt-6 border-t border-slate-800 text-xs text-slate-400">
+            <p><strong className="text-slate-200">Official Reference Sources:</strong> <a href="https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes" target="_blank" rel="noopener noreferrer" className="text-sky-400 hover:underline">IRS: Self-Employment Tax</a> &bull; <a href="https://www.gov.uk/self-assessment-tax-returns" target="_blank" rel="noopener noreferrer" className="text-sky-400 hover:underline">GOV.UK: Self Assessment Tax Returns</a></p>
+          </section>
+
+          <RelatedBlogs currentSlug="freelancer-tax-guide" />
                         <RelatedTools category="finance" />
                     </div>
                 </article>

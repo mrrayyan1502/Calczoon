@@ -47,7 +47,7 @@ const SavingsBlog = () => {
         "image": "https://calczoon.com/calczoon-logo-full.png",
         "author": {
             "@type": "Organization",
-            "name": "CalcZoon Editorial Team"
+            "name": "Muhammad Qureshi"
         },
         "publisher": {
             "@type": "Organization",
@@ -85,7 +85,7 @@ const SavingsBlog = () => {
                         <div className="flex flex-wrap items-center gap-6 text-slate-400 text-sm mb-8">
                             <div className="flex items-center">
                                 <User className="h-4 w-4 mr-2 text-primary" />
-                                <span>CalcZoon Editorial Team</span>
+                                <span>Muhammad Qureshi</span>
                             </div>
                             <div className="flex items-center">
                                 <Calendar className="h-4 w-4 mr-2 text-primary" />
@@ -109,7 +109,7 @@ const SavingsBlog = () => {
 
                         <div className="p-6 bg-slate-900/80 border-l-4 border-primary rounded-r-xl mb-8">
                             <p className="text-slate-200 text-base leading-relaxed m-0">
-                                <strong className="text-white">Direct Answer:</strong> Reaching a savings goal depends on three levers: your starting principal, your monthly contribution, and your account's APY (US) or AER (UK). Saving $500 per month at 4.5% APY builds $19,215 in 3 years, while &pound;400 per month at 4.5% AER builds &pound;15,372—with compound interest contributing over $1,215 or &pound;972 in free growth.
+                                <strong className="text-white">Direct Answer:</strong> Reaching a savings goal depends on three levers: your starting principal, your monthly contribution, and your account's APY (US) or AER (UK). Saving $500 per month at 4.5% APY builds $19,233 in 3 years, while &pound;400 per month at 4.5% AER builds &pound;15,372—with compound interest contributing over $1,215 or &pound;972 in free growth.
                             </p>
                         </div>
                     </header>
@@ -152,30 +152,30 @@ const SavingsBlog = () => {
                                     <tr className="bg-slate-950/50">
                                         <td className="p-4 font-medium text-white">$250 / &pound;250</td>
                                         <td className="p-4">3,063</td>
-                                        <td className="p-4">9,608</td>
+                                        <td className="p-4">9,617</td>
                                         <td className="p-4 font-semibold text-white">16,786</td>
                                         <td className="p-4 text-emerald-400">1,786</td>
                                     </tr>
                                     <tr className="bg-slate-900/30">
                                         <td className="p-4 font-medium text-white">$500 / &pound;500</td>
-                                        <td className="p-4">6,126</td>
-                                        <td className="p-4">19,215</td>
-                                        <td className="p-4 font-semibold text-white">33,572</td>
-                                        <td className="p-4 text-emerald-400">3,572</td>
+                                        <td className="p-4">6,125</td>
+                                        <td className="p-4">19,233</td>
+                                        <td className="p-4 font-semibold text-white">33,573</td>
+                                        <td className="p-4 text-emerald-400">3,573</td>
                                     </tr>
                                     <tr className="bg-slate-950/50">
                                         <td className="p-4 font-medium text-white">$1,000 / &pound;1,000</td>
                                         <td className="p-4">12,251</td>
-                                        <td className="p-4">38,430</td>
-                                        <td className="p-4 font-semibold text-white">67,145</td>
-                                        <td className="p-4 text-emerald-400">7,145</td>
+                                        <td className="p-4">38,466</td>
+                                        <td className="p-4 font-semibold text-white">67,146</td>
+                                        <td className="p-4 text-emerald-400">7,146</td>
                                     </tr>
                                     <tr className="bg-slate-900/30">
                                         <td className="p-4 font-medium text-white">$1,500 / &pound;1,500</td>
-                                        <td className="p-4">18,377</td>
-                                        <td className="p-4">57,645</td>
-                                        <td className="p-4 font-semibold text-white">100,717</td>
-                                        <td className="p-4 text-emerald-400">10,717</td>
+                                        <td className="p-4">18,376</td>
+                                        <td className="p-4">57,699</td>
+                                        <td className="p-4 font-semibold text-white">100,718</td>
+                                        <td className="p-4 text-emerald-400">10,718</td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -235,7 +235,7 @@ const SavingsBlog = () => {
 
                         <h2>UK vs. USA High-Yield Savings Benchmarks</h2>
                         <p>
-                            Whether you are building an emergency fund in New York or saving for a house deposit in Manchester, the underlying compound-interest math is identical, but account structures and tax wrappers differ sharply between the United States and the United Kingdom. In the US, high-yield savings accounts (HYSAs) quote an Annual Percentage Yield (APY), which already reflects daily or monthly compounding, whereas UK banks quote an Annual Equivalent Rate (AER) alongside a gross rate. Interest earned in a standard US HYSA is taxed as ordinary federal and state income, while UK savers can shelter up to £20,000 per tax year inside a Cash ISA (Individual Savings Account) completely free of income tax, or rely on the Personal Savings Allowance (£1,000 for basic-rate taxpayers, £500 for higher-rate taxpayers).
+                            Whether you are building an emergency fund in New York or saving for a house deposit in Manchester, the underlying compound-interest math is identical, but account structures and tax wrappers differ sharply between the United States and the United Kingdom. In the US, high-yield savings accounts (HYSAs) quote an Annual Percentage Yield (APY), which already reflects daily or monthly compounding, whereas UK banks quote an Annual Equivalent Rate (AER) alongside a gross rate. Interest earned in a standard US HYSA is taxed as ordinary federal and state income, while UK savers can shelter up to £20,000 in 2026–27 inside a Cash ISA (from 6 April 2027, the Cash ISA limit is £12,000 for under-65s and £20,000 for age 65+, while the overall ISA limit remains £20,000) completely free of income tax, or rely on the Personal Savings Allowance (£1,000 for basic-rate taxpayers, £500 for higher-rate taxpayers).
                         </p>
                         <p>
                             To project your balance accurately, use the standard future value of a series formula: FV = P × (1 + r/n)^(n×t) + PMT × [((1 + r/n)^(n×t) - 1) / (r/n)], where P is your initial deposit, PMT is your monthly contribution, r is the annual nominal rate as a decimal, n is the number of compounding periods per year (typically 12 for monthly), and t is the time in years.
@@ -259,12 +259,12 @@ const SavingsBlog = () => {
                                     <tr>
                                         <td className="p-3 font-medium text-white">Deposit Protection</td>
                                         <td className="p-3">FDIC up to $250,000 per bank</td>
-                                        <td className="p-3">FSCS up to £85,000 per institution</td>
+                                        <td className="p-3">FSCS up to £120,000 per eligible person</td>
                                     </tr>
                                     <tr>
                                         <td className="p-3 font-medium text-white">Tax-Free Wrapper</td>
                                         <td className="p-3">None for standard cash savings</td>
-                                        <td className="p-3">Cash ISA (£20,000/yr allowance)</td>
+                                        <td className="p-3">Cash ISA (£20,000/yr in 2026–27; from 6 April 2027: £12,000 under-65s, £20,000 age 65+, £20,000 overall ISA)</td>
                                     </tr>
                                     <tr>
                                         <td className="p-3 font-medium text-white">Typical Comp. Frequency</td>
@@ -307,7 +307,7 @@ const SavingsBlog = () => {
                                 Enter your target amount, starting balance, and interest rate in our Savings Goal Calculator to see your exact monthly deposit and completion date.
                             </p>
                             <Link
-                                to="/finance/savings-calculator"
+                                to="/financial/savings-calculator"
                                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary text-slate-950 font-bold hover:bg-primary/90 transition-colors"
                             >
                                 <Calculator className="h-4 w-4" /> Open Savings Calculator <ArrowRight className="h-4 w-4" />
@@ -316,7 +316,12 @@ const SavingsBlog = () => {
                     </div>
 
                     <div className="mt-16 pt-8 border-t border-slate-800">
-                        <RelatedBlogs currentSlug="savings-goal-guide" />
+                        
+          <section aria-label="Official Reference Sources" className="mt-8 pt-6 border-t border-slate-800 text-xs text-slate-400">
+            <p><strong className="text-slate-200">Official Reference Sources:</strong> <a href="https://www.fdic.gov/resources/deposit-insurance/" target="_blank" rel="noopener noreferrer" className="text-sky-400 hover:underline">FDIC: Deposit Insurance</a> &bull; <a href="https://www.fscs.org.uk/what-we-cover/banks-building-societies/" target="_blank" rel="noopener noreferrer" className="text-sky-400 hover:underline">UK FSCS: Savings Protection</a> &bull; <a href="https://www.gov.uk/government/publications/reduction-in-the-cash-individual-savings-account-isa-limit/cash-individual-savings-account-isa-limit-reduction" target="_blank" rel="noopener noreferrer" className="text-sky-400 hover:underline">GOV.UK: Cash ISA Limit Reduction (Apr 2027)</a></p>
+          </section>
+
+          <RelatedBlogs currentSlug="savings-goal-guide" />
                         <RelatedTools category="finance" />
                     </div>
                 </article>

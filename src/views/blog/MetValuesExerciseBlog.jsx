@@ -255,6 +255,11 @@ const BlogPost = () => {
           </div>
 
           <Faq items={faqItems} />
+          
+          <section aria-label="Official Reference Sources" className="mt-8 pt-6 border-t border-slate-800 text-xs text-slate-400">
+            <p><strong className="text-slate-200">Official Reference Sources:</strong> <a href="https://pacompendium.com/" target="_blank" rel="noopener noreferrer" className="text-sky-400 hover:underline">Compendium of Physical Activities</a> &bull; <a href="https://www.cdc.gov/physical-activity-basics/measuring/index.html" target="_blank" rel="noopener noreferrer" className="text-sky-400 hover:underline">CDC: Measuring Physical Activity Intensity</a></p>
+          </section>
+
           <RelatedBlogs currentSlug={canonicalUrl} />
         </article>
       </div>

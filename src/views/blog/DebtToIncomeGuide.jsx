@@ -47,7 +47,7 @@ const DebtToIncomeGuide = () => {
     "image": "https://calczoon.com/calczoon-logo-full.png",
     "author": {
       "@type": "Organization",
-      "name": "CalcZoon Editorial & Research Team"
+      "name": "Muhammad Qureshi"
     },
     "publisher": {
       "@type": "Organization",
@@ -416,7 +416,12 @@ const DebtToIncomeGuide = () => {
                         </div>
                     </div>
 
-                    <RelatedBlogs currentPath="/blog/debt-to-income-guide" category="financial" />
+                    
+          <section aria-label="Official Reference Sources" className="mt-8 pt-6 border-t border-slate-800 text-xs text-slate-400">
+            <p><strong className="text-slate-200">Official Reference Sources:</strong> <a href="https://www.consumerfinance.gov/ask-cfpb/what-is-a-debt-to-income-ratio-en-1791/" target="_blank" rel="noopener noreferrer" className="text-sky-400 hover:underline">CFPB: What is a Debt-to-Income Ratio?</a></p>
+          </section>
+
+          <RelatedBlogs currentPath="/blog/debt-to-income-guide" category="financial" />
 
                     <div className="mt-12 pt-8 border-t border-slate-800">
                         <RelatedTools category="financial" />

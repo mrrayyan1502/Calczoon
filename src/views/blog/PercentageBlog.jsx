@@ -10,7 +10,7 @@ import RelatedTools from '@/components/calculators/tdee/RelatedTools';
 const PercentageBlog = () => {
     const pageTitle = "Percentage Calculator Guide: Percentage Change, Discounts & Reverse Math";
     const pageDescription = "Master percentage formulas in USD ($) and GBP (£): how to calculate X% of Y, percentage increase/decrease, and reverse percentages for retail discounts and VAT.";
-    const canonicalUrl = "/blog/percentage-calculator-guide";
+    const canonicalUrl = "/blog/profit-margin-vs-markup-formula";
 
     const faqItems = [
         {
@@ -47,7 +47,7 @@ const PercentageBlog = () => {
         "image": "https://calczoon.com/calczoon-logo-full.png",
         "author": {
             "@type": "Organization",
-            "name": "CalcZoon Editorial Team"
+            "name": "Muhammad Qureshi"
         },
         "publisher": {
             "@type": "Organization",
@@ -85,7 +85,7 @@ const PercentageBlog = () => {
                         <div className="flex flex-wrap items-center gap-6 text-slate-400 text-sm mb-8">
                             <div className="flex items-center">
                                 <User className="h-4 w-4 mr-2 text-primary" />
-                                <span>CalcZoon Editorial Team</span>
+                                <span>Muhammad Qureshi</span>
                             </div>
                             <div className="flex items-center">
                                 <Calendar className="h-4 w-4 mr-2 text-primary" />

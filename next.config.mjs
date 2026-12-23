@@ -364,12 +364,38 @@ const nextConfig = {
       },
       {
         source: '/blog/what-is-body-fat-percentage',
-        destination: '/blog/body-fat-percentage-guide',
+        destination: '/blog/us-navy-body-fat-formula-accuracy',
         permanent: true,
       },
       {
         source: '/blog/how-to-save-on-mortgage',
-        destination: '/blog/mortgage-payoff-guide',
+        destination: '/blog/extra-mortgage-payment-interest-savings',
+        permanent: true,
+      },
+      // Step 4B: 5 Merged Blog Guides -> Permanent 301 Redirects
+      {
+        source: '/blog/sip-calculator-guide',
+        destination: '/blog/dollar-cost-averaging-vs-lump-sum-guide',
+        permanent: true,
+      },
+      {
+        source: '/blog/body-fat-percentage-guide',
+        destination: '/blog/us-navy-body-fat-formula-accuracy',
+        permanent: true,
+      },
+      {
+        source: '/blog/mortgage-payoff-guide',
+        destination: '/blog/extra-mortgage-payment-interest-savings',
+        permanent: true,
+      },
+      {
+        source: '/blog/calories-burned-guide',
+        destination: '/blog/met-values-exercise-chart-guide',
+        permanent: true,
+      },
+      {
+        source: '/blog/pregnancy-health-guide',
+        destination: '/blog/pregnancy-due-date-naegele-vs-ivf-guide',
         permanent: true,
       },
     ];

@@ -22,7 +22,7 @@ const directoryFaqs = [
   {
     question: 'What mathematical and clinical standards back CalcZoon calculators?',
     answer:
-      'Our financial calculators implement standard actuarial reducing-balance amortization and compound interest formulas used by US and UK banking institutions. Our health calculators use peer-reviewed clinical equations, including the Mifflin-St Jeor BMR equation (1990), the U.S. Navy circumference body fat method (Hodgdon & Beckett, 1984), WHO BMI cutoffs, Ainsworth Compendium MET values, and ACOG/NHS pregnancy dating guidelines.',
+      'Our financial calculators implement standard actuarial reducing-balance amortization and compound interest formulas used by US and UK banking institutions. Our health calculators use published clinical equations, including the Mifflin-St Jeor BMR equation (1990), the U.S. Navy circumference body fat method (Hodgdon & Beckett, 1984), WHO BMI cutoffs, Ainsworth Compendium MET values, and ACOG/NHS pregnancy dating guidelines.',
   },
   {
     question: 'Can I view the exact formula and worked examples on every calculator page?',
@@ -54,7 +54,7 @@ const Calculators = () => {
     <>
       <Seo
         title="All 25 Free Online Calculators: Finance, Health & Math | CalcZoon"
-        description="Browse CalcZoon's complete directory of 25 free, peer-reviewed online calculators across personal finance, health and fitness, mathematics, and everyday planning."
+        description="Browse CalcZoon's complete directory of 25 free, published online calculators across personal finance, health and fitness, mathematics, and everyday planning."
         canonicalUrl="/calculators"
         schema={faqSchema}
       />
@@ -67,7 +67,7 @@ const Calculators = () => {
         >
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-bold uppercase tracking-wider mb-4">
             <Calculator className="w-4 h-4" />
-            25 Active Peer-Reviewed Tools
+            25 Active Published Tools
           </div>
           <h1 className="text-4xl md:text-5xl font-extrabold text-white mb-6">
             Complete Directory of Free Online Calculators
@@ -87,10 +87,10 @@ const Calculators = () => {
         </p>
         <h3 className="text-xl font-semibold text-white">Four Core Pillars Built for UK &amp; USA (Tier-1) Accuracy</h3>
         <p>
-          Our <strong>Financial Calculators</strong> cover the full spectrum of personal wealth management. Use our Mortgage Calculator and Loan Calculator to compare Annual Percentage Rate (APR) borrowing costs, model extra principal payments, and inspect full amortization schedules. Our Compound Interest, Savings, Retirement, and Dollar-Cost Averaging (SIP) calculators empower US savers planning 401(k) and Roth IRA contributions alongside UK savers optimizing Cash ISAs, Stocks &amp; Shares ISAs, and SIPPs. Our Currency Converter uses live mid-market exchange rates so you can spot hidden retail bank markups and Dynamic Currency Conversion (DCC) fees before sending international transfers.
+          Our <strong>Financial Calculators</strong> cover the full spectrum of personal wealth management. Use our Mortgage Calculator and Loan Calculator to compare Annual Percentage Rate (APR) borrowing costs, estimate monthly payments, and calculate total interest. Our Compound Interest, Savings, Retirement, and Dollar-Cost Averaging (SIP) calculators empower US savers planning 401(k) and Roth IRA contributions alongside UK savers optimizing Cash ISAs, Stocks &amp; Shares ISAs, and SIPPs. Our Currency Converter uses daily ECB reference exchange rates so you can spot hidden retail bank markups and Dynamic Currency Conversion (DCC) fees before sending international transfers.
         </p>
         <p>
-          Our <strong>Health &amp; Fitness Calculators</strong> are anchored in peer-reviewed clinical literature and consensus medical guidelines. Rather than relying on generic fitness-tracker estimates, our TDEE and Macro calculators implement the Mifflin-St Jeor and Katch-McArdle equations. Our Body Fat Calculator uses the U.S. Navy circumference protocol, our Calories Burned Calculator draws directly from the Compendium of Physical Activities MET values, and our Pregnancy Due Date Calculator incorporates Naegele's Rule, Parikh's Formula, and ACOG Committee Opinion No. 700. Every health formula is documented on our <a href="/scientific-references" className="text-sky-400 hover:underline">Scientific &amp; Mathematical References</a> page.
+          Our <strong>Health &amp; Fitness Calculators</strong> are anchored in published clinical literature and consensus medical guidelines. Rather than relying on generic fitness-tracker estimates, our TDEE and Macro calculators implement the Mifflin-St Jeor and Katch-McArdle equations. Our Body Fat Calculator uses the U.S. Navy circumference protocol, our Calories Burned Calculator draws directly from the Compendium of Physical Activities MET values, and our Pregnancy Due Date Calculator incorporates Naegele's Rule, Parikh's Formula, and ACOG Committee Opinion No. 700. Every health formula is documented on our <a href="/scientific-references" className="text-sky-400 hover:underline">Scientific &amp; Mathematical References</a> page.
         </p>
         <p>
           Our <strong>Math &amp; Science Calculators</strong> and <strong>Lifestyle &amp; Everyday Tools</strong> bring the same rigor to academic, business, and daily tasks. Students, engineers, and small-business owners can compute exact sample vs. population standard deviation (with Bessel's correction), solve triangles via Heron's formula, simplify fractions, or calculate retail profit margins and markups. Meanwhile, our Fuel Cost Calculator and Unit Converter bridge the gap between US Customary units (gallons, miles, pounds, fluid ounces) and UK Imperial or Metric (SI) standards. Explore any category above to get started, or visit our <a href="/blog" className="text-sky-400 hover:underline">in-depth educational guides</a> for worked examples.
@@ -131,7 +131,7 @@ const Calculators = () => {
                   </td>
                   <td className="p-3.5">7 Calculators</td>
                   <td className="p-3.5">
-                    Reducing-balance loan amortization, periodic compound growth, 401(k)/ISA safe withdrawal modeling, live FX conversion
+                    Reducing-balance loan math, periodic compound growth, 401(k)/ISA safe withdrawal modeling, daily ECB FX conversion
                   </td>
                   <td className="p-3.5">
                     US/UK mortgages, APR loan payments, retirement nest eggs, monthly DCA index portfolios, and HYSA/ISA savings goals
@@ -230,7 +230,7 @@ const Calculators = () => {
                   <Link to="/blog/extra-mortgage-payment-interest-savings" className="text-emerald-400 hover:underline font-semibold">
                     Extra Mortgage Payment Interest Savings Guide
                   </Link>{' '}
-                  to shave years off your amortization schedule.
+                  to reduce total mortgage interest.
                 </span>
               </li>
               <li className="flex items-start gap-2.5">

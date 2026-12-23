@@ -9,7 +9,7 @@ import RelatedBlogs from '@/components/blog/RelatedBlogs';
 const FinancialWellnessGuide = () => {
   const pageTitle = "Financial Wellness Guide: Budgeting, Debt Payoff & Wealth Milestones";
   const pageDescription = "A practical US and UK financial wellness blueprint covering the 50/30/20 budget, emergency funds, high-APR debt elimination, and 401(k)/ISA investing with USD & GBP examples.";
-  const canonicalUrl = "/blog/financial-wellness-guide";
+  const canonicalUrl = "/blog/retirement-planning-guide";
 
   const faqItems = [
     {
@@ -50,7 +50,7 @@ const FinancialWellnessGuide = () => {
     "image": "https://calczoon.com/calczoon-logo-full.png",
     "author": {
       "@type": "Organization",
-      "name": "CalcZoon Editorial & Research Team"
+      "name": "Muhammad Qureshi"
     },
     "publisher": {
       "@type": "Organization",
@@ -250,7 +250,7 @@ const FinancialWellnessGuide = () => {
             </div>
           </section>
 
-          <RelatedBlogs currentPath="/blog/financial-wellness-guide" category="financial" />
+          <RelatedBlogs currentPath="/blog/retirement-planning-guide" category="financial" />
         </article>
       </div>
     </>

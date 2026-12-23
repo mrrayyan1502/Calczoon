@@ -27,7 +27,8 @@ import {
   convertUnit,
   calculateFuelCost,
   calculatePregnancyDueDate,
-} from '../src/lib/engines/index.js';
+  HEALTH_FORMULA_SOURCES,
+} from '../src/lib/calculatorFormulas.js';
 
 describe('CalcZoon Phase 2B — Automated Calculator Accuracy Suite', () => {
 
@@ -625,6 +626,46 @@ describe('CalcZoon Phase 2B — Automated Calculator Accuracy Suite', () => {
       }
     });
     });
+
+  describe('26. Step-2 Mortgage 6.75% Table, 15yr vs 30yr & Health Formula Sources', () => {
+    test('6.75% 30-year monthly P&I for 160k..800k matches exact amortization values', () => {
+      const expected = [
+        [160000, 1037.76],
+        [200000, 1297.20],
+        [240000, 1556.64],
+        [280000, 1816.07],
+        [320000, 2075.51],
+        [400000, 2594.39],
+        [480000, 3113.27],
+        [600000, 3891.59],
+        [720000, 4669.91],
+        [800000, 5188.78],
+      ];
+      for (const [principal, monthly] of expected) {
+        const res = calculateMortgage({ homePrice: principal, downPayment: 0, interestRate: 6.75, loanTermYears: 30 });
+        assert.equal(res.monthlyPayment, monthly);
+      }
+    });
+
+    test('225,000 at 5% for 15 years: 1779.29 monthly, ~95,271 interest, ~114,554 saved vs 30 years', () => {
+      const m15 = calculateMortgage({ homePrice: 225000, downPayment: 0, interestRate: 5.0, loanTermYears: 15 });
+      const m30 = calculateMortgage({ homePrice: 225000, downPayment: 0, interestRate: 5.0, loanTermYears: 30 });
+      assert.equal(m15.monthlyPayment, 1779.29);
+      assert.equal(Math.round(m15.totalInterest), 95271);
+      assert.equal(Math.round(m30.totalInterest - m15.totalInterest), 114554);
+    });
+
+    test('HEALTH_FORMULA_SOURCES documents all 7 health calculators and flags unverified rule of thumb', () => {
+      assert.equal(HEALTH_FORMULA_SOURCES.bmi.verified, true);
+      assert.equal(HEALTH_FORMULA_SOURCES.tdee_mifflin.verified, true);
+      assert.equal(HEALTH_FORMULA_SOURCES.tdee_katch.verified, true);
+      assert.equal(HEALTH_FORMULA_SOURCES.macros.verified, true);
+      assert.equal(HEALTH_FORMULA_SOURCES.body_fat_navy.verified, true);
+      assert.equal(HEALTH_FORMULA_SOURCES.calories_burned.verified, true);
+      assert.equal(HEALTH_FORMULA_SOURCES.pregnancy_due_date.verified, true);
+      assert.equal(HEALTH_FORMULA_SOURCES.water_intake.verified, false);
+    });
+  });
 
 });
 

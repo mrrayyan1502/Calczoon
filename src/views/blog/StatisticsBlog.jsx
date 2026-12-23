@@ -10,7 +10,7 @@ import RelatedTools from '@/components/calculators/tdee/RelatedTools';
 const StatisticsBlog = () => {
     const pageTitle = "Statistics Calculator Guide: Mean, Median, Mode & Standard Deviation";
     const pageDescription = "Learn how to calculate mean, median, mode, variance, and standard deviation with worked UK and US examples in GBP (£) and USD ($), plus when to use sample vs. population formulas.";
-    const canonicalUrl = "/blog/statistics-calculator-guide";
+    const canonicalUrl = "/blog/sample-vs-population-standard-deviation";
 
     const faqItems = [
         {
@@ -47,7 +47,7 @@ const StatisticsBlog = () => {
         "image": "https://calczoon.com/calczoon-logo-full.png",
         "author": {
             "@type": "Organization",
-            "name": "CalcZoon Editorial Team"
+            "name": "Muhammad Qureshi"
         },
         "publisher": {
             "@type": "Organization",
@@ -85,7 +85,7 @@ const StatisticsBlog = () => {
                         <div className="flex flex-wrap items-center gap-6 text-slate-400 text-sm mb-8">
                             <div className="flex items-center">
                                 <User className="h-4 w-4 mr-2 text-primary" />
-                                <span>CalcZoon Editorial Team</span>
+                                <span>Muhammad Qureshi</span>
                             </div>
                             <div className="flex items-center">
                                 <Calendar className="h-4 w-4 mr-2 text-primary" />
