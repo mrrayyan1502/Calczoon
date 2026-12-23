@@ -85,7 +85,7 @@ const DebtToIncomeGuide = () => {
                         <div className="flex flex-wrap items-center gap-6 text-slate-400 text-sm mb-8">
                             <div className="flex items-center">
                                 <User className="h-4 w-4 mr-2 text-primary" />
-                                <span>CalcZoon Editorial &amp; Research Team (Mortgage &amp; Credit Desk)</span>
+                                <span>By Muhammad Qureshi</span>
                             </div>
                             <div className="flex items-center">
                                 <Calendar className="h-4 w-4 mr-2 text-primary" />

@@ -92,7 +92,7 @@ const TDEECalculator = () => {
                                 <strong>Direct Answer &amp; Formula Summary:</strong> This <strong>TDEE calculator Mifflin-St Jeor macros</strong> tool estimates your 24-hour calorie burn by multiplying Basal Metabolic Rate (BMR) by a Physical Activity Level factor (1.2 to 1.9). Under the Mifflin-St Jeor formula, <code>BMR = (10 × kg) + (6.25 × cm) − (5 × age) + s</code> (<code>+5</code> for men, <code>−161</code> for women) to guide maintenance and fat-loss macros.
                             </p>
                             <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800 text-xs text-slate-400">
-                                <span className="text-emerald-400 font-semibold">✓ Verified by CalcZoon Mathematical &amp; Clinical Research Team</span>
+                                <span className="text-emerald-400 font-semibold">Published Reference Formula (Mifflin-St Jeor / Katch-McArdle)</span>
                                 <p className="text-xs text-amber-300/90 bg-amber-500/10 border border-amber-500/20 rounded-lg p-3 mb-3"><strong>Not medical advice:</strong> Calorie and BMR estimates are for informational use only and do not replace guidance from a physician or registered dietitian. Sources: Mifflin-St Jeor (1990), Am J Clin Nutr 51(2):241-247; McArdle, Katch & Katch (1996).</p>
           <div className="flex flex-wrap gap-3">
                                     <Link to="/scientific-references" className="text-sky-400 hover:underline font-medium">Formula Standards &amp; Citations &rarr;</Link>

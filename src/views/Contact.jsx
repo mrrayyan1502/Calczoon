@@ -54,8 +54,8 @@ const Contact = () => {
   return (
     <>
       <Seo
-        title="Contact CalcZoon Support & Editorial Research Team"
-        description="Get in touch with CalcZoon. Reach our support and editorial team with inquiries, formula questions, calculator suggestions, or feedback. We respond within 24-48 hours."
+        title="Contact CalcZoon | Muhammad Qureshi"
+        description="Get in touch with CalcZoon developer Muhammad Qureshi with formula questions, bug reports, or calculator suggestions."
         canonicalUrl="https://calczoon.com/contact"
       />
       <motion.div
@@ -70,7 +70,7 @@ const Contact = () => {
           </div>
           <h1 className="text-4xl md:text-5xl font-extrabold text-white">Contact CalcZoon</h1>
           <p className="text-lg text-slate-300 mt-4 max-w-2xl mx-auto">
-            Have a question about a calculation formula, spotted a bug, or want to request a new US/UK financial, health, or math calculator? Reach out directly to our editorial and engineering team.
+            Have a question about a calculation formula, spotted a bug, or want to request a new US/UK financial, health, or math calculator? Reach out directly to Muhammad Qureshi, the developer of CalcZoon.
           </p>
         </div>
 
@@ -83,7 +83,7 @@ const Contact = () => {
                   <MessageSquare className="mr-3 h-6 w-6 text-primary" /> Send Us a Message
                 </CardTitle>
                 <CardDescription className="text-slate-300">
-                  Fill out the form below to open a pre-formatted email to our editorial &amp; technical support desk. We typically respond within 24 to 48 business hours.
+                  Fill out the form below to open a pre-formatted email to Muhammad Qureshi (calczy2025@gmail.com).
                 </CardDescription>
               </CardHeader>
               <CardContent>
@@ -184,7 +184,7 @@ const Contact = () => {
               <CardHeader>
                 <CardTitle as="h2" className="text-white text-xl font-bold">Official Contact Information</CardTitle>
                 <CardDescription className="text-slate-300">
-                  Direct channels to reach our UK/US editorial and engineering team.
+                  Direct contact for CalcZoon developer Muhammad Qureshi.
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
@@ -208,10 +208,9 @@ const Contact = () => {
                     <Clock className="h-6 w-6" />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-white">Response Turnaround</h3>
+                    <h3 className="font-semibold text-white">Availability</h3>
                     <p className="text-slate-300 text-sm mt-1">
-                      Monday through Friday, 9:00 AM – 5:00 PM UTC.<br />
-                      Average response time: <strong>Within 24 to 48 hours</strong>.
+                      Replies are handled as time permits via email.
                     </p>
                   </div>
                 </div>
@@ -269,7 +268,7 @@ const Contact = () => {
             <div className="bg-slate-800/40 border border-slate-700/60 rounded-xl p-5 space-y-2">
               <h3 className="text-lg font-bold text-white">1. Reporting a Formula or Rounding Bug</h3>
               <p className="text-sm leading-relaxed">
-                To help our engineering team reproduce an edge case quickly, please include the exact calculator URL (for example, <code className="text-emerald-300">/financial/mortgage-calculator</code>), every numerical input and unit toggle you selected, the result displayed on screen, and the textbook or banking figure you are comparing against. Confirmed bugs are patched with automated regression tests within 48 business hours.
+                To help reproduce an edge case quickly, please include the exact calculator URL (for example, <code className="text-emerald-300">/financial/mortgage-calculator</code>), every numerical input and unit toggle you selected, the result displayed on screen, and the reference figure you are comparing against. Confirmed bugs are fixed and added to the unit test suite.
               </p>
             </div>
 

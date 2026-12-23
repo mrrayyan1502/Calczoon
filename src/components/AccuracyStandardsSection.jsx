@@ -10,18 +10,18 @@ const standards = [
     icon: <Calculator className="h-6 w-6 text-emerald-400" />,
     badge: "Industry Standard",
     title: "Standardized Mathematical Models",
-    description: "Financial and math tools use standard industry equations (compound interest, amortization, statistical formulas). Every algorithm is benchmarked against verified actuarial and computational formulas."
+    description: "Financial and math tools use standard mathematical equations (compound interest, fixed-rate loan payment, and statistical formulas) documented on our references page."
   },
   {
     icon: <HeartPulse className="h-6 w-6 text-sky-400" />,
-    badge: "Clinical Evidence",
+    badge: "Published Formulas",
     title: "Health & Fitness Benchmarks",
     description: "Health calculators use published equations and classifications (e.g., Mifflin-St Jeor, U.S. Navy Method, WHO BMI categories), linked on our references page."
   },
   {
     icon: <ShieldCheck className="h-6 w-6 text-indigo-400" />,
-    badge: "Editorial Integrity",
-    title: "Editorial & YMYL Disclaimer",
+    badge: "Informational Scope",
+    title: "Informational Disclaimer",
     description: "All calculators and educational guides are strictly for educational and informational planning, not formal financial, tax, legal, or medical advice. Always consult certified professionals for critical decisions."
   }
 ];
@@ -34,7 +34,7 @@ const AccuracyStandardsSection = () => {
           Methodology & Trust
         </span>
         <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-          Accuracy Standards &amp; Formula Verification Methodology
+          Formula Standards &amp; Published References
         </h2>
         <p className="max-w-2xl mx-auto text-slate-300 text-sm md:text-base leading-relaxed">
           CalcZoon uses standard mathematical formulas and published references so results can be checked and reproduced.

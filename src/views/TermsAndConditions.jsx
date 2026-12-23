@@ -56,7 +56,7 @@ const TermsAndConditions = () => {
               <div className="pt-4 space-y-2">
                 <h2 className="text-xl font-bold text-white">2. Informational &amp; Educational Scope (YMYL Notice)</h2>
                 <p className="text-sm leading-relaxed">
-                  Our calculators generate numerical estimates based on standard mathematical, actuarial, and clinical formulas applied to user-supplied inputs. As detailed in our{' '}
+                  Our calculators generate numerical estimates based on standard mathematical, financial, and health formulas applied to user-supplied inputs. As detailed in our{' '}
                   <Link to="/disclaimer" className="text-primary hover:underline font-medium">
                     Disclaimer
                   </Link>
@@ -67,11 +67,7 @@ const TermsAndConditions = () => {
               <div className="pt-4 space-y-2">
                 <h2 className="text-xl font-bold text-white">3. Intellectual Property Rights &amp; Academic Citations</h2>
                 <p className="text-sm leading-relaxed">
-                  The visual design, user interface layout, source code, interactive calculator components, worked numerical case studies, static HTML reference tables, and original editorial prose published on CalcZoon are the intellectual property of CalcZoon and are protected under applicable UK, US, and international copyright laws. Educators, students, and journalists may cite or link to our tools with clear attribution as outlined on our{' '}
-                  <Link to="/partners" className="text-primary hover:underline font-medium">
-                    Academic Partners &amp; Citations
-                  </Link>{' '}
-                  page. You may not copy, republish, mirror, frame, or commercially redistribute our codebase or full-text guides without prior written consent.
+                  The visual design, user interface layout, source code, interactive calculator components, worked numerical examples, static HTML reference tables, and guides published on CalcZoon are the intellectual property of CalcZoon and are protected under applicable copyright laws. Educators, students, and journalists may cite or link to our tools with clear attribution. You may not copy, republish, mirror, frame, or commercially redistribute our codebase or full-text guides without prior written consent.
                 </p>
               </div>
 
@@ -89,7 +85,7 @@ const TermsAndConditions = () => {
               <div className="pt-4 space-y-2">
                 <h2 className="text-xl font-bold text-white">5. Accuracy Verification, Uptime &amp; Limitation of Liability</h2>
                 <p className="text-sm leading-relaxed">
-                  While our engineering and research team verifies every calculation engine against documented standards (see our{' '}
+                  While CalcZoon checks its calculation engines against documented formulas (see our{' '}
                   <Link to="/scientific-references" className="text-primary hover:underline font-medium">
                     Scientific References
                   </Link>

@@ -14,10 +14,10 @@ const NewsletterCTA = () => {
           Documented Formula Transparency
         </div>
         <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-          Explore Our Verified Formula Library &amp; Scientific References
+          Explore Our Formula Library &amp; Scientific References
         </h2>
         <p className="text-base md:text-lg text-slate-300 mb-8 leading-relaxed">
-          Every calculator on CalcZoon is built on documented mathematical, actuarial, and clinical equations—from Mifflin-St Jeor and U.S. Navy body composition equations to US/UK mortgage amortization and compound growth models. Inspect our primary citations, worked proofs, and editorial verification standards.
+          Every calculator on CalcZoon is built on documented mathematical and health equations—from Mifflin-St Jeor and U.S. Navy body composition equations to US/UK mortgage payment and compound growth models. Inspect our primary citations and formula notes.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-4">
           <Button asChild size="lg" className="bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold">

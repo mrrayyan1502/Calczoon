@@ -20,7 +20,6 @@ export default function sitemap() {
     '/sitemap',
     '/calculators',
     '/scientific-references',
-    '/partners',
     '/financial-calculators',
     '/health-fitness-calculators',
     '/math-science-calculators',
@@ -33,7 +32,7 @@ export default function sitemap() {
     priority:
       route === ''
         ? 1.0
-        : route === '/sitemap' || route === '/partners'
+        : route === '/sitemap'
         ? 0.5
         : 0.8,
   }));

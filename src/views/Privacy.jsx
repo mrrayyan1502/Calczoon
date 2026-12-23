@@ -44,7 +44,7 @@ const Privacy = () => {
             <div className="p-4 bg-emerald-950/30 border border-emerald-500/30 rounded-xl flex items-start gap-3">
               <ShieldCheck className="h-6 w-6 text-emerald-400 shrink-0 mt-0.5" />
               <p className="text-sm text-emerald-200">
-                <strong>Zero Tool-Data Storage:</strong> All calculations, inputs, and numbers you enter across our 25 calculators (including mortgage balances, salaries, body measurements, and due dates) are processed 100% locally inside your web browser. We do not transmit, log, or store your calculator inputs on any remote server.
+                <strong>Browser-Based Calculations &amp; Local History:</strong> Calculations across our tools run directly in your web browser (except the Currency Converter, which requests daily ECB reference rates via <code>/api/currency</code>). Recent calculation history is saved only in your browser&apos;s <code>localStorage</code> and is not transmitted to our servers.
               </p>
             </div>
 

@@ -98,7 +98,7 @@ const BmiCalculatorGuide = () => {
                 Understanding BMI: CDC, NHS &amp; WHO Ranges, Formula Math &amp; Clinical Limits
               </h1>
               <div className="flex flex-wrap items-center justify-center gap-4 text-sm text-slate-300">
-                <span>By CalcZoon Editorial &amp; Research Team</span>
+                <span>By Muhammad Qureshi</span>
                 <span>&bull;</span>
                 <span>Updated November 2026</span>
                 <span>&bull;</span>

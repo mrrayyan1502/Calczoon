@@ -10,19 +10,18 @@ const mainPages = [
   { path: '/', name: 'Home — CalcZoon Free Online Calculator Hub' },
   { path: '/calculators', name: 'All Calculators Directory (25 Active Tools)' },
   { path: '/scientific-references', name: 'Scientific References & Formula Citations' },
-  { path: '/about', name: 'About CalcZoon — Mission & 4-Step Verification Process' },
-  { path: '/contact', name: 'Contact CalcZoon Support & Editorial Research Team' },
+  { path: '/about', name: 'About CalcZoon — Developer, Testing & Limitations' },
+  { path: '/contact', name: 'Contact CalcZoon (Muhammad Qureshi)' },
   { path: '/privacy', name: 'Privacy Policy, Cookie Consent & AdSense Disclosure' },
   { path: '/terms-of-service', name: 'Terms of Service & Website Usage Conditions' },
   { path: '/disclaimer', name: 'Financial, Medical & Mathematical Disclaimer' },
-  { path: '/partners', name: 'Academic Partners, Citations & Educational Resources' },
   { path: '/blog', name: 'Educational Blog & In-Depth Planning Guides Hub' },
 ];
 
 const financialCalculators = [
   { path: '/financial-calculators', name: 'Financial Calculators Hub (Overview & Formula Table)' },
-  { path: '/financial/mortgage-calculator', name: 'Mortgage Calculator — US/UK PITI & Amortization' },
-  { path: '/financial/loan-calculator', name: 'Loan Payment & APR Calculator — Monthly Schedules' },
+  { path: '/financial/mortgage-calculator', name: 'Mortgage Calculator — US/UK Fixed-Rate P&I' },
+  { path: '/financial/loan-calculator', name: 'Loan EMI Calculator — Monthly Payment & Interest' },
   { path: '/financial/compound-interest-calculator', name: 'Compound Interest Calculator — Multi-Frequency Growth' },
   { path: '/financial/currency-converter', name: 'Currency Converter — Daily ECB Reference Rates' },
   { path: '/financial/savings-calculator', name: 'Savings Goal Calculator — HYSA APY & UK ISA Targets' },
@@ -114,7 +113,7 @@ const Sitemap = () => {
             <div>
               <PageList
                 title="Financial Calculators (7 Tools)"
-                description="Actuarial debt math, compound savings, retirement forecasting, dollar-cost averaging, and daily ECB reference FX conversion tools."
+                description="Debt payment math, compound savings, retirement forecasting, dollar-cost averaging, and daily ECB reference FX conversion tools."
                 pages={financialCalculators}
               />
               <PageList

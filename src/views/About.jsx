@@ -91,7 +91,7 @@ const AboutPage = () => {
                             All 25 active calculators share pure JavaScript calculation engines under <code>src/lib/calculatorFormulas.js</code> and <code>src/lib/engines/</code>. Currently, those engines are tested with an automated Node.js unit test suite (<code>npm test</code>, 81 tests across 27 suites) checking:
                         </p>
                         <ul className="list-disc list-inside space-y-2 pl-2 text-sm md:text-base text-slate-300">
-                            <li>Standard formula outputs (for example, fixed-rate mortgage amortization, compound interest, Mifflin-St Jeor BMR, U.S. Navy body fat, and Naegele/Parikh due date math).</li>
+                            <li>Standard formula outputs (for example, fixed-rate mortgage P&amp;I payments, compound interest, Mifflin-St Jeor BMR, U.S. Navy body fat, and Naegele/Parikh due date math).</li>
                             <li>Boundary and invalid inputs (such as 0% interest rates, division by zero, negative weights, leap years, and invalid dates).</li>
                         </ul>
                     </div>

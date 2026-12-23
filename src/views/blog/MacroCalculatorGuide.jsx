@@ -98,7 +98,7 @@ const MacroCalculatorGuide = () => {
                 How to Count &amp; Balance Macros for Fitness Goals: g/lb, g/kg &amp; Ratio Math
               </h1>
               <div className="flex flex-wrap items-center justify-center gap-4 text-sm text-slate-300">
-                <span>By CalcZoon Editorial &amp; Research Team</span>
+                <span>By Muhammad Qureshi</span>
                 <span>&bull;</span>
                 <span>Updated November 2026</span>
                 <span>&bull;</span>

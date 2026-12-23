@@ -29,7 +29,6 @@ const InvestmentRoiGuide = lazy(() => import('@/pages/blog/InvestmentRoiGuide'))
 const SalaryNegotiationGuide = lazy(() => import('@/pages/blog/SalaryNegotiationGuide'));
 const Blog = lazy(() => import('@/pages/Blog'));
 const Sitemap = lazy(() => import('@/pages/Sitemap'));
-const Partners = lazy(() => import('@/pages/Partners'));
 const TermsAndConditions = lazy(() => import('@/pages/TermsAndConditions'));
 const Disclaimer = lazy(() => import('@/pages/Disclaimer'));
 const ScientificReferences = lazy(() => import('@/pages/ScientificReferences'));
@@ -129,7 +128,6 @@ function App() {
             <Route path="tools" element={<Navigate to="/calculators" replace />} />
             <Route path="blog" element={<Blog />} />
             <Route path="sitemap" element={<Sitemap />} />
-            <Route path="partners" element={<Partners />} />
             <Route path="terms-and-conditions" element={<TermsAndConditions />} />
             <Route path="disclaimer" element={<Disclaimer />} />
             <Route path="scientific-references" element={<ScientificReferences />} />
