@@ -90,7 +90,7 @@ const BlogPost = () => {
               If you have ever compared car reviews between the United States and the United Kingdom, you might have noticed something puzzling: the exact same hybrid hatchback rated at 50 MPG in the US is advertised at 60 MPG in the UK. It is not a different engine—it is a different gallon.
             </p>
             <p>
-              You can estimate your exact trip expenses in seconds using our <Link to="/everyday/fuel-cost-calculator" className="text-primary hover:underline">Fuel Cost Calculator</Link> and check percentage differences with our <Link to="/math/percentage-calculator" className="text-primary hover:underline">Percentage Calculator</Link>.
+              You can estimate your exact trip expenses in seconds using our <Link to="/lifestyle/fuel-cost-calculator" className="text-primary hover:underline">Fuel Cost Calculator</Link> and check percentage differences with our <Link to="/math/percentage-calculator" className="text-primary hover:underline">Percentage Calculator</Link>.
             </p>
 
             <h2 className="text-3xl font-bold text-white mt-12 mb-4">Quick Conversion Table: UK MPG vs US MPG vs L/100km</h2>
@@ -199,6 +199,11 @@ const BlogPost = () => {
           </div>
 
           <Faq items={faqItems} />
+          
+          <section aria-label="Official Reference Sources" className="mt-8 pt-6 border-t border-slate-800 text-xs text-slate-400">
+            <p><strong className="text-slate-200">Official Reference Sources:</strong> <a href="https://www.nist.gov/pml/special-publication-811" target="_blank" rel="noopener noreferrer" className="text-sky-400 hover:underline">NIST SP 811: Unit Conversions</a></p>
+          </section>
+
           <RelatedBlogs currentSlug={canonicalUrl} />
         </article>
       </div>

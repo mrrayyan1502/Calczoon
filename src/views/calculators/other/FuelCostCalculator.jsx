@@ -531,7 +531,7 @@ const FuelCostCalculator = () => {
                 Tip & Bill Splitter <ArrowRight className="w-3.5 h-3.5" />
               </Link>
               <Link href="/financial/currency-converter" className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 text-emerald-400 border border-slate-800 text-xs hover:border-emerald-500/50 transition-colors">
-                Live Currency Converter <ArrowRight className="w-3.5 h-3.5" />
+                Currency Converter <ArrowRight className="w-3.5 h-3.5" />
               </Link>
               <Link href="/math/percentage-calculator" className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 text-emerald-400 border border-slate-800 text-xs hover:border-emerald-500/50 transition-colors">
                 Percentage Calculator <ArrowRight className="w-3.5 h-3.5" />
@@ -548,10 +548,10 @@ const FuelCostCalculator = () => {
         <div className="pt-2 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400">
           <div>
             <span className="font-semibold text-slate-200">Companion In-Depth Guides: </span>
-            <a href="/blog/uk-mpg-vs-us-mpg-fuel-cost-guide" className="text-sky-400 hover:text-sky-300 underline text-sm">UK MPG vs. US MPG Fuel Cost Conversion</a> &bull; <a href="/blog/fuel-cost-guide" className="text-sky-400 hover:text-sky-300 underline text-sm">Fuel Cost Guide</a>
+            <a href="/blog/uk-mpg-vs-us-mpg-fuel-cost-guide" className="text-sky-400 hover:text-sky-300 underline text-sm">UK MPG vs. US MPG Fuel Cost Conversion</a> &bull; <a href="/blog/uk-mpg-vs-us-mpg-fuel-cost-guide" className="text-sky-400 hover:text-sky-300 underline text-sm">Fuel Cost Guide</a>
           </div>
           <div>
-            <span className="text-emerald-400 font-medium">E-E-A-T Verified: </span>
+            <span className="text-emerald-400 font-medium">Formula Reference: </span>
             <a href="/scientific-references" className="text-sky-400 hover:text-sky-300 underline">View Scientific &amp; Mathematical References &rarr;</a>
           </div>
         </div>

@@ -113,7 +113,7 @@ const Disclaimer = () => {
                 <p className="text-sm text-slate-300 leading-relaxed">
                   While our engineering team benchmarks every algorithm against NIST SP 811 constants and documented mathematical proofs (detailed on our{' '}
                   <Link to="/scientific-references" className="text-sky-400 hover:underline">Scientific References</Link>{' '}
-                  page), math, date, fuel cost, and unit conversion tools are provided &quot;as-is.&quot; Live foreign exchange rates displayed in the Currency Converter reflect third-party mid-market feeds and differ from retail bank or wire transfer quotes. Always independently verify critical engineering, legal, or commercial figures.
+                  page), math, date, fuel cost, and unit conversion tools are provided &quot;as-is.&quot; Reference foreign exchange rates displayed in the Currency Converter reflect third-party daily ECB feeds and differ from retail bank or wire transfer quotes. Always independently verify critical engineering, legal, or commercial figures.
                 </p>
               </div>
 

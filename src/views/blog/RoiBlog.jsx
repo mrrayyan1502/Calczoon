@@ -21,7 +21,7 @@ const RoiBlog = () => {
                 {/* Blog content here */}
                 <h1 className="text-4xl font-bold text-white mb-4">{pageTitle}</h1>
                 <p>Content for the Investment ROI Calculator blog post will go here...</p>
-                 <a href="/financial/investment-roi-calculator" className="text-primary hover:underline">Use the Investment ROI Calculator</a>
+                 <a href="/financial/compound-interest-calculator" className="text-primary hover:underline">Use the Investment ROI Calculator</a>
             </div>
         </>
     );

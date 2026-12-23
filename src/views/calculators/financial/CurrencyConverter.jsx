@@ -26,13 +26,12 @@ const COMMON_CURRENCIES = {
   CNY: "Chinese Yuan (¥)",
   HKD: "Hong Kong Dollar (HK$)",
   NZD: "New Zealand Dollar (NZ$)",
+  INR: "Indian Rupee (₹)",
   SGD: "Singapore Dollar (S$)",
-  ZAR: "South African Rand (R)",
-  AED: "UAE Dirham (AED)",
-  SAR: "Saudi Riyal (SAR)"
+  ZAR: "South African Rand (R)"
 };
 
-import { resolveFallbackExchangeRate, FALLBACK_BASE_RATES } from '@/lib/engines/financial';
+import { resolveFallbackExchangeRate, FALLBACK_BASE_RATES, FALLBACK_RATES_DATE } from '@/lib/currencyFallback';
 export { resolveFallbackExchangeRate, FALLBACK_BASE_RATES };
 
 const CurrencyConverter = () => {
@@ -59,6 +58,7 @@ const CurrencyConverter = () => {
         rate: '1.0000',
         fromAmount: val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
         isFallback: false,
+        rateDate: 'N/A (1:1 parity)',
         rateSource: 'Identical currency parity (1:1)'
       });
       setError('');
@@ -81,6 +81,7 @@ const CurrencyConverter = () => {
         fromAmount: val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
         rate: singleUnitRate,
         isFallback: false,
+        rateDate: data.date || 'Latest ECB working day',
         rateSource: 'European Central Bank daily reference rate (via Frankfurter)'
       });
 
@@ -104,7 +105,8 @@ const CurrencyConverter = () => {
           fromAmount: val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
           rate: formattedRate,
           isFallback: true,
-          rateSource: 'Estimated historical central bank cross-rate (offline fallback)'
+          rateDate: FALLBACK_RATES_DATE,
+          rateSource: `Outdated static fallback rate (${FALLBACK_RATES_DATE})`
         });
       }
     } finally {
@@ -122,7 +124,7 @@ const CurrencyConverter = () => {
   const faqItems = [
     {
       question: "What is the 'Mid-Market Exchange Rate' and why is it important?",
-      answer: "The mid-market rate (also known as the interbank rate) is the midpoint between wholesale buy (bid) and sell (ask) rates, without retail markups. Our converter uses the European Central Bank daily reference rate published via Frankfurter, which is updated once per working day, not in real time. Use it as a baseline so you can evaluate the hidden fees charged by retail banks and airport kiosks."
+      answer: "The mid-market rate (also known as the interbank rate) is the midpoint between wholesale buy (bid) and sell (ask) rates, without retail markups. Our converter uses the European Central Bank daily reference rate published via Frankfurter, which is updated once per working day. Use it as a baseline so you can evaluate the hidden fees charged by retail banks and airport kiosks."
     },
     {
       question: "Why do retail banks and credit cards offer worse rates than Google or CalcZoon?",
@@ -146,15 +148,15 @@ const CurrencyConverter = () => {
     }
   ];
 
-  const pageTitle = "Free Currency Converter: Live Mid-Market Exchange Rates | CalcZoon";
-  const pageDescription = "Convert between USD, EUR, GBP, JPY, and 15+ major global currencies using real mid-market exchange rates. Understand forex markups and avoid hidden bank fees.";
+  const pageTitle = "Currency Converter: Daily ECB Reference Exchange Rates | CalcZoon";
+  const pageDescription = "Convert USD, GBP, EUR, CAD, AUD, and major currencies using ECB daily reference rates to compare against bank or card foreign exchange markups.";
   const canonicalUrl = "https://calczoon.com/financial/currency-converter";
 
   return (
     <>
       <Seo title={pageTitle} description={pageDescription} canonicalUrl={canonicalUrl} />
       <div className="w-full max-w-7xl mx-auto py-8 px-4">
-        <PageHeader title="Live Currency Converter" description={pageDescription} icon={Globe} />
+        <PageHeader title="Currency Converter" description={pageDescription} icon={Globe} />
 
         <div className="grid lg:grid-cols-3 gap-8 mb-12">
           <div className="lg:col-span-2">
@@ -260,16 +262,16 @@ const CurrencyConverter = () => {
                       <div className="w-full p-4 rounded-xl bg-amber-950/40 border border-amber-500/40 text-amber-200 text-xs text-left my-3 space-y-1">
                         <div className="flex items-center gap-2 font-semibold text-amber-300">
                           <ShieldAlert className="w-4 h-4 text-amber-400 shrink-0" />
-                          <span>Offline / Estimated Fallback Rate Active</span>
+                          <span>Offline Fallback Active — Outdated Reference Rate ({result.rateDate})</span>
                         </div>
                         <p className="text-amber-200/90 leading-relaxed">
-                          Live market data from the European Central Bank is currently unreachable. The calculation above uses an approximate historical reference cross-rate. Please do not use this estimated rate for time-sensitive financial transactions.
+                          Daily reference rates from the European Central Bank could not be reached. The calculation above uses an old static fallback rate from <strong>{result.rateDate}</strong>, which is outdated and should not be used for financial transactions.
                         </p>
                       </div>
                     ) : (
                       <div className="flex items-center justify-center gap-1.5 text-xs text-emerald-400/90 pt-1">
                         <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-                        <span>Live mid-market rate via European Central Bank</span>
+                        <span>ECB daily reference rate — Rate date: {result.rateDate}</span>
                       </div>
                     )}
 
@@ -335,7 +337,7 @@ const CurrencyConverter = () => {
               <Globe className="text-emerald-400 w-7 h-7" /> What is the Currency Converter & The Mechanics of Global FX
             </h2>
             <p className="text-base md:text-lg">
-              The <strong>Currency Converter</strong> converts monetary values between major fiat currencies using European Central Bank daily reference rates (via the Frankfurter API). Rates update once per working day, so they are a guide, not a live trading price. With over $7.5 trillion traded daily across decentralized institutional markets, the foreign exchange market is the largest and most liquid financial market on earth.
+              The <strong>Currency Converter</strong> converts monetary values between major ECB-tracked currencies using European Central Bank daily reference rates (via the Frankfurter API). Rates update once per working day, so they are a daily reference guide, not an intraday trading price. With over $7.5 trillion traded daily across decentralized institutional markets, the foreign exchange market is the largest and most liquid financial market on earth.
             </p>
             <p>
               Whether you are an international traveler calculating dinner costs abroad, an eCommerce entrepreneur sourcing inventory from overseas manufacturers, a remote freelancer billing international clients in USD or EUR, or an investor tracking cross-border equity portfolios, understanding exact currency valuations protects you against hidden bank spreads, inflated conversion markups, and predatory exchange rates.
@@ -545,7 +547,7 @@ const CurrencyConverter = () => {
                 Retirement Nest Egg Planning →
               </Link>
               <Link to="/financial/mortgage-calculator" className="text-xs bg-slate-900 hover:bg-slate-800 text-emerald-400 px-3 py-1.5 rounded border border-slate-700 transition">
-                Mortgage Amortization Schedule →
+                Mortgage Calculator →
               </Link>
             </div>
           </div>
@@ -555,14 +557,15 @@ const CurrencyConverter = () => {
       
       <section aria-label="Direct Answer and Editorial Verification" className="mt-8 p-6 bg-slate-900/60 border border-slate-700/80 rounded-xl space-y-3">
         <h2 className="text-lg font-bold text-white">Direct Answer &amp; Formula Summary</h2>
-        <p className="text-sm text-slate-300 leading-relaxed">Currency conversion multiplies your base amount by the live mid-market exchange rate: Target = Base × Mid-Market Rate. Avoiding retail bank markups and Dynamic Currency Conversion (DCC) saves 3% to 8% on international USD, GBP, and EUR transfers.</p>
+        <p className="text-sm text-slate-300 leading-relaxed">Currency conversion multiplies your base amount by the daily ECB reference exchange rate: Target = Base × Reference Rate. Avoiding retail bank markups and Dynamic Currency Conversion (DCC) saves 3% to 8% on international USD, GBP, and EUR transfers.</p>
+        <p className="text-xs text-amber-300/90 bg-amber-500/10 border border-amber-500/20 rounded-lg p-3"><strong>Not financial advice:</strong> Exchange rates are indicative mid-market estimates for informational use only and not financial advice; banks and brokers apply spreads and fees.</p>
         <div className="pt-2 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400">
           <div>
             <span className="font-semibold text-slate-200">Companion In-Depth Guides: </span>
-            <a href="/blog/mid-market-exchange-rate-vs-bank-markup" className="text-sky-400 hover:text-sky-300 underline text-sm">Mid-Market Exchange Rate vs. Bank Markup</a> &bull; <a href="/blog/financial-wellness-guide" className="text-sky-400 hover:text-sky-300 underline text-sm">Financial Wellness Guide</a>
+            <a href="/blog/mid-market-exchange-rate-vs-bank-markup" className="text-sky-400 hover:text-sky-300 underline text-sm">Mid-Market Exchange Rate vs. Bank Markup</a> &bull; <a href="/blog/retirement-planning-guide" className="text-sky-400 hover:text-sky-300 underline text-sm">Financial Wellness Guide</a>
           </div>
           <div>
-            <span className="text-emerald-400 font-medium">E-E-A-T Verified: </span>
+            <span className="text-emerald-400 font-medium">Formula Reference: </span>
             <a href="/scientific-references" className="text-sky-400 hover:text-sky-300 underline">View Scientific &amp; Mathematical References &rarr;</a>
           </div>
         </div>

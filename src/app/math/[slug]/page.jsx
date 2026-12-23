@@ -18,7 +18,7 @@ export async function generateMetadata({ params }) {
   }
 
   return {
-    title: `${calc.title} | CalcZoon`,
+    title: calc.title,
     description: calc.description,
     alternates: {
       canonical: calc.canonicalUrl,

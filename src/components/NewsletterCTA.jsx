@@ -11,7 +11,7 @@ const NewsletterCTA = () => {
       <div className="max-w-3xl mx-auto text-center">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-bold uppercase tracking-wider mb-4">
           <ShieldCheck className="w-4 h-4" />
-          Peer-Reviewed Formula Transparency
+          Documented Formula Transparency
         </div>
         <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
           Explore Our Verified Formula Library &amp; Scientific References

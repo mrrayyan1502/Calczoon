@@ -81,7 +81,7 @@ const PregnancyHealthGuide = () => {
                         <div className="flex flex-wrap items-center gap-6 text-slate-400 text-sm mb-8">
                             <div className="flex items-center">
                                 <User className="h-4 w-4 mr-2 text-primary" />
-                                <span>CalcZoon Editorial Team</span>
+                                <span>Muhammad Qureshi</span>
                             </div>
                             <div className="flex items-center">
                                 <Calendar className="h-4 w-4 mr-2 text-primary" />
@@ -427,7 +427,12 @@ const PregnancyHealthGuide = () => {
                     <div className="mt-16 pt-8 border-t border-slate-800">
                         <RelatedTools category="health" />
                     </div>
-                </article>
+                
+          <section aria-label="Official Reference Sources" className="mt-8 pt-6 border-t border-slate-800 text-xs text-slate-400">
+            <p><strong className="text-slate-200">Official Reference Sources:</strong> <a href="https://www.acog.org/clinical/clinical-guidance/committee-opinion/articles/2017/05/methods-for-estimating-the-due-date" target="_blank" rel="noopener noreferrer" className="text-sky-400 hover:underline">ACOG: Methods for Estimating the Due Date</a> &bull; <a href="https://www.nhs.uk/pregnancy/finding-out/due-date-calculator/" target="_blank" rel="noopener noreferrer" className="text-sky-400 hover:underline">NHS: Pregnancy Due Date Calculator</a></p>
+          </section>
+
+        </article>
             </div>
         </>
     );

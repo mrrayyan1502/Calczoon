@@ -50,9 +50,9 @@ const lifestyleCalculators = [
 const lifestyleGuides = [
   { title: 'UK MPG vs. US MPG & Fuel Cost Conversion Guide', path: '/blog/uk-mpg-vs-us-mpg-fuel-cost-guide' },
   { title: 'US Tipping Etiquette vs. UK Service Charge Math', path: '/blog/us-tipping-vs-uk-service-charge-guide' },
-  { title: 'How Age Is Calculated: Calendrical Math & Leap Years', path: '/blog/age-calculator-guide' },
-  { title: 'Stacked Discounts: How to Calculate Real Sale Savings', path: '/blog/discount-shopping-guide' },
-  { title: 'How to Calculate Trip Fuel Costs: MPG, Distance & Gas', path: '/blog/fuel-cost-guide' },
+  { title: 'How Age Is Calculated: Calendrical Math & Leap Years', path: '/lifestyle/age-calculator' },
+  { title: 'Stacked Discounts: How to Calculate Real Sale Savings', path: '/lifestyle/discount-calculator' },
+  { title: 'How to Calculate Trip Fuel Costs: MPG, Distance & Gas', path: '/blog/uk-mpg-vs-us-mpg-fuel-cost-guide' },
 ];
 
 const lifestyleFaqs = [

@@ -49,7 +49,7 @@ const ExtraMortgagePaymentGuide = () => {
     "image": "https://calczoon.com/calczoon-logo-full.png",
     "author": {
       "@type": "Organization",
-      "name": "CalcZoon Editorial & Research Team"
+      "name": "Muhammad Qureshi"
     },
     "publisher": {
       "@type": "Organization",
@@ -130,7 +130,7 @@ const ExtraMortgagePaymentGuide = () => {
           Why DIY Monthly Extra Principal (+M/12) Matches Paid Biweekly Programs for Free
         </h3>
         <p className="leading-relaxed mb-6">
-          Homeowners in the US frequently receive third-party mailers offering to set up biweekly mortgage drafts (`M / 2` every 14 days) for a $395 setup fee. Because a 52-week year has 26 biweekly periods, 26 half-payments equal <strong>13 full monthly payments per year</strong>—one extra payment annually. On standard US Fannie Mae/Freddie Mac loans, servicers hold your first half-payment in a non-interest-bearing suspense account until month-end anyway. You can capture <strong>100% of the biweekly interest savings for $0</strong> simply by dividing your P&amp;I payment by 12 (`M / 12`, or +8.33%) and adding that amount to your free monthly auto-pay, a tactic explored further in our <Link to="/blog/mortgage-payoff-guide" className="text-emerald-400 hover:underline font-medium">Mortgage Payoff Guide</Link>.
+          Homeowners in the US frequently receive third-party mailers offering to set up biweekly mortgage drafts (`M / 2` every 14 days) for a $395 setup fee. Because a 52-week year has 26 biweekly periods, 26 half-payments equal <strong>13 full monthly payments per year</strong>—one extra payment annually. On standard US Fannie Mae/Freddie Mac loans, servicers hold your first half-payment in a non-interest-bearing suspense account until month-end anyway. You can capture <strong>100% of the biweekly interest savings for $0</strong> simply by dividing your P&amp;I payment by 12 (`M / 12`, or +8.33%) and adding that amount to your free monthly auto-pay, a tactic explored further in our <Link to="/blog/extra-mortgage-payment-interest-savings" className="text-emerald-400 hover:underline font-medium">Mortgage Payoff Guide</Link>.
         </p>
 
         <h2 className="text-2xl md:text-3xl font-bold text-white mt-12 mb-4">

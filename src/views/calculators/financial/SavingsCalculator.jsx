@@ -516,13 +516,14 @@ const SavingsCalculator = () => {
       <section aria-label="Direct Answer and Editorial Verification" className="mt-8 p-6 bg-slate-900/60 border border-slate-700/80 rounded-xl space-y-3">
         <h2 className="text-lg font-bold text-white">Direct Answer &amp; Formula Summary</h2>
         <p className="text-sm text-slate-300 leading-relaxed">The Savings Calculator projects future account balances by combining your initial deposit, recurring monthly contributions, and compound APY (US) or AER (UK) interest. Consistent automated deposits and high-yield accounts maximize risk-free purchasing power.</p>
+        <p className="text-xs text-amber-300/90 bg-amber-500/10 border border-amber-500/20 rounded-lg p-3"><strong>Not financial advice:</strong> Savings projections are mathematical estimates, not financial advice; actual APY/AER returns depend on bank rate changes and taxes. Formula: Future value of initial deposit plus periodic monthly deposits.</p>
         <div className="pt-2 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400">
           <div>
             <span className="font-semibold text-slate-200">Companion In-Depth Guides: </span>
             <a href="/blog/hysa-apy-vs-uk-aer-savings-guide" className="text-sky-400 hover:text-sky-300 underline text-sm">High-Yield Savings Account APY vs. UK AER</a> &bull; <a href="/blog/savings-goal-guide" className="text-sky-400 hover:text-sky-300 underline text-sm">Savings Goal Guide</a>
           </div>
           <div>
-            <span className="text-emerald-400 font-medium">E-E-A-T Verified: </span>
+            <span className="text-emerald-400 font-medium">Formula Reference: </span>
             <a href="/scientific-references" className="text-sky-400 hover:text-sky-300 underline">View Scientific &amp; Mathematical References &rarr;</a>
           </div>
         </div>

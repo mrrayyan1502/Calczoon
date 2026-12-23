@@ -509,10 +509,10 @@ const TipCalculator = () => {
         <div className="pt-2 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400">
           <div>
             <span className="font-semibold text-slate-200">Companion In-Depth Guides: </span>
-            <a href="/blog/us-tipping-vs-uk-service-charge-guide" className="text-sky-400 hover:text-sky-300 underline text-sm">US Tipping Etiquette vs. UK Service Charge</a> &bull; <a href="/blog/discount-shopping-guide" className="text-sky-400 hover:text-sky-300 underline text-sm">Discount Shopping Guide</a>
+            <a href="/blog/us-tipping-vs-uk-service-charge-guide" className="text-sky-400 hover:text-sky-300 underline text-sm">US Tipping Etiquette vs. UK Service Charge</a> &bull; <a href="/lifestyle/discount-calculator" className="text-sky-400 hover:text-sky-300 underline text-sm">Discount Shopping Guide</a>
           </div>
           <div>
-            <span className="text-emerald-400 font-medium">E-E-A-T Verified: </span>
+            <span className="text-emerald-400 font-medium">Formula Reference: </span>
             <a href="/scientific-references" className="text-sky-400 hover:text-sky-300 underline">View Scientific &amp; Mathematical References &rarr;</a>
           </div>
         </div>

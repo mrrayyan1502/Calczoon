@@ -4,6 +4,8 @@
  * Guaranteed safety: Returns null for unsupported pairs; NEVER silently defaults to 1.0.
  */
 
+export const FALLBACK_RATES_DATE = '2024 (static historical estimate)';
+
 export const FALLBACK_BASE_RATES = {
   USD: 1.0,
   EUR: 0.92,

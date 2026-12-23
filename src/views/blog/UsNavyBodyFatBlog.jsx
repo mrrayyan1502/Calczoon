@@ -201,7 +201,7 @@ const BlogPost = () => {
           </div>
 
           <Faq items={faqItems} />
-          <RelatedBlogs currentSlug={canonicalUrl} />
+<RelatedBlogs currentSlug={canonicalUrl} />
         </article>
       </div>
     </>

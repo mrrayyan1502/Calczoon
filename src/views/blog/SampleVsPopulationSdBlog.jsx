@@ -90,7 +90,7 @@ const BlogPost = () => {
               Standard deviation measures how spread out your numbers are around the average. Whether you are analyzing daily stock volatility in USD, monthly sales in GBP, or lab measurements, choosing between sample and population standard deviation determines whether your spread is accurate or systematically underestimated.
             </p>
             <p>
-              You can compute both values instantly with our <Link to="/math/standard-deviation-calculator" className="text-primary hover:underline">Standard Deviation Calculator</Link> and measure relative dispersion with our <Link to="/math/percentage-calculator" className="text-primary hover:underline">Percentage Calculator</Link>.
+              You can compute both values instantly with our <Link to="/math/statistics-calculator" className="text-primary hover:underline">Standard Deviation Calculator</Link> and measure relative dispersion with our <Link to="/math/percentage-calculator" className="text-primary hover:underline">Percentage Calculator</Link>.
             </p>
 
             <h2 className="text-3xl font-bold text-white mt-12 mb-4">6-Point Comparison Table: Sample vs Population</h2>
@@ -177,6 +177,11 @@ const BlogPost = () => {
           </div>
 
           <Faq items={faqItems} />
+          
+          <section aria-label="Official Reference Sources" className="mt-8 pt-6 border-t border-slate-800 text-xs text-slate-400">
+            <p><strong className="text-slate-200">Official Reference Sources:</strong> <a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda356.htm" target="_blank" rel="noopener noreferrer" className="text-sky-400 hover:underline">NIST/SEMATECH e-Handbook of Statistical Methods</a></p>
+          </section>
+
           <RelatedBlogs currentSlug={canonicalUrl} />
         </article>
       </div>

@@ -16,6 +16,18 @@ import { Home } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const MortgageCalculator = () => {
+  const ex1 = calculateMortgageEngine({ homePrice: 400000, downPayment: 80000, interestRate: 6.5, loanTermYears: 30 });
+  const ex2 = calculateMortgageEngine({ homePrice: 250000, downPayment: 25000, interestRate: 5.0, loanTermYears: 15 });
+  const ex2Thirty = calculateMortgageEngine({ homePrice: 250000, downPayment: 25000, interestRate: 5.0, loanTermYears: 30 });
+  const ex2InterestSaved = Math.round(ex2Thirty.totalInterest - ex2.totalInterest);
+
+  const mortgageBenchmarkPrices = [200000, 250000, 300000, 350000, 400000, 500000, 600000, 750000, 900000, 1000000];
+  const mortgageBenchmarkRows = mortgageBenchmarkPrices.map((price) => {
+    const down = price * 0.2;
+    const calc = calculateMortgageEngine({ homePrice: price, downPayment: down, interestRate: 6.75, loanTermYears: 30 });
+    return { price, down, ...calc };
+  });
+
   const [homePrice, setHomePrice] = useState('');
   const [downPayment, setDownPayment] = useState('');
   const [interestRate, setInterestRate] = useState('');
@@ -274,10 +286,10 @@ const MortgageCalculator = () => {
                   <p>Principal loan (P): $400,000 – $80,000 = $320,000</p>
                   <p>Monthly rate (i): 0.065 ÷ 12 = 0.005417</p>
                   <p>Total months (n): 30 × 12 = 360 payments</p>
-                  <p className="text-emerald-400 font-bold">Monthly Payment (M): $2,022.62</p>
+                  <p className="text-emerald-400 font-bold">Monthly Payment (M): ${ex1.monthlyPayment.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p>
                 </div>
                 <p className="text-sm">
-                  <strong>Outcome:</strong> Over 30 years, they will pay a total of <strong>$728,143</strong>. While their original loan was $320,000, cumulative interest charges amount to <strong>$408,143</strong>—more than the home's initial financed balance.
+                  <strong>Outcome:</strong> Over 30 years, they will pay a total of <strong>${Math.round(ex1.totalPayment).toLocaleString('en-US')}</strong>. While their original loan was $320,000, cumulative interest charges amount to <strong>${Math.round(ex1.totalInterest).toLocaleString('en-US')}</strong>—more than the home&apos;s initial financed balance.
                 </p>
               </div>
 
@@ -290,10 +302,10 @@ const MortgageCalculator = () => {
                   <p>Principal loan (P): £250,000 – £25,000 = £225,000</p>
                   <p>Monthly rate (i): 0.05 ÷ 12 = 0.004167</p>
                   <p>Total months (n): 15 × 12 = 180 payments</p>
-                  <p className="text-sky-400 font-bold">Monthly Payment (M): £1,779.37</p>
+                  <p className="text-sky-400 font-bold">Monthly Payment (M): £{ex2.monthlyPayment.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p>
                 </div>
                 <p className="text-sm">
-                  <strong>Outcome:</strong> By choosing a 15-year term rather than 30 years, Liam's monthly payment is higher, but his total interest paid is only <strong>£95,286</strong>, saving over £120,000 in interest and becoming debt-free 15 years earlier.
+                  <strong>Outcome:</strong> By choosing a 15-year term rather than 30 years, Liam&apos;s monthly payment is higher, but his total interest paid is only <strong>£{Math.round(ex2.totalInterest).toLocaleString('en-GB')}</strong>, saving <strong>£{ex2InterestSaved.toLocaleString('en-GB')}</strong> in interest compared with a 30-year term and becoming debt-free 15 years earlier.
                 </p>
               </div>
             </div>
@@ -313,7 +325,7 @@ const MortgageCalculator = () => {
 
           {/* 6. 5 FAQs */}
           <div className="space-y-4">
-            <h2 className="text-2xl md:text-3xl font-bold text-white">5 Frequently Asked Questions (FAQs)</h2>
+            <h2 className="text-2xl md:text-3xl font-bold text-white">6 Frequently Asked Questions (FAQs)</h2>
             <div className="space-y-4">
               <div className="bg-slate-900/50 p-5 rounded-xl border border-slate-700/60">
                 <h3 className="font-bold text-white text-base mb-1">1. Does this calculator include property taxes and insurance?</h3>
@@ -378,16 +390,16 @@ const MortgageCalculator = () => {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-800/60 text-slate-300">
-                  <tr className="hover:bg-slate-900/50"><td className="p-3 font-mono text-white">$200,000</td><td className="p-3">$40,000</td><td className="p-3 font-mono">$160,000</td><td className="p-3 text-emerald-400 font-bold">$1,037.69</td><td className="p-3 text-rose-400">$213,568</td><td className="p-3 font-mono">$373,568</td></tr>
-                  <tr className="hover:bg-slate-900/50"><td className="p-3 font-mono text-white">$250,000</td><td className="p-3">$50,000</td><td className="p-3 font-mono">$200,000</td><td className="p-3 text-emerald-400 font-bold">$1,297.11</td><td className="p-3 text-rose-400">$266,960</td><td className="p-3 font-mono">$466,960</td></tr>
-                  <tr className="hover:bg-slate-900/50"><td className="p-3 font-mono text-white">$300,000</td><td className="p-3">$60,000</td><td className="p-3 font-mono">$240,000</td><td className="p-3 text-emerald-400 font-bold">$1,556.53</td><td className="p-3 text-rose-400">$320,351</td><td className="p-3 font-mono">$560,351</td></tr>
-                  <tr className="hover:bg-slate-900/50"><td className="p-3 font-mono text-white">$350,000</td><td className="p-3">$70,000</td><td className="p-3 font-mono">$280,000</td><td className="p-3 text-emerald-400 font-bold">$1,815.96</td><td className="p-3 text-rose-400">$373,745</td><td className="p-3 font-mono">$653,745</td></tr>
-                  <tr className="hover:bg-slate-900/50"><td className="p-3 font-mono text-white">$400,000</td><td className="p-3">$80,000</td><td className="p-3 font-mono">$320,000</td><td className="p-3 text-emerald-400 font-bold">$2,075.38</td><td className="p-3 text-rose-400">$427,137</td><td className="p-3 font-mono">$747,137</td></tr>
-                  <tr className="hover:bg-slate-900/50"><td className="p-3 font-mono text-white">$500,000</td><td className="p-3">$100,000</td><td className="p-3 font-mono">$400,000</td><td className="p-3 text-emerald-400 font-bold">$2,594.22</td><td className="p-3 text-rose-400">$533,919</td><td className="p-3 font-mono">$933,919</td></tr>
-                  <tr className="hover:bg-slate-900/50"><td className="p-3 font-mono text-white">$600,000</td><td className="p-3">$120,000</td><td className="p-3 font-mono">$480,000</td><td className="p-3 text-emerald-400 font-bold">$3,113.07</td><td className="p-3 text-rose-400">$640,705</td><td className="p-3 font-mono">$1,120,705</td></tr>
-                  <tr className="hover:bg-slate-900/50"><td className="p-3 font-mono text-white">$750,000</td><td className="p-3">$150,000</td><td className="p-3 font-mono">$600,000</td><td className="p-3 text-emerald-400 font-bold">$3,891.34</td><td className="p-3 text-rose-400">$800,882</td><td className="p-3 font-mono">$1,400,882</td></tr>
-                  <tr className="hover:bg-slate-900/50"><td className="p-3 font-mono text-white">$900,000</td><td className="p-3">$180,000</td><td className="p-3 font-mono">$720,000</td><td className="p-3 text-emerald-400 font-bold">$4,669.60</td><td className="p-3 text-rose-400">$961,058</td><td className="p-3 font-mono">$1,681,058</td></tr>
-                  <tr className="hover:bg-slate-900/50"><td className="p-3 font-mono text-white">$1,000,000</td><td className="p-3">$200,000</td><td className="p-3 font-mono">$800,000</td><td className="p-3 text-emerald-400 font-bold">$5,188.45</td><td className="p-3 text-rose-400">$1,067,842</td><td className="p-3 font-mono">$1,867,842</td></tr>
+                  {mortgageBenchmarkRows.map((row) => (
+                    <tr key={row.price} className="hover:bg-slate-900/50">
+                      <td className="p-3 font-mono text-white">${row.price.toLocaleString('en-US')}</td>
+                      <td className="p-3">${row.down.toLocaleString('en-US')}</td>
+                      <td className="p-3 font-mono">${row.principal.toLocaleString('en-US')}</td>
+                      <td className="p-3 text-emerald-400 font-bold">${row.monthlyPayment.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+                      <td className="p-3 text-rose-400">${Math.round(row.totalInterest).toLocaleString('en-US')}</td>
+                      <td className="p-3 font-mono">${Math.round(row.totalPayment).toLocaleString('en-US')}</td>
+                    </tr>
+                  ))}
                 </tbody>
               </table>
             </div>
@@ -429,13 +441,14 @@ const MortgageCalculator = () => {
       <section aria-label="Direct Answer and Editorial Verification" className="mt-8 p-6 bg-slate-900/60 border border-slate-700/80 rounded-xl space-y-3">
         <h2 className="text-lg font-bold text-white">Direct Answer &amp; Formula Summary</h2>
         <p className="text-sm text-slate-300 leading-relaxed">Monthly mortgage principal and interest are calculated using the standard amortization formula M = P[r(1+r)^n]/[(1+r)^n - 1], where P is loan principal, r is monthly interest rate, and n is total payments. Extra principal payments directly reduce total interest.</p>
+        <p className="text-xs text-amber-300/90 bg-amber-500/10 border border-amber-500/20 rounded-lg p-3"><strong>Not financial advice:</strong> Mortgage estimates are for educational planning only and exclude lender-specific fees, taxes, and insurance unless noted; consult a licensed mortgage advisor or lender. Formula: Standard fixed-rate monthly amortization M = P[i(1+i)^n]/[(1+i)^n - 1].</p>
         <div className="pt-2 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400">
           <div>
             <span className="font-semibold text-slate-200">Companion In-Depth Guides: </span>
-            <a href="/blog/extra-mortgage-payment-interest-savings" className="text-sky-400 hover:text-sky-300 underline text-sm">How Much Extra Mortgage Payment Saves in Interest</a> &bull; <a href="/blog/mortgage-payoff-guide" className="text-sky-400 hover:text-sky-300 underline text-sm">Mortgage Payoff Guide</a>
+            <a href="/blog/extra-mortgage-payment-interest-savings" className="text-sky-400 hover:text-sky-300 underline text-sm">How Much Extra Mortgage Payment Saves in Interest</a> &bull; <a href="/blog/extra-mortgage-payment-interest-savings" className="text-sky-400 hover:text-sky-300 underline text-sm">Mortgage Payoff Guide</a>
           </div>
           <div>
-            <span className="text-emerald-400 font-medium">E-E-A-T Verified: </span>
+            <span className="text-emerald-400 font-medium">Formula Reference: </span>
             <a href="/scientific-references" className="text-sky-400 hover:text-sky-300 underline">View Scientific &amp; Mathematical References &rarr;</a>
           </div>
         </div>

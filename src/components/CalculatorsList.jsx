@@ -14,9 +14,9 @@ const calculatorGroups = [
     hubPath: '/financial-calculators',
     calculators: [
       { name: 'Mortgage Calculator', description: 'Estimate your monthly home payments, principal, and interest.', path: '/financial/mortgage-calculator' },
-      { name: 'Loan EMI Calculator', description: 'Estimate monthly loan payments and amortization schedules.', path: '/financial/loan-calculator' },
+      { name: 'Loan EMI Calculator', description: 'Estimate monthly loan payments and total borrowing interest.', path: '/financial/loan-calculator' },
       { name: 'Compound Interest Calculator', description: 'See how your investments and regular savings multiply over time.', path: '/financial/compound-interest-calculator' },
-      { name: 'Live Currency Converter', description: 'Real-time global currency exchange rates across 150+ currencies.', path: '/financial/currency-converter' },
+      { name: 'Currency Converter', description: 'Daily ECB reference exchange rates for major global currencies.', path: '/financial/currency-converter' },
       { name: 'Savings Goal Calculator', description: 'Calculate how much to save monthly to achieve your target nest egg.', path: '/financial/savings-calculator' },
       { name: 'Retirement Savings Calculator', description: 'Project your retirement nest egg and safe withdrawal rates.', path: '/financial/retirement-calculator' },
       { name: 'SIP & Dollar-Cost Averaging Calculator', description: 'Calculate index fund returns and monthly compounding on recurring contributions.', path: '/financial/sip-calculator' },

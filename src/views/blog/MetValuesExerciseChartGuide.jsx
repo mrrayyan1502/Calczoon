@@ -50,7 +50,7 @@ const MetValuesExerciseChartGuide = () => {
     image: 'https://calczoon.com/calczoon-logo-full.png',
     author: {
       '@type': 'Organization',
-      name: 'CalcZoon Editorial & Research Team'
+      name: 'Muhammad Qureshi'
     },
     publisher: {
       '@type': 'Organization',
@@ -192,7 +192,7 @@ const MetValuesExerciseChartGuide = () => {
 
             <h3 className="text-xl font-bold text-white mt-8 mb-4">Why Confusing Gross and Net Calories Sabotages Fat-Loss Deficits</h3>
             <p className="text-slate-300 leading-relaxed mb-4">
-              As highlighted in our <Link to="/blog/calories-burned-guide" className="text-primary underline hover:text-primary/80 font-medium">Calories Burned Guide</Link>, commercial cardio consoles almost universally display <strong>Gross Calories</strong> because higher numbers look more motivating on screen. However, when you compute your baseline daily energy budget using our <Link to="/health/tdee-calculator" className="text-primary underline hover:text-primary/80 font-medium">TDEE Calculator</Link>, every hour of your 24-hour day already includes 1.0 MET of Basal Metabolic Rate (BMR).
+              As highlighted in our <Link to="/blog/met-values-exercise-chart-guide" className="text-primary underline hover:text-primary/80 font-medium">Calories Burned Guide</Link>, commercial cardio consoles almost universally display <strong>Gross Calories</strong> because higher numbers look more motivating on screen. However, when you compute your baseline daily energy budget using our <Link to="/health/tdee-calculator" className="text-primary underline hover:text-primary/80 font-medium">TDEE Calculator</Link>, every hour of your 24-hour day already includes 1.0 MET of Basal Metabolic Rate (BMR).
             </p>
             <p className="text-slate-300 leading-relaxed mb-4">
               For a 165 lb (75 kg) adult walking briskly at 3.5 mph (4.3 METs) for 60 minutes, gross expenditure is <strong>339 kcal</strong>. Yet sitting on the sofa for that exact same hour would have burned 1.0 MET, or <strong>79 kcal</strong>. Subtracting that resting overlap reveals a true <strong>Net Active Burn of 260 kcal</strong>. If you &ldquo;eat back&rdquo; gross treadmill readouts on top of an active TDEE target, you systematically double-count resting metabolism and erase your planned weekly fat loss.

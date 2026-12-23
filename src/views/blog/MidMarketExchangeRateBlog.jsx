@@ -30,7 +30,7 @@ const BlogPost = () => {
     },
     {
       question: "How can I check if I am getting a fair exchange rate?",
-      answer: "Compare the rate offered by your bank or transfer app against the live mid-market rate using a currency converter. Divide the difference by the mid-market rate to find the exact percentage markup."
+      answer: "Compare the rate offered by your bank or transfer app against the daily ECB reference rate using a currency converter. Divide the difference by the reference rate to find the exact percentage markup."
     }
   ];
 
@@ -116,7 +116,7 @@ const BlogPost = () => {
 
             <h3 className="text-2xl font-bold text-white mt-8 mb-3">Example 1: Sending $5,000 USD to the UK</h3>
             <p>
-              Suppose the live mid-market rate is 1 USD = 0.7850 GBP. At the true mid-market rate, $5,000 converts to £3,925.00.
+              Suppose the mid-market reference rate is 1 USD = 0.7850 GBP. At the true mid-market rate, $5,000 converts to £3,925.00.
             </p>
             <ul>
               <li><strong>Specialist Transfer Provider (0.45% fee, mid-market rate):</strong> Fee is $22.50, leaving $4,977.50 converted at 0.7850. Your recipient receives <strong>£3,907.34</strong>.</li>
@@ -126,7 +126,7 @@ const BlogPost = () => {
 
             <h3 className="text-2xl font-bold text-white mt-8 mb-3">Example 2: Sending £3,000 GBP to the United States</h3>
             <p>
-              Suppose the live mid-market rate is 1 GBP = 1.2740 USD. At the true mid-market rate, £3,000 converts to $3,822.00.
+              Suppose the mid-market reference rate is 1 GBP = 1.2740 USD. At the true mid-market rate, £3,000 converts to $3,822.00.
             </p>
             <ul>
               <li><strong>Specialist Transfer Provider (0.40% fee, mid-market rate):</strong> Fee is £12.00, leaving £2,988.00 converted at 1.2740. Your recipient receives <strong>$3,806.71</strong>.</li>
@@ -179,7 +179,7 @@ const BlogPost = () => {
               You do not need to guess whether a provider is giving you a fair deal. Follow this three-step check before confirming any international payment:
             </p>
             <ol>
-              <li>Look up the live mid-market rate on our <Link to="/financial/currency-converter" className="text-primary hover:underline">Currency Converter</Link>.</li>
+              <li>Look up the daily ECB reference rate on our <Link to="/financial/currency-converter" className="text-primary hover:underline">Currency Converter</Link>.</li>
               <li>Note the exact exchange rate quoted by your bank or transfer service.</li>
               <li>Subtract the bank's rate from the mid-market rate, divide by the mid-market rate, and multiply by 100.</li>
             </ol>
@@ -201,6 +201,11 @@ const BlogPost = () => {
           </div>
 
           <Faq items={faqItems} />
+          
+          <section aria-label="Official Reference Sources" className="mt-8 pt-6 border-t border-slate-800 text-xs text-slate-400">
+            <p><strong className="text-slate-200">Official Reference Sources:</strong> <a href="https://www.federalreserve.gov/releases/h10/current/" target="_blank" rel="noopener noreferrer" className="text-sky-400 hover:underline">Federal Reserve: Foreign Exchange Rates</a> &bull; <a href="https://www.bankofengland.co.uk/boeapps/database/Rates.asp" target="_blank" rel="noopener noreferrer" className="text-sky-400 hover:underline">Bank of England: Exchange Rates</a></p>
+          </section>
+
           <RelatedBlogs currentSlug={canonicalUrl} />
         </article>
       </div>

@@ -50,7 +50,7 @@ const LoanBlog = () => {
     "image": "https://calczoon.com/calczoon-logo-full.png",
     "author": {
       "@type": "Organization",
-      "name": "CalcZoon Editorial & Research Team"
+      "name": "Muhammad Qureshi"
     },
     "publisher": {
       "@type": "Organization",
@@ -178,48 +178,48 @@ const LoanBlog = () => {
                     <td className="py-3 pr-4 font-medium text-white">24 Months (2 Yrs)</td>
                     <td className="py-3 pr-4 font-mono text-emerald-400">6.50%</td>
                     <td className="py-3 pr-4 text-right font-mono">$1,113.66</td>
-                    <td className="py-3 pr-4 text-right font-mono text-emerald-400">$1,727.78</td>
-                    <td className="py-3 pr-4 text-right font-mono">$26,727.78</td>
+                    <td className="py-3 pr-4 text-right font-mono text-emerald-400">$1,727.75</td>
+                    <td className="py-3 pr-4 text-right font-mono">$26,727.75</td>
                     <td className="py-3 text-right font-mono">6.91%</td>
                   </tr>
                   <tr>
                     <td className="py-3 pr-4 font-medium text-white">36 Months (3 Yrs)</td>
                     <td className="py-3 pr-4 font-mono text-emerald-400">6.90%</td>
-                    <td className="py-3 pr-4 text-right font-mono">$770.79</td>
-                    <td className="py-3 pr-4 text-right font-mono text-emerald-400">$2,748.27</td>
-                    <td className="py-3 pr-4 text-right font-mono">$27,748.27</td>
+                    <td className="py-3 pr-4 text-right font-mono">$770.78</td>
+                    <td className="py-3 pr-4 text-right font-mono text-emerald-400">$2,748.26</td>
+                    <td className="py-3 pr-4 text-right font-mono">$27,748.26</td>
                     <td className="py-3 text-right font-mono">10.99%</td>
                   </tr>
                   <tr>
                     <td className="py-3 pr-4 font-medium text-white">48 Months (4 Yrs)</td>
                     <td className="py-3 pr-4 font-mono text-amber-300">7.25%</td>
                     <td className="py-3 pr-4 text-right font-mono">$601.56</td>
-                    <td className="py-3 pr-4 text-right font-mono text-amber-300">$3,874.80</td>
-                    <td className="py-3 pr-4 text-right font-mono">$28,874.80</td>
+                    <td className="py-3 pr-4 text-right font-mono text-amber-300">$3,874.88</td>
+                    <td className="py-3 pr-4 text-right font-mono">$28,874.88</td>
                     <td className="py-3 text-right font-mono">15.50%</td>
                   </tr>
                   <tr>
                     <td className="py-3 pr-4 font-medium text-white">60 Months (5 Yrs)</td>
                     <td className="py-3 pr-4 text-mono text-amber-300">7.75%</td>
                     <td className="py-3 pr-4 text-right font-mono">$503.92</td>
-                    <td className="py-3 pr-4 text-right font-mono text-amber-300">$5,235.42</td>
-                    <td className="py-3 pr-4 text-right font-mono">$30,235.42</td>
+                    <td className="py-3 pr-4 text-right font-mono text-amber-300">$5,235.44</td>
+                    <td className="py-3 pr-4 text-right font-mono">$30,235.44</td>
                     <td className="py-3 text-right font-mono">20.94%</td>
                   </tr>
                   <tr>
                     <td className="py-3 pr-4 font-medium text-white">72 Months (6 Yrs)</td>
                     <td className="py-3 pr-4 font-mono text-rose-400">8.25%</td>
-                    <td className="py-3 pr-4 text-right font-mono">$441.48</td>
-                    <td className="py-3 pr-4 text-right font-mono text-rose-400">$6,786.67</td>
-                    <td className="py-3 pr-4 text-right font-mono">$31,786.67</td>
-                    <td className="py-3 text-right font-mono">27.15%</td>
+                    <td className="py-3 pr-4 text-right font-mono">$441.39</td>
+                    <td className="py-3 pr-4 text-right font-mono text-rose-400">$6,780.01</td>
+                    <td className="py-3 pr-4 text-right font-mono">$31,780.01</td>
+                    <td className="py-3 text-right font-mono">27.12%</td>
                   </tr>
                   <tr>
                     <td className="py-3 pr-4 font-medium text-white">84 Months (7 Yrs)</td>
                     <td className="py-3 pr-4 font-mono text-rose-400">8.90%</td>
                     <td className="py-3 pr-4 text-right font-mono">$400.96</td>
-                    <td className="py-3 pr-4 text-right font-mono text-rose-400">$8,680.84</td>
-                    <td className="py-3 pr-4 text-right font-mono">$33,680.84</td>
+                    <td className="py-3 pr-4 text-right font-mono text-rose-400">$8,680.59</td>
+                    <td className="py-3 pr-4 text-right font-mono">$33,680.59</td>
                     <td className="py-3 text-right font-mono">34.72%</td>
                   </tr>
                 </tbody>
@@ -227,7 +227,7 @@ const LoanBlog = () => {
             </div>
 
             <p className="text-slate-300 leading-relaxed mb-6">
-              Choosing the 84-month option at 8.90% over the 36-month contract at 6.90% reduces the monthly bill by $369.83, yet inflates total interest from $2,748.27 to <strong>$8,680.84—an extra $5,932.57 lost to finance charges</strong>. On depreciating assets like passenger vehicles, 72- and 84-month terms routinely create negative equity ("upside-down" balances) throughout the first 42 months of ownership.
+              Choosing the 84-month option at 8.90% over the 36-month contract at 6.90% reduces the monthly bill by $369.83, yet inflates total interest from $2,748.26 to <strong>$8,680.59—an extra $5,932.57 lost to finance charges</strong>. On depreciating assets like passenger vehicles, 72- and 84-month terms routinely create negative equity ("upside-down" balances) throughout the first 42 months of ownership.
             </p>
 
             <h2 className="text-2xl md:text-3xl font-bold text-white mt-12 mb-6">
@@ -351,7 +351,7 @@ const LoanBlog = () => {
             </div>
 
             <p className="text-slate-300 leading-relaxed mb-6">
-              Notice that <strong>61.6% of all 5-year loan interest (2,669.85 out of 4,331.67)</strong> is extracted during Years 1 and 2 alone. Before sending extra cash toward any low-interest loan, however, compare your loan's APR against after-tax yields on High-Yield Savings Accounts or UK Cash ISAs in our <Link to="/financial/savings-calculator" className="text-primary hover:underline font-semibold">Savings Calculator</Link>, and long-term index portfolios in our <Link to="/financial/compound-interest-calculator" className="text-primary hover:underline font-semibold">Compound Interest Calculator</Link>. Also explore our companion guides on <Link to="/blog/mortgage-payoff-guide" className="text-primary hover:underline">Mortgage Payoff Strategies</Link> and <Link to="/blog/financial-wellness-guide" className="text-primary hover:underline">Household Financial Wellness Ratios</Link>.
+              Notice that <strong>61.6% of all 5-year loan interest (2,669.85 out of 4,331.67)</strong> is extracted during Years 1 and 2 alone. Before sending extra cash toward any low-interest loan, however, compare your loan's APR against after-tax yields on High-Yield Savings Accounts or UK Cash ISAs in our <Link to="/financial/savings-calculator" className="text-primary hover:underline font-semibold">Savings Calculator</Link>, and long-term index portfolios in our <Link to="/financial/compound-interest-calculator" className="text-primary hover:underline font-semibold">Compound Interest Calculator</Link>. Also explore our companion guides on <Link to="/blog/extra-mortgage-payment-interest-savings" className="text-primary hover:underline">Mortgage Payoff Strategies</Link> and <Link to="/blog/retirement-planning-guide" className="text-primary hover:underline">Household Financial Wellness Ratios</Link>.
             </p>
 
             <div className="bg-slate-800/50 p-8 rounded-2xl border border-slate-700 text-center my-10">
@@ -392,9 +392,7 @@ const LoanBlog = () => {
                 <strong>Educational Disclaimer:</strong> Amortization figures, APR comparisons, and prepayment models in this guide are provided for educational illustration only and do not constitute financial, credit, or legal advice. Always review your lender's Truth in Lending disclosure or UK Pre-Contract Credit Information (SECCI) before borrowing.
               </p>
             </div>
-          </div>
-
-          <RelatedBlogs currentPath="/blog/loan-calculator-guide" category="financial" />
+          </div><RelatedBlogs currentPath="/blog/loan-calculator-guide" category="financial" />
         </article>
       </div>
     </>

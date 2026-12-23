@@ -10,7 +10,7 @@ import RelatedTools from '@/components/calculators/tdee/RelatedTools';
 const TriangleBlog = () => {
     const pageTitle = "Triangle Area Guide: Base-Height, Heron's Formula & Trigonometry";
     const pageDescription = "Learn how to calculate triangle area using base and height, Heron's formula for three known sides (SSS), and trigonometry (SAS), with worked geometry examples.";
-    const canonicalUrl = "/blog/triangle-area-guide";
+    const canonicalUrl = "/math/triangle-calculator";
 
     const faqItems = [
         {
@@ -47,7 +47,7 @@ const TriangleBlog = () => {
         "image": "https://calczoon.com/calczoon-logo-full.png",
         "author": {
             "@type": "Organization",
-            "name": "CalcZoon Editorial Team"
+            "name": "Muhammad Qureshi"
         },
         "publisher": {
             "@type": "Organization",
@@ -85,7 +85,7 @@ const TriangleBlog = () => {
                         <div className="flex flex-wrap items-center gap-6 text-slate-400 text-sm mb-8">
                             <div className="flex items-center">
                                 <User className="h-4 w-4 mr-2 text-primary" />
-                                <span>CalcZoon Editorial Team</span>
+                                <span>Muhammad Qureshi</span>
                             </div>
                             <div className="flex items-center">
                                 <Calendar className="h-4 w-4 mr-2 text-primary" />

@@ -1,8 +1,8 @@
 import Blog from '@/pages/Blog';
 
 export const metadata = {
-  title: 'CalcZoon Blog: Expert Guides, Tips, and Calculator Insights',
-  description: 'Explore articles on how to use calculators for financial planning, health and fitness tracking, and math problem-solving to make informed decisions.',
+  title: 'CalcZoon Guides: Finance, Health & Math Formula Notes',
+  description: 'Read 24 practical guides explaining US & UK mortgage math, 2026 retirement and ISA limits, BMR equations, unit conversions, and statistical formulas.',
   alternates: {
     canonical: 'https://calczoon.com/blog',
   },

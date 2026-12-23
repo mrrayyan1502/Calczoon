@@ -10,7 +10,7 @@ import RelatedTools from '@/components/calculators/tdee/RelatedTools';
 const FractionBlog = () => {
     const pageTitle = "Fraction Calculator Guide: Adding, Subtracting, Multiplying & Simplifying";
     const pageDescription = "Master fraction arithmetic with step-by-step rules for common denominators, cross-multiplication, Keep-Change-Flip division, and simplifying to lowest terms.";
-    const canonicalUrl = "/blog/fraction-calculator-guide";
+    const canonicalUrl = "/math/fraction-calculator";
 
     const faqItems = [
         {
@@ -47,7 +47,7 @@ const FractionBlog = () => {
         "image": "https://calczoon.com/calczoon-logo-full.png",
         "author": {
             "@type": "Organization",
-            "name": "CalcZoon Editorial Team"
+            "name": "Muhammad Qureshi"
         },
         "publisher": {
             "@type": "Organization",
@@ -85,7 +85,7 @@ const FractionBlog = () => {
                         <div className="flex flex-wrap items-center gap-6 text-slate-400 text-sm mb-8">
                             <div className="flex items-center">
                                 <User className="h-4 w-4 mr-2 text-primary" />
-                                <span>CalcZoon Editorial Team</span>
+                                <span>Muhammad Qureshi</span>
                             </div>
                             <div className="flex items-center">
                                 <Calendar className="h-4 w-4 mr-2 text-primary" />

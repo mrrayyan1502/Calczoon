@@ -10,7 +10,7 @@ import RelatedTools from '@/components/calculators/tdee/RelatedTools';
 const FuelCostBlog = () => {
     const pageTitle = "Fuel Cost Guide: Road Trip Budgeting, MPG vs. L/100km & Expense Splitting";
     const pageDescription = "Learn how to accurately calculate vehicle fuel consumption, road trip gas and petrol budgets in USD ($) and GBP (£), and passenger cost splits across US MPG, UK MPG, and L/100km.";
-    const canonicalUrl = "/blog/fuel-cost-guide";
+    const canonicalUrl = "/blog/uk-mpg-vs-us-mpg-fuel-cost-guide";
 
     const faqItems = [
         {
@@ -47,7 +47,7 @@ const FuelCostBlog = () => {
         "image": "https://calczoon.com/calczoon-logo-full.png",
         "author": {
             "@type": "Organization",
-            "name": "CalcZoon Editorial Team"
+            "name": "Muhammad Qureshi"
         },
         "publisher": {
             "@type": "Organization",
@@ -85,7 +85,7 @@ const FuelCostBlog = () => {
                         <div className="flex flex-wrap items-center gap-6 text-slate-400 text-sm mb-8">
                             <div className="flex items-center">
                                 <User className="h-4 w-4 mr-2 text-primary" />
-                                <span>CalcZoon Editorial Team</span>
+                                <span>Muhammad Qureshi</span>
                             </div>
                             <div className="flex items-center">
                                 <Calendar className="h-4 w-4 mr-2 text-primary" />
@@ -257,7 +257,7 @@ const FuelCostBlog = () => {
                                 Use our free Fuel Cost Calculator to compare US MPG, UK MPG, and L/100km, factor in local gas or petrol prices, and split expenses among passengers instantly.
                             </p>
                             <Link
-                                to="/everyday/fuel-cost-calculator"
+                                to="/lifestyle/fuel-cost-calculator"
                                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary text-slate-950 font-bold hover:bg-primary/90 transition-colors"
                             >
                                 <Calculator className="h-4 w-4" /> Open Fuel Cost Calculator <ArrowRight className="h-4 w-4" />

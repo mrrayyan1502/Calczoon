@@ -1,6 +1,8 @@
 import { notFound } from 'next/navigation';
 import { blogPosts } from '@/data/blogRegistry';
 
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   return Object.keys(blogPosts).map((slug) => ({
     slug,
@@ -19,7 +21,7 @@ export async function generateMetadata({ params }) {
   const canonicalUrl = `https://calczoon.com/blog/${params.slug}`;
 
   return {
-    title: `${post.title} | CalcZoon`,
+    title: post.title,
     description: post.description,
     alternates: {
       canonical: canonicalUrl,

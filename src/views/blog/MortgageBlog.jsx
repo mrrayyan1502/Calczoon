@@ -50,7 +50,7 @@ const MortgageBlog = () => {
     "image": "https://calczoon.com/calczoon-logo-full.png",
     "author": {
       "@type": "Organization",
-      "name": "CalcZoon Editorial & Research Team"
+      "name": "Muhammad Qureshi"
     },
     "publisher": {
       "@type": "Organization",
@@ -269,6 +269,11 @@ const MortgageBlog = () => {
                 </div>
               ))}
             </div>
+          </section>
+
+          
+          <section aria-label="Official Reference Sources" className="mt-8 pt-6 border-t border-slate-800 text-xs text-slate-400">
+            <p><strong className="text-slate-200">Official Reference Sources:</strong> <a href="https://www.consumerfinance.gov/owning-a-home/" target="_blank" rel="noopener noreferrer" className="text-sky-400 hover:underline">CFPB: Owning a Home & Amortization</a> &bull; <a href="https://www.moneyhelper.org.uk/en/homes/buying-a-home" target="_blank" rel="noopener noreferrer" className="text-sky-400 hover:underline">UK MoneyHelper: Mortgages</a></p>
           </section>
 
           <RelatedBlogs currentPath="/blog/mortgage-payoff-guide" category="financial" />

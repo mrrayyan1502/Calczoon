@@ -49,7 +49,7 @@ const MidMarketVsBankMarkupGuide = () => {
     "image": "https://calczoon.com/calczoon-logo-full.png",
     "author": {
       "@type": "Organization",
-      "name": "CalcZoon Editorial & Research Team"
+      "name": "Muhammad Qureshi"
     },
     "publisher": {
       "@type": "Organization",
@@ -258,7 +258,7 @@ const MidMarketVsBankMarkupGuide = () => {
         </h3>
         <div className="bg-slate-800/50 border border-slate-700 rounded-xl p-6 mb-8">
           <p className="mb-3">
-            <strong>Scenario:</strong> A British traveler checks out of a boutique hotel in Madrid with a VAT-inclusive invoice of <strong>€1,500.00 EUR</strong> (for background on how European VAT is embedded inside retail prices, see our <Link to="/blog/vat-tax-guide" className="text-emerald-400 hover:underline">VAT &amp; Sales Tax Guide</Link>). They tap a UK fee-free debit card. The card terminal prompts: <strong>Option A: Charge €1,500.00 EUR</strong> or <strong>Option B: Charge £1,361.70 GBP ("Guaranteed Conversion")</strong>. The live mid-market rate is <strong>1.0000 GBP = 1.1800 EUR</strong> (`1 EUR = £0.8475 GBP`). How much does Option B overcharge?
+            <strong>Scenario:</strong> A British traveler checks out of a boutique hotel in Madrid with a VAT-inclusive invoice of <strong>€1,500.00 EUR</strong> (for background on how European VAT is embedded inside retail prices, see our <Link to="/blog/profit-margin-vs-markup-formula" className="text-emerald-400 hover:underline">VAT &amp; Sales Tax Guide</Link>). They tap a UK fee-free debit card. The card terminal prompts: <strong>Option A: Charge €1,500.00 EUR</strong> or <strong>Option B: Charge £1,361.70 GBP ("Guaranteed Conversion")</strong>. The live mid-market rate is <strong>1.0000 GBP = 1.1800 EUR</strong> (`1 EUR = £0.8475 GBP`). How much does Option B overcharge?
           </p>
           <ul className="space-y-2 mb-4 list-disc pl-6">
             <li>

@@ -44,13 +44,13 @@ const mathCalculators = [
 const mathGuides = [
   { title: 'How to Calculate Net Profit Margin & Retail Markup', path: '/blog/profit-margin-vs-markup-formula' },
   { title: 'Standard Deviation: Sample vs. Population Formula (Bessel)', path: '/blog/sample-vs-population-standard-deviation' },
-  { title: 'How to Calculate Percentages: Formulas & Examples', path: '/blog/percentage-calculator-guide' },
-  { title: 'How to Calculate Fractions: Step-by-Step Guide', path: '/blog/fraction-calculator-guide' },
-  { title: 'How to Calculate Triangle Area: Formulas & Proofs', path: '/blog/triangle-area-guide' },
-  { title: 'Basic Statistics: Mean, Median, Mode & Variance Guide', path: '/blog/statistics-calculator-guide' },
-  { title: 'Simplifying Complex Math: Everyday Algebra & Geometry', path: '/blog/simplifying-complex-math' },
-  { title: 'Stacked Discounts: How to Calculate Real Sale Savings', path: '/blog/discount-shopping-guide' },
-  { title: 'Understanding Value-Added Tax (VAT): UK & Global Rates Guide', path: '/blog/vat-tax-guide' },
+  { title: 'How to Calculate Percentages: Formulas & Examples', path: '/blog/profit-margin-vs-markup-formula' },
+  { title: 'How to Calculate Fractions: Step-by-Step Guide', path: '/math/fraction-calculator' },
+  { title: 'How to Calculate Triangle Area: Formulas & Proofs', path: '/math/triangle-calculator' },
+  { title: 'Basic Statistics: Mean, Median, Mode & Variance Guide', path: '/blog/sample-vs-population-standard-deviation' },
+  { title: 'Simplifying Complex Math: Everyday Algebra & Geometry', path: '/math-science-calculators' },
+  { title: 'Stacked Discounts: How to Calculate Real Sale Savings', path: '/lifestyle/discount-calculator' },
+  { title: 'Understanding Value-Added Tax (VAT): UK & Global Rates Guide', path: '/blog/profit-margin-vs-markup-formula' },
 ];
 
 const mathFaqs = [

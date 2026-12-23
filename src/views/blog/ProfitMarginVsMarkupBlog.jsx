@@ -90,7 +90,7 @@ const BlogPost = () => {
               Whether you run an e-commerce store in the United States or a café in the United Kingdom, mixing up profit margin and markup can quietly erode your bottom line. If you aim for a 30% profit margin but accidentally apply a 30% markup to your wholesale costs, you will end up with only a 23.1% margin—leaving far less cash to cover rent, payroll, and taxes.
             </p>
             <p>
-              You can double-check your pricing ratios in seconds using our <Link to="/math/percentage-calculator" className="text-primary hover:underline">Percentage Calculator</Link> and evaluate overall business returns with our <Link to="/financial/roi-calculator" className="text-primary hover:underline">ROI Calculator</Link>.
+              You can double-check your pricing ratios in seconds using our <Link to="/math/percentage-calculator" className="text-primary hover:underline">Percentage Calculator</Link> and evaluate overall business returns with our <Link to="/financial/compound-interest-calculator" className="text-primary hover:underline">ROI Calculator</Link>.
             </p>
 
             <h2 className="text-3xl font-bold text-white mt-12 mb-4">The Two Formulas Explained</h2>
@@ -190,7 +190,7 @@ const BlogPost = () => {
           </div>
 
           <Faq items={faqItems} />
-          <RelatedBlogs currentSlug={canonicalUrl} />
+<RelatedBlogs currentSlug={canonicalUrl} />
         </article>
       </div>
     </>

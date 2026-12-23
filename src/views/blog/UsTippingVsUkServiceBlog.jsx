@@ -90,7 +90,7 @@ const BlogPost = () => {
               Few cultural differences confuse transatlantic travelers more than restaurant bills. An American dining in London might accidentally tip 20% on top of an already-included 12.5% service charge, while a British visitor in Chicago might leave 10% and wonder why the server looks disappointed.
             </p>
             <p>
-              You can split any group bill and calculate exact percentages in seconds using our <Link to="/everyday/tip-calculator" className="text-primary hover:underline">Tip Calculator</Link> and <Link to="/math/percentage-calculator" className="text-primary hover:underline">Percentage Calculator</Link>.
+              You can split any group bill and calculate exact percentages in seconds using our <Link to="/lifestyle/tip-calculator" className="text-primary hover:underline">Tip Calculator</Link> and <Link to="/math/percentage-calculator" className="text-primary hover:underline">Percentage Calculator</Link>.
             </p>
 
             <h2 className="text-3xl font-bold text-white mt-12 mb-4">US vs UK Tipping Comparison Table</h2>
@@ -199,6 +199,11 @@ const BlogPost = () => {
           </div>
 
           <Faq items={faqItems} />
+          
+          <section aria-label="Official Reference Sources" className="mt-8 pt-6 border-t border-slate-800 text-xs text-slate-400">
+            <p><strong className="text-slate-200">Official Reference Sources:</strong> <a href="https://www.gov.uk/tips-at-work" target="_blank" rel="noopener noreferrer" className="text-sky-400 hover:underline">GOV.UK: Tips, Gratuities & Service Charges</a> &bull; <a href="https://www.dol.gov/agencies/whd/fact-sheets/15-tipped-employees-flsa" target="_blank" rel="noopener noreferrer" className="text-sky-400 hover:underline">US DOL: Tipped Employees</a></p>
+          </section>
+
           <RelatedBlogs currentSlug={canonicalUrl} />
         </article>
       </div>

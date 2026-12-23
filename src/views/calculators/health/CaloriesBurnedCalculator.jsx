@@ -292,7 +292,7 @@ const CaloriesBurnedCalculator = () => {
               The Mathematical MET Formula & Reference Benchmarks
             </h2>
             <p>
-              Rather than using guesswork, this tool implements the peer-reviewed clinical standard from the <em>Compendium of Physical Activities</em> (developed by Dr. Barbara Ainsworth and published in <em>Medicine & Science in Sports & Exercise</em>):
+              Rather than using guesswork, this tool implements the published clinical standard from the <em>Compendium of Physical Activities</em> (developed by Dr. Barbara Ainsworth and published in <em>Medicine & Science in Sports & Exercise</em>):
             </p>
             <div className="grid md:grid-cols-2 gap-4 my-4">
               <div className="bg-slate-900/60 p-5 rounded-xl border border-slate-800 font-mono text-sm space-y-2">
@@ -514,13 +514,14 @@ const CaloriesBurnedCalculator = () => {
       <section aria-label="Direct Answer and Editorial Verification" className="mt-8 p-6 bg-slate-900/60 border border-slate-700/80 rounded-xl space-y-3">
         <h2 className="text-lg font-bold text-white">Direct Answer &amp; Formula Summary</h2>
         <p className="text-sm text-slate-300 leading-relaxed">Calories burned during exercise are calculated using Compendium of Physical Activities Metabolic Equivalent of Task (MET) values: Calories = MET × Weight (kg) × Duration (hours). Higher body mass and greater movement intensity proportionally increase total energy expenditure.</p>
+        <p className="text-xs text-amber-300/90 bg-amber-500/10 border border-amber-500/20 rounded-lg p-3"><strong>Not medical advice:</strong> Calorie expenditure values are statistical estimates and not medical advice. Source: Ainsworth BE et al. (2011), Compendium of Physical Activities, Med Sci Sports Exerc 43(8):1575-1581.</p>
         <div className="pt-2 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400">
           <div>
             <span className="font-semibold text-slate-200">Companion In-Depth Guides: </span>
-            <a href="/blog/met-values-exercise-chart-guide" className="text-sky-400 hover:text-sky-300 underline text-sm">MET Values Exercise Chart & Calories Burned</a> &bull; <a href="/blog/calories-burned-guide" className="text-sky-400 hover:text-sky-300 underline text-sm">Calories Burned Guide</a>
+            <a href="/blog/met-values-exercise-chart-guide" className="text-sky-400 hover:text-sky-300 underline text-sm">MET Values Exercise Chart & Calories Burned</a> &bull; <a href="/blog/met-values-exercise-chart-guide" className="text-sky-400 hover:text-sky-300 underline text-sm">Calories Burned Guide</a>
           </div>
           <div>
-            <span className="text-emerald-400 font-medium">E-E-A-T Verified: </span>
+            <span className="text-emerald-400 font-medium">Formula Reference: </span>
             <a href="/scientific-references" className="text-sky-400 hover:text-sky-300 underline">View Scientific &amp; Mathematical References &rarr;</a>
           </div>
         </div>

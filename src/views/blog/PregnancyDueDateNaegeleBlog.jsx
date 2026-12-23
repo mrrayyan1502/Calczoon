@@ -90,7 +90,7 @@ const BlogPost = () => {
               One of the very first questions after a positive pregnancy test is: "When is the baby due?" Both US obstetricians and UK NHS midwives rely on standardized formulas to estimate that date, depending on whether you conceived naturally or through fertility treatment.
             </p>
             <p>
-              You can calculate your estimated due date and trimester milestones instantly with our <Link to="/health/pregnancy-due-date-calculator" className="text-primary hover:underline">Pregnancy Due Date Calculator</Link>, or track exact day counts with our <Link to="/health/age-calculator" className="text-primary hover:underline">Age Calculator</Link>.
+              You can calculate your estimated due date and trimester milestones instantly with our <Link to="/health/pregnancy-due-date-calculator" className="text-primary hover:underline">Pregnancy Due Date Calculator</Link>, or track exact day counts with our <Link to="/lifestyle/age-calculator" className="text-primary hover:underline">Age Calculator</Link>.
             </p>
 
             <h2 className="text-3xl font-bold text-white mt-12 mb-4">6-Method Comparison: LMP (Naegele's Rule) vs IVF &amp; Ultrasound</h2>
@@ -181,6 +181,11 @@ const BlogPost = () => {
           </div>
 
           <Faq items={faqItems} />
+          
+          <section aria-label="Official Reference Sources" className="mt-8 pt-6 border-t border-slate-800 text-xs text-slate-400">
+            <p><strong className="text-slate-200">Official Reference Sources:</strong> <a href="https://www.acog.org/clinical/clinical-guidance/committee-opinion/articles/2017/05/methods-for-estimating-the-due-date" target="_blank" rel="noopener noreferrer" className="text-sky-400 hover:underline">ACOG Committee Opinion No. 700</a> &bull; <a href="https://www.nhs.uk/pregnancy/finding-out/due-date-calculator/" target="_blank" rel="noopener noreferrer" className="text-sky-400 hover:underline">NHS: Due Date Calculator</a></p>
+          </section>
+
           <RelatedBlogs currentSlug={canonicalUrl} />
         </article>
       </div>

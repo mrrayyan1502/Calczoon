@@ -185,7 +185,7 @@ export function convertCurrencyWithFallback({
   const fallbackRate = resolveFallbackExchangeRate(fromCurrency, toCurrency);
   if (fallbackRate === null) {
     return {
-      error: `Live exchange rates are currently unavailable, and no reliable fallback rate exists for ${fromCurrency} to ${toCurrency}.`,
+      error: `Daily ECB reference rates are currently unavailable, and no reliable fallback rate exists for ${fromCurrency} to ${toCurrency}.`,
     };
   }
 

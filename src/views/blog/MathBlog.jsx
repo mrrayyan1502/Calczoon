@@ -9,7 +9,7 @@ import RelatedBlogs from '@/components/blog/RelatedBlogs';
 const MathBlog = () => {
   const pageTitle = "Simplifying Complex Math: Percentages, Fractions & Order of Operations";
   const pageDescription = "Master everyday US and UK math: percentage change, fraction-to-decimal conversions, PEMDAS/BODMAS order of operations, and scientific notation with worked examples.";
-  const canonicalUrl = "/blog/simplifying-complex-math";
+  const canonicalUrl = "/math-science-calculators";
 
   const faqItems = [
     {
@@ -50,7 +50,7 @@ const MathBlog = () => {
     "image": "https://calczoon.com/calczoon-logo-full.png",
     "author": {
       "@type": "Organization",
-      "name": "CalcZoon Editorial & Research Team"
+      "name": "Muhammad Qureshi"
     },
     "publisher": {
       "@type": "Organization",
@@ -333,7 +333,7 @@ const MathBlog = () => {
             </div>
           </section>
 
-          <RelatedBlogs currentPath="/blog/simplifying-complex-math" category="math" />
+          <RelatedBlogs currentPath="/math-science-calculators" category="math" />
         </article>
       </div>
     </>

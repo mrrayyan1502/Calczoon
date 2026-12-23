@@ -15,7 +15,7 @@ const financialTools = [
   { name: 'Retirement Calculator', path: '/financial/retirement-calculator', icon: <Bot className="w-8 h-8" />, description: 'Plan for retirement.' },
   { name: 'Salary Calculator', path: '/financial/salary-calculator', icon: <User className="w-8 h-8" />, description: 'Analyze your salary.' },
   { name: 'DTI Ratio Calculator', path: '/financial/debt-to-income-ratio-calculator', icon: <FileBarChart className="w-8 h-8" />, description: 'Check your DTI ratio.' },
-  { name: 'Investment ROI', path: '/financial/investment-roi-calculator', icon: <HandCoins className="w-8 h-8" />, description: 'Calculate investment ROI.' },
+  { name: 'Investment ROI', path: '/financial/compound-interest-calculator', icon: <HandCoins className="w-8 h-8" />, description: 'Calculate investment ROI.' },
   { name: 'Crypto Profit Calculator', path: '/financial/crypto-profit-calculator', icon: <Bitcoin className="w-8 h-8" />, description: 'Track crypto profits.' },
   { name: 'Freelancer Tax', path: '/financial/freelancer-tax-calculator', icon: <User className="w-8 h-8" />, description: 'Estimate freelancer taxes.' },
 ];

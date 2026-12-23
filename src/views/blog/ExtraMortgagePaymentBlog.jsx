@@ -144,33 +144,33 @@ const BlogPost = () => {
                   </tr>
                   <tr className="bg-slate-800/40">
                     <td className="p-3 border border-slate-700 font-semibold text-white">$100 / month</td>
-                    <td className="p-3 border border-slate-700">26 yrs 9 mos</td>
-                    <td className="p-3 border border-slate-700">3 yrs 3 mos</td>
-                    <td className="p-3 border border-slate-700">$54,820</td>
+                    <td className="p-3 border border-slate-700">26 yrs 6 mos</td>
+                    <td className="p-3 border border-slate-700">3 yrs 6 mos</td>
+                    <td className="p-3 border border-slate-700">$62,627</td>
                   </tr>
                   <tr>
                     <td className="p-3 border border-slate-700 font-semibold text-white">$200 / month</td>
-                    <td className="p-3 border border-slate-700">24 yrs 4 mos</td>
-                    <td className="p-3 border border-slate-700">5 yrs 8 mos</td>
-                    <td className="p-3 border border-slate-700">$96,510</td>
+                    <td className="p-3 border border-slate-700">23 yrs 10 mos</td>
+                    <td className="p-3 border border-slate-700">6 yrs 2 mos</td>
+                    <td className="p-3 border border-slate-700">$108,097</td>
                   </tr>
                   <tr className="bg-slate-800/40">
                     <td className="p-3 border border-slate-700 font-semibold text-white">$400 / month</td>
-                    <td className="p-3 border border-slate-700">20 yrs 8 mos</td>
-                    <td className="p-3 border border-slate-700">9 yrs 4 mos</td>
-                    <td className="p-3 border border-slate-700">$156,940</td>
+                    <td className="p-3 border border-slate-700">20 yrs 0 mos</td>
+                    <td className="p-3 border border-slate-700">10 yrs 0 mos</td>
+                    <td className="p-3 border border-slate-700">$170,808</td>
                   </tr>
                   <tr>
                     <td className="p-3 border border-slate-700 font-semibold text-white">$600 / month</td>
-                    <td className="p-3 border border-slate-700">18 yrs 1 mo</td>
-                    <td className="p-3 border border-slate-700">11 yrs 11 mos</td>
-                    <td className="p-3 border border-slate-700">$198,210</td>
+                    <td className="p-3 border border-slate-700">17 yrs 4 mos</td>
+                    <td className="p-3 border border-slate-700">12 yrs 8 mos</td>
+                    <td className="p-3 border border-slate-700">$212,681</td>
                   </tr>
                   <tr className="bg-slate-800/40">
                     <td className="p-3 border border-slate-700 font-semibold text-white">$1,000 / month</td>
-                    <td className="p-3 border border-slate-700">14 yrs 7 mos</td>
-                    <td className="p-3 border border-slate-700">15 yrs 5 mos</td>
-                    <td className="p-3 border border-slate-700">$251,480</td>
+                    <td className="p-3 border border-slate-700">13 yrs 10 mos</td>
+                    <td className="p-3 border border-slate-700">16 yrs 2 mos</td>
+                    <td className="p-3 border border-slate-700">$265,954</td>
                   </tr>
                 </tbody>
               </table>
@@ -206,6 +206,11 @@ const BlogPost = () => {
           </div>
 
           <Faq items={faqItems} />
+          
+          <section aria-label="Official Reference Sources" className="mt-8 pt-6 border-t border-slate-800 text-xs text-slate-400">
+            <p><strong className="text-slate-200">Official Reference Sources:</strong> <a href="https://www.consumerfinance.gov/ask-cfpb/what-is-a-prepayment-penalty-en-1957/" target="_blank" rel="noopener noreferrer" className="text-sky-400 hover:underline">CFPB: Mortgage Prepayment & Principal</a></p>
+          </section>
+
           <RelatedBlogs currentSlug={canonicalUrl} />
         </article>
       </div>

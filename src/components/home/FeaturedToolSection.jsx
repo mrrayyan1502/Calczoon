@@ -41,7 +41,7 @@ const FeaturedToolSection = () => {
 
                     {/* Feature 2: Investment ROI Calculator */}
                     <motion.div whileHover={{ y: -5 }} className="h-full">
-                        <Link to="/financial/investment-roi-calculator" className="block h-full">
+                        <Link to="/financial/compound-interest-calculator" className="block h-full">
                             <Card className="bg-slate-800 border-slate-700 h-full flex flex-col hover:border-primary transition-colors">
                                 <CardHeader>
                                     <div className="flex justify-center mb-4">

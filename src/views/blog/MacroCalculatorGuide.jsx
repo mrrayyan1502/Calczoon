@@ -56,7 +56,7 @@ const MacroCalculatorGuide = () => {
     image: 'https://calczoon.com/calczoon-logo-full.png',
     author: {
       '@type': 'Organization',
-      name: 'CalcZoon Editorial & Research Team'
+      name: 'Muhammad Qureshi'
     },
     publisher: {
       '@type': 'Organization',
@@ -360,6 +360,11 @@ const MacroCalculatorGuide = () => {
                 </div>
               ))}
             </div>
+          </section>
+
+          
+          <section aria-label="Official Reference Sources" className="mt-8 pt-6 border-t border-slate-800 text-xs text-slate-400">
+            <p><strong className="text-slate-200">Official Reference Sources:</strong> <a href="https://pubmed.ncbi.nlm.nih.gov/2305711/" target="_blank" rel="noopener noreferrer" className="text-sky-400 hover:underline">Mifflin-St Jeor (1990) - PubMed</a></p>
           </section>
 
           <RelatedBlogs currentPath="/blog/macro-calculator-guide" category="health" />

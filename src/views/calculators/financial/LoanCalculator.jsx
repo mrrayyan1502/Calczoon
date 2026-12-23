@@ -380,7 +380,7 @@ const LoanCalculator = () => {
           <div className="space-y-4 pt-4 border-t border-slate-700/60">
             <h2 className="text-2xl md:text-3xl font-bold text-white">Related Calculators (Internal Links)</h2>
             <p className="text-sm text-slate-300 mb-4">
-              Explore our connected financial tools to plan budgets, compare amortization schedules, and build savings:
+              Explore our connected financial tools to plan budgets, compare loan and mortgage costs, and build savings:
             </p>
             <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
               <Link to="/financial/mortgage-calculator" className="p-4 bg-slate-900/60 hover:bg-slate-900 border border-slate-800 hover:border-emerald-500/50 rounded-xl transition-all block group">
@@ -412,13 +412,14 @@ const LoanCalculator = () => {
       <section aria-label="Direct Answer and Editorial Verification" className="mt-8 p-6 bg-slate-900/60 border border-slate-700/80 rounded-xl space-y-3">
         <h2 className="text-lg font-bold text-white">Direct Answer &amp; Formula Summary</h2>
         <p className="text-sm text-slate-300 leading-relaxed">Fixed-rate personal, auto, and student loan payments use the standard amortization formula M = P[r(1+r)^n]/[(1+r)^n - 1]. Comparing Annual Percentage Rate (APR) rather than nominal interest rate reveals true borrowing costs including lender origination fees in USD ($) and GBP (£).</p>
+        <p className="text-xs text-amber-300/90 bg-amber-500/10 border border-amber-500/20 rounded-lg p-3"><strong>Not financial advice:</strong> Loan estimates are for informational comparison only and not financial advice; check your lender agreement for exact APR and fees. Formula: Standard fixed-rate annuity amortization M = P[i(1+i)^n]/[(1+i)^n - 1].</p>
         <div className="pt-2 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400">
           <div>
             <span className="font-semibold text-slate-200">Companion In-Depth Guides: </span>
             <a href="/blog/apr-vs-interest-rate-personal-loans" className="text-sky-400 hover:text-sky-300 underline text-sm">APR vs. Interest Rate on Personal Loans</a> &bull; <a href="/blog/loan-calculator-guide" className="text-sky-400 hover:text-sky-300 underline text-sm">Loan Calculator Guide</a>
           </div>
           <div>
-            <span className="text-emerald-400 font-medium">E-E-A-T Verified: </span>
+            <span className="text-emerald-400 font-medium">Formula Reference: </span>
             <a href="/scientific-references" className="text-sky-400 hover:text-sky-300 underline">View Scientific &amp; Mathematical References &rarr;</a>
           </div>
         </div>

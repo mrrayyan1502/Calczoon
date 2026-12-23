@@ -115,7 +115,7 @@ const InvestmentRoiCalculator = () => {
     "description": "Calculate simple return on investment (ROI), annualized compound growth rate (CAGR), and total net profit across real estate, stocks, and business capital.",
     "applicationCategory": "FinancialApplication",
     "operatingSystem": "All",
-    "url": "https://calczoon.com/financial/investment-roi-calculator"
+    "url": "https://calczoon.com/financial/compound-interest-calculator"
   };
 
   const faqSchema = {
@@ -136,7 +136,7 @@ const InvestmentRoiCalculator = () => {
       <Seo
         title="Investment ROI Calculator: Simple Return & Annualized CAGR"
         description="Calculate simple and annualized return on investment (ROI & CAGR) with our free tool. Measure profit multiples, visual return distributions, and asset benchmarks."
-        canonicalUrl="https://calczoon.com/financial/investment-roi-calculator"
+        canonicalUrl="https://calczoon.com/financial/compound-interest-calculator"
         schema={[webAppSchema, faqSchema]}
       />
 
@@ -309,7 +309,7 @@ const InvestmentRoiCalculator = () => {
                     <ShareResults
                       title="My Investment ROI Analysis"
                       text={`My investment produced a ${result.simpleRoi}% total return (${result.annualizedRoi}% Annualized CAGR) generating ${getCurrencySymbol()}${result.netProfit} in profit. Analyze your portfolio on CalcZoon.`}
-                      url="https://calczoon.com/financial/investment-roi-calculator"
+                      url="https://calczoon.com/financial/compound-interest-calculator"
                     />
                   </div>
                 </div>

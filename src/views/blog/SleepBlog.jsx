@@ -8,7 +8,7 @@ import Faq from '@/components/Faq';
 const SleepBlog = () => {
     const pageTitle = "Sleep Cycle Guide: Wake Up Refreshed";
     const pageDescription = "Our Sleep Calculator helps you find the perfect bedtime by using natural sleep cycles. Learn how to wake up feeling rested and energized with this guide.";
-    const canonicalUrl = "/blog/sleep-cycle-guide";
+    const canonicalUrl = "/health-fitness-calculators";
 
     const faqItems = [
         // FAQ content here

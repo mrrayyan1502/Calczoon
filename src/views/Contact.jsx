@@ -261,7 +261,7 @@ const Contact = () => {
               Editorial Support, Formula Audits &amp; Error Reporting Guidelines
             </h2>
             <p className="text-sm md:text-base leading-relaxed">
-              CalcZoon maintains a rigorous commitment to mathematical precision, clinical accuracy, and consumer transparency for our readers across the United States and the United Kingdom. Whether you are a homeowner auditing a 30-year mortgage amortization schedule, a university student checking a Bessel-corrected standard deviation calculation, or a fitness coach comparing Mifflin-St Jeor and Katch-McArdle resting energy outputs, we welcome detailed feedback from our community.
+              CalcZoon maintains a rigorous commitment to mathematical precision, clinical accuracy, and consumer transparency for our readers across the United States and the United Kingdom. Whether you are a homeowner estimating a 30-year mortgage payment, a university student checking a Bessel-corrected standard deviation calculation, or a fitness coach comparing Mifflin-St Jeor and Katch-McArdle resting energy outputs, we welcome detailed feedback from our community.
             </p>
           </div>
 
@@ -276,7 +276,7 @@ const Contact = () => {
             <div className="bg-slate-800/40 border border-slate-700/60 rounded-xl p-5 space-y-2">
               <h3 className="text-lg font-bold text-white">2. Requesting New US or UK Calculators</h3>
               <p className="text-sm leading-relaxed">
-                We prioritize new calculator requests that address everyday financial, clinical, or STEM problems with transparent, peer-reviewed equations. When suggesting a new tool, tell us which region (US Customary, UK Imperial, or Metric), regulatory framework (such as IRS, HMRC, ACOG, or NIST), and specific output variables would make the calculator most useful in your workflow.
+                We prioritize new calculator requests that address everyday financial, clinical, or STEM problems with transparent, published equations. When suggesting a new tool, tell us which region (US Customary, UK Imperial, or Metric), regulatory framework (such as IRS, HMRC, ACOG, or NIST), and specific output variables would make the calculator most useful in your workflow.
               </p>
             </div>
 

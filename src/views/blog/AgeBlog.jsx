@@ -10,7 +10,7 @@ import RelatedTools from '@/components/calculators/tdee/RelatedTools';
 const AgeBlog = () => {
     const pageTitle = "Age Calculator Guide: Exact Chronological Age, Leap Years & Milestones";
     const pageDescription = "Learn how exact chronological age is calculated across varying month lengths and leap years, plus key UK and US legal age milestones and retirement eligibility dates.";
-    const canonicalUrl = "/blog/age-calculator-guide";
+    const canonicalUrl = "/lifestyle/age-calculator";
 
     const faqItems = [
         {
@@ -47,7 +47,7 @@ const AgeBlog = () => {
         "image": "https://calczoon.com/calczoon-logo-full.png",
         "author": {
             "@type": "Organization",
-            "name": "CalcZoon Editorial Team"
+            "name": "Muhammad Qureshi"
         },
         "publisher": {
             "@type": "Organization",
@@ -85,7 +85,7 @@ const AgeBlog = () => {
                         <div className="flex flex-wrap items-center gap-6 text-slate-400 text-sm mb-8">
                             <div className="flex items-center">
                                 <User className="h-4 w-4 mr-2 text-primary" />
-                                <span>CalcZoon Editorial Team</span>
+                                <span>Muhammad Qureshi</span>
                             </div>
                             <div className="flex items-center">
                                 <Calendar className="h-4 w-4 mr-2 text-primary" />

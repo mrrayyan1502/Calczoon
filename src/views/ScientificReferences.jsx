@@ -13,19 +13,19 @@ const references = [
     formulas: [
       {
         name: 'Mifflin-St Jeor Formula',
-        methodType: 'Primary Peer-Reviewed Research',
+        methodType: 'Primary Published Research',
         source: 'Mifflin, M. D., St Jeor, S. T., Hill, L. A., Scott, B. J., Daugherty, S. A., & Koh, Y. O. (1990). A new predictive equation for resting energy expenditure in healthy individuals. The American Journal of Clinical Nutrition, 51(2), 241-247.',
         link: 'https://doi.org/10.1093/ajcn/51.2.241'
       },
       {
         name: 'Revised Harris-Benedict Formula',
-        methodType: 'Primary Peer-Reviewed Research',
+        methodType: 'Primary Published Research',
         source: 'Roza, A. M., & Shizgal, H. M. (1984). The Harris Benedict equation reevaluated: resting energy requirements and the body cell mass. The American Journal of Clinical Nutrition, 40(1), 168-182.',
         link: 'https://doi.org/10.1093/ajcn/40.1.168'
       },
       {
         name: 'Katch-McArdle Formula',
-        methodType: 'Primary Peer-Reviewed Research',
+        methodType: 'Primary Published Research',
         source: 'Katch, F. I., & McArdle, W. D. (1973). Prediction of body density from simple anthropometric measurements in college-age men and women. Human Biology, 45(3), 445-454.',
         link: 'https://www.jstor.org/stable/41463337'
       }
@@ -61,7 +61,7 @@ const references = [
     formulas: [
       {
         name: 'Compendium of Physical Activities (METs)',
-        methodType: 'Primary Peer-Reviewed Research',
+        methodType: 'Primary Published Research',
         source: 'Ainsworth, B. E., Haskell, W. L., Herrmann, S. D., Meckes, N., Bassett, D. R. Jr., Tudor-Locke, C., Greer, J. L., Vezina, J., Whitt-Glover, M. C., & Leon, A. S. (2011). 2011 Compendium of Physical Activities: a second update of codes and MET values. Medicine & Science in Sports & Exercise, 43(8), 1575-1581.',
         link: 'https://doi.org/10.1249/MSS.0b013e31821ece12'
       }
@@ -103,7 +103,7 @@ const references = [
       },
       {
         name: "Parikh's Formula for Non-28-Day Menstrual Cycles",
-        methodType: 'Primary Peer-Reviewed Research',
+        methodType: 'Primary Published Research',
         source: "Parikh, R. M. (2007). Parikh's formula to minimize errors in calculating expected date of delivery. Medical Hypotheses, 68(4), 941. Adjusts Naegele's Rule for menstrual cycle lengths differing from 28 days by calculating EDD = LMP + 280 days + (Cycle Length - 28 days).",
         link: 'https://doi.org/10.1016/j.mehy.2006.06.059'
       }
@@ -139,7 +139,7 @@ const references = [
     formulas: [
       {
         name: '4% Safe Withdrawal Rule & Portfolio Longevity',
-        methodType: 'Primary Peer-Reviewed Research',
+        methodType: 'Primary Published Research',
         source: 'Bengen, W. P. (1994). Determining withdrawal rates using historical data. Journal of Financial Planning, 7(4), 171-180. Followed by Cooley, P. L., Hubbard, C. M., & Walz, D. T. (1998). Retirement savings: Choosing a withdrawal rate that is sustainable. Journal of the American Association of Individual Investors, 20(2), 16-21 (The Trinity Study).',
         link: 'https://www.retailinvestor.org/pdf/Bengen1.pdf'
       }
@@ -205,7 +205,7 @@ const references = [
       },
       {
         name: "Parikh's Formula for Irregular Menstrual Cycles",
-        methodType: 'Primary Peer-Reviewed Research',
+        methodType: 'Primary Published Research',
         source: 'Parikh, R. M. (2007). Parikh\'s formula to minimize errors in calculating expected date of delivery. Medical Hypotheses, 68(4), 928.',
         link: 'https://doi.org/10.1016/j.mehy.2006.09.027'
       }
@@ -218,7 +218,7 @@ const ScientificReferences = () => {
     <>
       <Seo
         title="Scientific & Mathematical References - CalcZoon"
-        description="A comprehensive, transparent list of the peer-reviewed papers, clinical guidelines, and standard mathematical methods powering CalcZoon calculators."
+        description="A comprehensive, transparent list of the published papers, clinical guidelines, and standard mathematical methods powering CalcZoon calculators."
         canonicalUrl="https://calczoon.com/scientific-references"
       />
       <motion.div
@@ -237,7 +237,7 @@ const ScientificReferences = () => {
           </CardHeader>
           <CardContent className="space-y-8 text-slate-200 leading-relaxed px-4 md:px-8 py-6">
             <p>
-              At CalcZoon, we prioritize mathematical accuracy and transparency. Our calculation models are built upon established, peer-reviewed scientific literature, consensus medical guidelines, and classical mathematical and metrology standards. Below is our directory of primary sources and foundational methodologies, clearly categorized by evidence type.
+              At CalcZoon, we prioritize mathematical accuracy and transparency. Our calculation models are built upon established, published scientific literature, consensus medical guidelines, and classical mathematical and metrology standards. Below is our directory of primary sources and foundational methodologies, clearly categorized by evidence type.
             </p>
             
             <div className="space-y-8">

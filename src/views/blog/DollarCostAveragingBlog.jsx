@@ -90,7 +90,7 @@ const BlogPost = () => {
               Imagine you just received a $24,000 work bonus in the US or a £12,000 inheritance in the UK. You want to invest it in a low-cost global index fund, but you are worried: what if the market drops 15% the day after you buy? Should you invest the entire lump sum immediately, or spread it out over 12 months?
             </p>
             <p>
-              You can model regular monthly investing with our <Link to="/financial/sip-calculator" className="text-primary hover:underline">SIP Calculator</Link> and compare total percentage returns with our <Link to="/financial/investment-roi-calculator" className="text-primary hover:underline">Investment ROI Calculator</Link>. Let us break down the math and psychology behind both approaches.
+              You can model regular monthly investing with our <Link to="/financial/sip-calculator" className="text-primary hover:underline">SIP Calculator</Link> and compare total percentage returns with our <Link to="/financial/compound-interest-calculator" className="text-primary hover:underline">Investment ROI Calculator</Link>. Let us break down the math and psychology behind both approaches.
             </p>
 
             <h2 className="text-3xl font-bold text-white mt-12 mb-4">How Lump Sum Investing Works</h2>
@@ -188,6 +188,11 @@ const BlogPost = () => {
           </div>
 
           <Faq items={faqItems} />
+          
+          <section aria-label="Official Reference Sources" className="mt-8 pt-6 border-t border-slate-800 text-xs text-slate-400">
+            <p><strong className="text-slate-200">Official Reference Sources:</strong> <a href="https://www.investor.gov/introduction-investing/investing-basics/glossary/dollar-cost-averaging" target="_blank" rel="noopener noreferrer" className="text-sky-400 hover:underline">U.S. SEC Investor.gov: Dollar-Cost Averaging</a></p>
+          </section>
+
           <RelatedBlogs currentSlug={canonicalUrl} />
         </article>
       </div>

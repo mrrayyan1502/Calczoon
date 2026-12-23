@@ -55,7 +55,7 @@ const BmiCalculatorGuide = () => {
     image: 'https://calczoon.com/calczoon-logo-full.png',
     author: {
       '@type': 'Organization',
-      name: 'CalcZoon Editorial & Research Team'
+      name: 'Muhammad Qureshi'
     },
     publisher: {
       '@type': 'Organization',
@@ -278,7 +278,7 @@ const BmiCalculatorGuide = () => {
                   U.S. Navy Body Fat Calculator
                 </Link>{' '}
                 and our{' '}
-                <Link to="/blog/body-fat-percentage-guide" className="text-blue-400 hover:underline font-semibold">
+                <Link to="/blog/us-navy-body-fat-formula-accuracy" className="text-blue-400 hover:underline font-semibold">
                   Body Fat Percentage Guide
                 </Link>
                 .
@@ -396,6 +396,11 @@ const BmiCalculatorGuide = () => {
               <strong>Medical Disclaimer:</strong> The Body Mass Index formulas, CDC/NHS/WHO ranges, and examples in this guide are for educational purposes only and are not a substitute for personalized medical advice or diagnosis from a licensed US physician or UK GP.
             </p>
           </div>
+          
+          <section aria-label="Official Reference Sources" className="mt-8 pt-6 border-t border-slate-800 text-xs text-slate-400">
+            <p><strong className="text-slate-200">Official Reference Sources:</strong> <a href="https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight" target="_blank" rel="noopener noreferrer" className="text-sky-400 hover:underline">WHO: Obesity and Overweight</a> &bull; <a href="https://www.cdc.gov/bmi/about/index.html" target="_blank" rel="noopener noreferrer" className="text-sky-400 hover:underline">CDC: About Adult BMI</a></p>
+          </section>
+
           <RelatedBlogs currentPath="/blog/understanding-bmi" category="health" />
         </div>
       </article>

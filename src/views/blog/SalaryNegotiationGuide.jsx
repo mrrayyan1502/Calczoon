@@ -33,7 +33,7 @@ const SalaryNegotiationGuide = () => {
         "description": "Comprehensive guide to salary negotiation, hourly-to-annual pay conversions, gross vs. net take-home pay, total compensation formulas, and proven counteroffer scripts.",
         "author": {
             "@type": "Organization",
-            "name": "CalcZoon Editorial Team",
+            "name": "Muhammad Qureshi",
             "url": "https://calczoon.com"
         },
         "publisher": {
@@ -137,7 +137,7 @@ const SalaryNegotiationGuide = () => {
                         <div className="flex flex-wrap items-center gap-6 text-slate-400 text-sm mb-8 pb-6 border-b border-slate-800">
                             <div className="flex items-center">
                                 <User className="h-4 w-4 mr-2 text-primary" />
-                                <span>CalcZoon Editorial Team</span>
+                                <span>Muhammad Qureshi</span>
                             </div>
                             <div className="flex items-center">
                                 <Calendar className="h-4 w-4 mr-2 text-primary" />
@@ -855,7 +855,12 @@ const SalaryNegotiationGuide = () => {
                     <div className="mt-16 pt-8 border-t border-slate-800">
                         <RelatedTools category="financial" />
                     </div>
-                </article>
+                
+          <section aria-label="Official Reference Sources" className="mt-8 pt-6 border-t border-slate-800 text-xs text-slate-400">
+            <p><strong className="text-slate-200">Official Reference Sources:</strong> <a href="https://www.bls.gov/oes/" target="_blank" rel="noopener noreferrer" className="text-sky-400 hover:underline">US Bureau of Labor Statistics (BLS): Wages</a> &bull; <a href="https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours" target="_blank" rel="noopener noreferrer" className="text-sky-400 hover:underline">UK ONS: Earnings and Working Hours</a></p>
+          </section>
+
+        </article>
             </div>
         </>
     );

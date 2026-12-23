@@ -1,8 +1,8 @@
 import MathCalculators from '@/pages/calculators/MathCalculators';
 
 export const metadata = {
-  title: 'Math and Science Calculators Online - CalcZoon',
-  description: 'Solve equations and complex problems with our online math and science calculators. Get accurate solutions for math, geometry, statistics, and more.',
+  title: 'Free Math & Science Calculators: Trig, Stats & More',
+  description: 'Solve trigonometry, logarithms, percentages, fractions, triangle geometry, and sample or population standard deviation online with step-by-step math.',
   alternates: {
     canonical: 'https://calczoon.com/math-science-calculators',
   },

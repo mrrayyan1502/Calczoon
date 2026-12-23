@@ -26,12 +26,12 @@ const partnerFaqs = [
   {
     question: 'Does CalcZoon accept paid backlinks, guest posts, or sponsored link exchanges?',
     answer:
-      'No. In strict adherence to Google Search Essentials and our editorial independence policy, CalcZoon never participates in paid link schemes, reciprocal link exchanges, or paid guest posts. All external citations in our guides point strictly to primary peer-reviewed journals, government agencies (NIH, WHO, CDC, NHS, NIST, IRS, HMRC), and established academic textbooks.',
+      'No. In strict adherence to Google Search Essentials and our editorial independence policy, CalcZoon never participates in paid link schemes, reciprocal link exchanges, or paid guest posts. All external citations in our guides point strictly to primary published journals, government agencies (NIH, WHO, CDC, NHS, NIST, IRS, HMRC), and established academic textbooks.',
   },
   {
     question: 'How can a university or educational platform report a formula edge case or suggest a tool?',
     answer:
-      'Academic reviewers and domain specialists can email our engineering and editorial team directly at calczy2025@gmail.com with the calculator URL, sample input parameters, and the peer-reviewed reference standard. Confirmed mathematical refinements are integrated into our automated regression test suite within 48 business hours.',
+      'Academic reviewers and domain specialists can email our engineering and editorial team directly at calczy2025@gmail.com with the calculator URL, sample input parameters, and the published reference standard. Confirmed mathematical refinements are integrated into our automated regression test suite within 48 business hours.',
   },
   {
     question: 'Are institutions allowed to link to or reference CalcZoon tables in Open Educational Resources (OER)?',
@@ -86,7 +86,7 @@ const Partners = () => {
             {/* 40-60 Word Direct Answer Block */}
             <div className="bg-slate-900/70 border-l-4 border-emerald-400 p-5 rounded-r-2xl text-left shadow-lg">
               <p className="text-sm md:text-base text-slate-200 leading-relaxed">
-                <strong>Direct Summary:</strong> CalcZoon collaborates with <strong>STEM educators, US/UK financial literacy non-profits, clinical nutrition researchers, and open-source developers</strong> to maintain open, transparent calculation utilities. Every calculator adheres to peer-reviewed mathematical and clinical standards, zero-storage client-side privacy, and strict editorial independence free from paid link schemes.
+                <strong>Direct Summary:</strong> CalcZoon collaborates with <strong>STEM educators, US/UK financial literacy non-profits, clinical nutrition researchers, and open-source developers</strong> to maintain open, transparent calculation utilities. Every calculator adheres to published mathematical and clinical standards, zero-storage client-side privacy, and strict editorial independence free from paid link schemes.
               </p>
             </div>
 
@@ -272,9 +272,9 @@ const Partners = () => {
         <p>
           At CalcZoon, we believe high-accuracy financial, health, and mathematical tools should be accessible to everyone without paywalls or invasive tracking. Our partnership program connects universities, personal finance educators, healthcare clinics, and digital publishers with our library of 25 client-side calculators and 44+ in-depth educational guides.
         </p>
-        <h3 className="text-xl font-semibold text-white">Our Commitment to E-E-A-T &amp; Mathematical Transparency</h3>
+        <h3 className="text-xl font-semibold text-white">Our Commitment to source-based &amp; Mathematical Transparency</h3>
         <p>
-          Every calculator on CalcZoon is built on verifiable, peer-reviewed methodologies—from the Mifflin-St Jeor and Katch-McArdle metabolic equations to ACOG obstetric dating guidelines, NIST metrology standards, and standard Truth-in-Lending (APR) amortization formulas. Partners who reference or embed CalcZoon resources can be confident that every formula is documented on our <a href="/scientific-references" className="text-sky-400 hover:underline">Scientific &amp; Mathematical References</a> page and tested for both US (USD $, US Customary) and UK (GBP £, Imperial/Metric) audiences.
+          Every calculator on CalcZoon is built on verifiable, published methodologies—from the Mifflin-St Jeor and Katch-McArdle metabolic equations to ACOG obstetric dating guidelines, NIST metrology standards, and standard Truth-in-Lending (APR) amortization formulas. Partners who reference or embed CalcZoon resources can be confident that every formula is documented on our <a href="/scientific-references" className="text-sky-400 hover:underline">Scientific &amp; Mathematical References</a> page and tested for both US (USD $, US Customary) and UK (GBP £, Imperial/Metric) audiences.
         </p>
         <h3 className="text-xl font-semibold text-white">Collaboration Opportunities</h3>
         <p>

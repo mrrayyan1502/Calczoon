@@ -59,12 +59,12 @@ const healthGuides = [
   { title: 'Protein Intake for Fat Loss: Grams per Pound vs. Kilogram', path: '/blog/protein-intake-fat-loss-macro-guide' },
   { title: 'How to Count & Balance Macros for Fitness Goals', path: '/blog/macro-calculator-guide' },
   { title: 'U.S. Navy Body Fat Formula Accuracy vs. DEXA Scans', path: '/blog/us-navy-body-fat-formula-accuracy' },
-  { title: 'Body Fat Percentage Guide: Measurement Methods & Health', path: '/blog/body-fat-percentage-guide' },
+  { title: 'Body Fat Percentage Guide: Measurement Methods & Health', path: '/blog/us-navy-body-fat-formula-accuracy' },
   { title: 'Understanding BMI: Clinical History, Ranges & Health', path: '/blog/understanding-bmi' },
   { title: 'Pregnancy Due Date: Naegele’s Rule vs. IVF Embryo Transfer', path: '/blog/pregnancy-due-date-naegele-vs-ivf-guide' },
-  { title: 'Pregnancy Milestones: Trimesters & Fetal Development', path: '/blog/pregnancy-health-guide' },
+  { title: 'Pregnancy Milestones: Trimesters & Fetal Development', path: '/blog/pregnancy-due-date-naegele-vs-ivf-guide' },
   { title: 'MET Values Exercise Chart & Calories Burned Guide', path: '/blog/met-values-exercise-chart-guide' },
-  { title: 'How Exercise Burns Calories: MET Values & Energy Guide', path: '/blog/calories-burned-guide' },
+  { title: 'How Exercise Burns Calories: MET Values & Energy Guide', path: '/blog/met-values-exercise-chart-guide' },
   { title: 'Daily Water Intake: The Science of Proper Hydration', path: '/blog/water-intake-guide' },
 ];
 
@@ -92,7 +92,7 @@ const healthFaqs = [
   {
     question: 'How much protein do I need per day when cutting body fat versus building muscle?',
     answer:
-      'Peer-reviewed sports nutrition literature (ISSN Position Stand) recommends 1.6 to 2.2 grams of protein per kilogram of body weight (0.73 to 1.0 g/lb) daily to preserve lean muscle mass during a calorie deficit or maximize myofibrillar protein synthesis during resistance training. Our Macro Calculator lets you customize protein, fat, and carbohydrate ratios for your exact goal.',
+      'Published sports nutrition literature (ISSN Position Stand) recommends 1.6 to 2.2 grams of protein per kilogram of body weight (0.73 to 1.0 g/lb) daily to preserve lean muscle mass during a calorie deficit or maximize myofibrillar protein synthesis during resistance training. Our Macro Calculator lets you customize protein, fat, and carbohydrate ratios for your exact goal.',
   },
 ];
 
@@ -182,7 +182,7 @@ const HealthCalculators = () => {
       <section aria-label="Health Calculators Overview" className="mt-12 p-8 bg-slate-900/60 border border-slate-700/80 rounded-2xl space-y-5 text-slate-300 leading-relaxed max-w-5xl mx-auto">
         <h2 className="text-2xl font-bold text-white">Evidence-Based Health, Nutrition &amp; Clinical Calculators</h2>
         <p>
-          Online health tools are often built on oversimplified rules of thumb that ignore individual physiology. At CalcZoon, every health and fitness calculator is grounded in peer-reviewed clinical research and consensus guidelines from organizations such as the World Health Organization (WHO), the American College of Obstetricians and Gynecologists (ACOG), the NHS, and the Compendium of Physical Activities. All calculations run locally in your browser so your weight, body measurements, and health milestones remain completely private.
+          Online health tools are often built on oversimplified rules of thumb that ignore individual physiology. At CalcZoon, every health and fitness calculator is grounded in published clinical research and consensus guidelines from organizations such as the World Health Organization (WHO), the American College of Obstetricians and Gynecologists (ACOG), the NHS, and the Compendium of Physical Activities. All calculations run locally in your browser so your weight, body measurements, and health milestones remain completely private.
         </p>
         <h3 className="text-xl font-semibold text-white">Energy Balance, Macros &amp; Body Composition</h3>
         <p>
@@ -206,7 +206,7 @@ const HealthCalculators = () => {
               Clinical Health &amp; Fitness Calculator Comparison Matrix
             </h2>
             <p className="text-slate-300 text-sm md:text-base leading-relaxed">
-              Each physiological metric answers a distinct wellness question. Compare our 7 health calculators below by their peer-reviewed clinical equation, required bodily measurements, and ideal application.
+              Each physiological metric answers a distinct wellness question. Compare our 7 health calculators below by their published clinical equation, required bodily measurements, and ideal application.
             </p>
           </div>
 
