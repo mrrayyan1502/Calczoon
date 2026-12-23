@@ -77,7 +77,7 @@ const MortgageCalculator = () => {
   };
 
   const pageTitle = "Mortgage Calculator: Estimate Monthly Home Payments";
-  const pageDescription = "Calculate your estimated monthly mortgage payment, total interest, and loan amortization. Free, fast mortgage calculator for home buyers.";
+  const pageDescription = "Calculate your estimated monthly mortgage P&I payment, total payment, and total interest. Free, fast mortgage calculator for home buyers.";
 
   return (
     <>

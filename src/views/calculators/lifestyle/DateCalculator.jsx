@@ -421,7 +421,7 @@ const DateCalculator = () => {
                 Age Calculator <ArrowRight className="w-3.5 h-3.5" />
               </Link>
               <Link href="/financial/loan-calculator" className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 text-emerald-400 border border-slate-800 text-xs hover:border-emerald-500/50 transition-colors">
-                Loan & Amortization Calculator <ArrowRight className="w-3.5 h-3.5" />
+                Loan Payment Calculator <ArrowRight className="w-3.5 h-3.5" />
               </Link>
               <Link href="/math/percentage-calculator" className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 text-emerald-400 border border-slate-800 text-xs hover:border-emerald-500/50 transition-colors">
                 Percentage Calculator <ArrowRight className="w-3.5 h-3.5" />

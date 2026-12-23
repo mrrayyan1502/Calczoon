@@ -359,7 +359,7 @@ const LoanBlog = () => {
                 Model Your Exact Loan Amortization &amp; Prepayment Savings
               </h3>
               <p className="text-slate-300 mb-6 max-w-2xl mx-auto">
-                Compare personal, auto, and student loan offers, inspect monthly principal-vs-interest splits, and test extra payments in CalcZoon's free Loan Calculator.
+                Compare personal, auto, and student loan offers by estimating your monthly payment, total repayment, and total interest in CalcZoon's free Loan Calculator.
               </p>
               <Link
                 to="/financial/loan-calculator"

@@ -194,7 +194,7 @@ const FinancialCalculators = () => {
         </p>
         <h3 className="text-xl font-semibold text-white">Borrowing, Mortgages &amp; Debt Payoff</h3>
         <p>
-          Our <a href="/financial/mortgage-calculator" className="text-sky-400 hover:underline">Mortgage Calculator</a> and <a href="/financial/loan-calculator" className="text-sky-400 hover:underline">Loan Calculator</a> use standard fixed-rate amortization formulas to break down every monthly payment into principal and interest. US homebuyers can model 15-year vs. 30-year fixed mortgages, property taxes, and biweekly extra principal payments, while UK homeowners can test how utilizing a 10% annual overpayment allowance shortens their mortgage term and slashes total interest. For personal, auto, and student loans, our calculators highlight Annual Percentage Rate (APR) so you can compare lender offers fairly—including origination fees—rather than being misled by headline nominal interest rates.
+          Our <a href="/financial/mortgage-calculator" className="text-sky-400 hover:underline">Mortgage Calculator</a> and <a href="/financial/loan-calculator" className="text-sky-400 hover:underline">Loan Calculator</a> use standard fixed-rate annuity formulas to calculate your estimated monthly principal-and-interest payment, total loan cost, and total lifetime interest. Homebuyers can compare 15-year vs. 30-year fixed mortgage terms in USD ($), GBP (£), or EUR (€), while personal, auto, and student loan borrowers can compare how different interest rates and repayment terms change monthly payments and total interest.
         </p>
         <h3 className="text-xl font-semibold text-white">Compounding, Savings &amp; Retirement Planning</h3>
         <p>
