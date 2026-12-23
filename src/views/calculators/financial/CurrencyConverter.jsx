@@ -69,7 +69,7 @@ const CurrencyConverter = () => {
     setError('');
 
     try {
-      const response = await fetch(`https://api.frankfurter.app/latest?amount=${val}&from=${fromCurrency}&to=${toCurrency}`);
+      const response = await fetch(`/api/currency?amount=${val}&from=${fromCurrency}&to=${toCurrency}`);
       if (!response.ok) throw new Error("API response was not ok");
       const data = await response.json();
 
