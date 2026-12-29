@@ -1,20 +1,20 @@
 # CalcZoon - Free Online Calculators & Financial, Health, Math & Everyday Guides
 
-> CalcZoon (https://calczoon.com) provides 25 free, client-side, privacy-first online calculators and in-depth UK & USA (Tier-1) educational guides across Health & Fitness, Finance & Investing, Mathematics & Statistics, and Everyday Lifestyle. All calculations run locally in your browser with USD ($) and GBP (£) support, peer-reviewed clinical formulas, and zero data tracking.
+> CalcZoon (https://calczoon.com) provides 28 free, client-side, privacy-first online calculators and in-depth UK & USA (Tier-1) educational guides across Health & Fitness, Finance & Investing, Mathematics & Statistics, and Everyday Lifestyle. All calculations run locally in your browser with USD ($) and GBP (£) support, published health equations, and calculations that run in your browser.
 
 ## Core Pages
 - [Home](https://calczoon.com/): Free online calculators for finance, health, math, and everyday life.
-- [All Calculators](https://calczoon.com/calculators): Directory of all 25 CalcZoon calculators.
+- [All Calculators](https://calczoon.com/calculators): Directory of all 28 CalcZoon calculators and tools, including the AN fitting size chart, AN fuel line size calculator and thread identifier.
 - [Financial Calculators](https://calczoon.com/financial-calculators): Mortgage, loan, compound interest, currency, savings, retirement, and DCA/SIP tools.
 - [Health Calculators](https://calczoon.com/health-calculators): BMI, TDEE, macros, body fat, calories burned, water intake, and pregnancy due date tools.
 - [Math Calculators](https://calczoon.com/math-calculators): Percentage, fraction, scientific, triangle, and statistics calculators.
 - [Lifestyle Calculators](https://calczoon.com/lifestyle-calculators): Age, discount, tip, date, unit converter, and fuel cost calculators.
 - [Scientific & Mathematical References](https://calczoon.com/scientific-references): Peer-reviewed citations, clinical guidelines (ACOG, WHO, Mifflin-St Jeor), and NIST/mathematical standards.
-- [Editorial & Methodology](https://calczoon.com/about): About CalcZoon's editorial standards and calculation accuracy.
+- [About & Methodology](https://calczoon.com/about): CalcZoon is developed by Muhammad Qureshi, an independent web developer (not a licensed doctor or financial advisor). How calculators are tested and their limitations.
 - [Blog & Guides](https://calczoon.com/blog): In-depth UK & US guides on personal finance, health, math, and everyday math.
 - [Privacy Policy](https://calczoon.com/privacy): Privacy-first client-side processing and cookie disclosures.
 - [Terms of Service](https://calczoon.com/terms): Terms of use for CalcZoon tools.
-- [Contact](https://calczoon.com/contact): Reach the CalcZoon editorial and engineering team.
+- [Contact](https://calczoon.com/contact): Contact Muhammad Qureshi, the independent developer behind CalcZoon.
 
 ## Health & Fitness Calculators (7)
 - [BMI Calculator](https://calczoon.com/health/bmi-calculator): Calculate Body Mass Index (BMI) in imperial (lbs/ft/in) or metric (kg/cm) with WHO/CDC/NHS categories.

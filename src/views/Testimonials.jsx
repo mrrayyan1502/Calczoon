@@ -11,13 +11,13 @@ const Testimonials = () => {
     <>
       <Seo
         title="Accuracy Standards & Verification Methodology | CalcZoon"
-        description="Learn about CalcZoon's commitment to mathematical precision, clinical verification, and rigorous algorithm benchmarking."
+        description="Learn how CalcZoon calculators are checked against published formulas and worked examples."
         canonicalUrl="/testimonials"
       />
       <div className="max-w-6xl mx-auto py-12 px-4">
         <PageHeader
           title="Accuracy Standards & Formula Verification"
-          description="We prioritize transparency and precision. Every calculator on CalcZoon is benchmarked against established mathematical and clinical literature."
+          description="We prioritize transparency. Calculator formulas are checked against published equations and worked examples; health and finance results are educational estimates, not professional advice."
           icon={ShieldCheck}
         />
         <AccuracyStandardsSection />

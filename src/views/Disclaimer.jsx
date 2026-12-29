@@ -39,7 +39,7 @@ const Disclaimer = () => {
                 Important Notice: Results Are for Educational &amp; Informational Purposes Only
               </p>
               <p className="text-sm text-slate-200 leading-relaxed">
-                All 25 calculators, mathematical formulas, worked examples, and long-form articles published on <strong>CalcZoon.com</strong> are provided strictly for general informational and educational planning. Under no circumstances should any output from this website be relied upon as certified financial, mortgage, investment, tax (IRS or HMRC), legal, or medical advice.
+                All 28 calculators and tools, mathematical formulas, worked examples, and long-form articles published on <strong>CalcZoon.com</strong> are provided strictly for general informational and educational planning. Under no circumstances should any output from this website be relied upon as certified financial, mortgage, investment, tax (IRS or HMRC), legal, or medical advice.
               </p>
             </div>
 

@@ -298,7 +298,7 @@ const CompoundInterestCalculator = () => {
                                     <p className="text-sky-400 font-bold">Future Account Value: £31,180.20</p>
                                 </div>
                                 <p className="text-sm">
-                                    <strong>Outcome:</strong> Thanks to monthly compounding, James gains over <strong>£9,180</strong> in risk-free guaranteed interest, transforming £22,000 in personal savings into over £31,180.
+                                    <strong>Outcome:</strong> Thanks to monthly compounding, James gains over <strong>£9,180</strong> in projected interest at the assumed 4.5% rate (not guaranteed — rates can change), transforming £22,000 in personal savings into over £31,180.
                                 </p>
                             </div>
                         </div>
@@ -430,7 +430,7 @@ const CompoundInterestCalculator = () => {
                 </section>
 
             
-      <section aria-label="Direct Answer and Editorial Verification" className="mt-8 p-6 bg-slate-900/60 border border-slate-700/80 rounded-xl space-y-3">
+      <section aria-label="Direct Answer, Formula and Disclaimer" className="mt-8 p-6 bg-slate-900/60 border border-slate-700/80 rounded-xl space-y-3">
         <h2 className="text-lg font-bold text-white">Direct Answer &amp; Formula Summary</h2>
         <p className="text-sm text-slate-300 leading-relaxed">Compound interest grows wealth exponentially via A = P(1 + r/n)^(nt) plus recurring monthly contributions. Increasing compounding frequency (daily or monthly) and extending your investment time horizon dramatically accelerates long-term returns in USD ($) and GBP (£).</p>
         <p className="text-xs text-amber-300/90 bg-amber-500/10 border border-amber-500/20 rounded-lg p-3"><strong>Not financial advice:</strong> Compound growth projections are mathematical illustrations, not financial or investment advice. Formula: Standard discrete compounding A = P(1 + r/n)^(nt) plus future value of an ordinary annuity.</p>

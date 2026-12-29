@@ -15,19 +15,19 @@ const TrustSection = () => {
         transition={{ duration: 0.5 }}
       >
         <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-          The Last Calculator You'll Ever Need
+          Free Calculators With the Formula Shown
         </h2>
         <p className="text-lg text-slate-300 leading-relaxed mb-6">
-          We've meticulously built and tested every tool to provide you with results you can trust. Our commitment is to empower students, professionals, and curious minds with high-quality, accessible calculators for any task.
+          CalcZoon is built by one independent developer. Every calculator shows its formula, a worked example and its limits, so you can check the result yourself.
         </p>
         <div className="flex flex-wrap justify-center gap-4">
           <div className="inline-flex items-center gap-3 bg-primary/10 text-primary font-semibold px-6 py-3 rounded-full">
             <CheckCircle className="h-6 w-6" />
-            <span>Guaranteed Accuracy</span>
+            <span>Formula &amp; Worked Example Shown</span>
           </div>
           <div className="inline-flex items-center gap-3 bg-primary/10 text-primary font-semibold px-6 py-3 rounded-full">
             <Globe className="h-6 w-6" />
-            <span>Trusted by Users Worldwide</span>
+            <span>Free, No Sign-Up</span>
           </div>
         </div>
       </motion.div>
