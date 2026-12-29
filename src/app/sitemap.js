@@ -25,6 +25,9 @@ export default function sitemap() {
     '/math-science-calculators',
     '/lifestyle-everyday-calculators',
     '/blog',
+    '/an-to-mm-converter',
+    '/an-fuel-line-size-calculator',
+    '/thread-identifier',
   ].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: stableDate,
