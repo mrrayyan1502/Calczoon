@@ -453,7 +453,7 @@ const PercentageCalculator = () => {
 
         <Disclaimer text="This calculator is for educational and general estimation purposes. For formal corporate accounting, statutory tax filing, or investment advisory, always consult with a certified financial planner or accountant." />
       
-      <section aria-label="Direct Answer and Editorial Verification" className="mt-8 p-6 bg-slate-900/60 border border-slate-700/80 rounded-xl space-y-3">
+      <section aria-label="Direct Answer, Formula and Disclaimer" className="mt-8 p-6 bg-slate-900/60 border border-slate-700/80 rounded-xl space-y-3">
         <h2 className="text-lg font-bold text-white">Direct Answer &amp; Formula Summary</h2>
         <p className="text-sm text-slate-300 leading-relaxed">Percentage calculations express ratios out of 100 using (Part / Whole) × 100, percentage change [(New - Old) / Old] × 100, and retail profit margin vs. markup formulas. Essential for finance, business pricing, and everyday math.</p>
         <div className="pt-2 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400">

@@ -392,7 +392,7 @@ const Home = () => {
                 to="/calculators"
                 className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-400 hover:text-blue-400 transition-colors"
               >
-                Browse all 25 active calculators <ArrowRight className="w-3.5 h-3.5" />
+                Browse all 28 free calculators & tools <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
           </motion.div>

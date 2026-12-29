@@ -88,7 +88,7 @@ const AboutPage = () => {
                     </div>
                     <div className="space-y-4 text-slate-300 text-base leading-relaxed">
                         <p>
-                            All 25 active calculators share pure JavaScript calculation engines under <code>src/lib/calculatorFormulas.js</code> and <code>src/lib/engines/</code>. Currently, those engines are tested with an automated Node.js unit test suite (<code>npm test</code>, 81 tests across 27 suites) checking:
+                            CalcZoon has 25 calculators plus 3 AN-fitting tools. The calculators share pure JavaScript calculation engines under <code>src/lib/calculatorFormulas.js</code> and <code>src/lib/engines/</code>, tested with an automated Node.js unit test suite (<code>npm test</code>) checking:
                         </p>
                         <ul className="list-disc list-inside space-y-2 pl-2 text-sm md:text-base text-slate-300">
                             <li>Standard formula outputs (for example, fixed-rate mortgage P&amp;I payments, compound interest, Mifflin-St Jeor BMR, U.S. Navy body fat, and Naegele/Parikh due date math).</li>

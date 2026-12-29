@@ -85,8 +85,8 @@ export const healthCalculators = {
 
 export const financialCalculators = {
   'mortgage-calculator': {
-    title: '15 & 30-Year Fixed Mortgage Calculator for US & UK',
-    description: 'Calculate 15-year vs 30-year fixed mortgage monthly P&I payments, total interest, and total loan cost in USD ($) or GBP (£) with worked examples.',
+    title: 'Mortgage Calculator: Monthly Payment, US & UK',
+    description: 'Free mortgage calculator: monthly P&I payment, total interest and loan cost for 15 or 30 years in USD or GBP, with worked examples. No sign-up.',
     canonicalUrl: 'https://calczoon.com/financial/mortgage-calculator',
     category: 'Financial',
     component: MortgageCalculator,
@@ -99,8 +99,8 @@ export const financialCalculators = {
     component: LoanCalculator,
   },
   'compound-interest-calculator': {
-    title: 'Compound Interest Calculator with Monthly Deposits',
-    description: 'Model compound investment growth with initial principal, monthly contributions, and daily, monthly, quarterly, or annual compounding frequencies.',
+    title: 'Compound Interest Calculator UK & US: Monthly Growth',
+    description: 'Free compound interest calculator with monthly deposits: see growth, interest earned and year-by-year balance in GBP or USD. No sign-up.',
     canonicalUrl: 'https://calczoon.com/financial/compound-interest-calculator',
     category: 'Financial',
     component: CompoundInterestCalculator,
@@ -137,8 +137,8 @@ export const financialCalculators = {
 
 export const mathCalculators = {
   'percentage-calculator': {
-    title: 'Percentage Calculator: Percent Of, Change & Markup',
-    description: 'Solve percentage of a number, what percent X is of Y, and percentage increase or decrease instantaneously with clear step-by-step math formulas.',
+    title: 'Percentage Calculator: % Of, Change, With Examples',
+    description: 'Free percentage calculator: percent of a number, what percent X is of Y, and percentage increase or decrease, with step-by-step examples.',
     canonicalUrl: 'https://calczoon.com/math/percentage-calculator',
     category: 'Math & Science',
     component: PercentageCalculator,

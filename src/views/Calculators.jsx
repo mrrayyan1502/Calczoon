@@ -15,7 +15,7 @@ const directoryFaqs = [
       'Start by identifying whether your goal involves fixed debt repayment, compound asset growth, metabolic energy balance, or everyday unit conversions. Use our Tool Selection Matrix below to match your exact question—such as estimating a US 30-year fixed mortgage payment or daily macronutrient targets—to the right calculator and its primary mathematical equation.',
   },
   {
-    question: 'Are all 25 calculators on CalcZoon completely free and private?',
+    question: 'Are all 28 calculators and tools on CalcZoon completely free and private?',
     answer:
       'Yes. Every calculator in the CalcZoon directory is 100% free to use with no paywalls, registration forms, or email gates. Mathematical calculations run directly inside your web browser (only the Currency Converter fetches daily ECB reference rates via /api/currency), and recent history is saved only in your browser localStorage.',
   },
@@ -53,8 +53,8 @@ const Calculators = () => {
   return (
     <>
       <Seo
-        title="All 25 Free Online Calculators: Finance, Health & Math | CalcZoon"
-        description="Browse CalcZoon's complete directory of 25 free, published online calculators across personal finance, health and fitness, mathematics, and everyday planning."
+        title="All 28 Free Online Calculators & Tools | CalcZoon"
+        description="Browse all 28 free CalcZoon calculators and tools: finance, health, math, everyday planning and AN fitting tools. Formulas and examples shown."
         canonicalUrl="/calculators"
         schema={faqSchema}
       />
@@ -67,7 +67,7 @@ const Calculators = () => {
         >
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-bold uppercase tracking-wider mb-4">
             <Calculator className="w-4 h-4" />
-            25 Active Published Tools
+            28 Free Calculators & Tools
           </div>
           <h1 className="text-4xl md:text-5xl font-extrabold text-white mb-6">
             Complete Directory of Free Online Calculators
@@ -76,7 +76,7 @@ const Calculators = () => {
           {/* 40-60 Word Direct Answer Block */}
           <div className="bg-slate-900/70 border-l-4 border-emerald-400 p-5 rounded-r-2xl text-left shadow-lg">
             <p className="text-sm md:text-base text-slate-200 leading-relaxed">
-              <strong>Direct Summary:</strong> CalcZoon provides <strong>25 free online calculators</strong> organized into four core domains: <strong>Financial Planning (7 tools)</strong>, <strong>Health &amp; Fitness (7 tools)</strong>, <strong>Math &amp; Science (5 tools)</strong>, and <strong>Lifestyle &amp; Everyday Utilities (6 tools)</strong>. Calculations run in your browser (Currency Converter fetches daily ECB rates via <code>/api/currency</code>) and include documented formulas, worked examples, and benchmark tables.
+              <strong>Direct Summary:</strong> CalcZoon provides <strong>28 free calculators and tools</strong> organized into four core domains plus an AN-fitting cluster: <strong>Financial Planning (7 tools)</strong>, <strong>Health &amp; Fitness (7 tools)</strong>, <strong>Math &amp; Science (5 tools)</strong>, and <strong>Lifestyle &amp; Everyday Utilities (6 tools)</strong> and <strong>AN Fitting Tools (3 tools)</strong>. Calculations run in your browser (Currency Converter fetches daily ECB rates via <code>/api/currency</code>) and include documented formulas, worked examples, and benchmark tables.
             </p>
           </div>
         
@@ -100,6 +100,16 @@ const Calculators = () => {
 
         {/* Interactive Grouped Directory */}
         <CalculatorsList />
+
+        <section aria-label="AN Fitting Tools" className="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 md:p-10 space-y-4">
+          <h2 className="text-2xl md:text-3xl font-bold text-white">AN Fitting Tools</h2>
+          <p className="text-slate-300 text-sm md:text-base leading-relaxed">Free AN/JIC fitting references with the full size table and worked examples — no sign-up.</p>
+          <ul className="list-disc list-inside space-y-2 text-slate-300">
+            <li><a href="/an-to-mm-converter" className="text-sky-400 hover:underline">AN Fitting Size Chart: 6AN = 9.53mm, Threads &amp; Hose ID</a></li>
+            <li><a href="/an-fuel-line-size-calculator" className="text-sky-400 hover:underline">AN Fuel Line Size Calculator</a></li>
+            <li><a href="/thread-identifier" className="text-sky-400 hover:underline">Thread Identifier</a></li>
+          </ul>
+        </section>
 
         {/* Static Comparison & Selection Table */}
         <section className="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 md:p-10 space-y-6">

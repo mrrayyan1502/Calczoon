@@ -438,7 +438,7 @@ const MortgageCalculator = () => {
         </section>
 
       
-      <section aria-label="Direct Answer and Editorial Verification" className="mt-8 p-6 bg-slate-900/60 border border-slate-700/80 rounded-xl space-y-3">
+      <section aria-label="Direct Answer, Formula and Disclaimer" className="mt-8 p-6 bg-slate-900/60 border border-slate-700/80 rounded-xl space-y-3">
         <h2 className="text-lg font-bold text-white">Direct Answer &amp; Formula Summary</h2>
         <p className="text-sm text-slate-300 leading-relaxed">Monthly mortgage principal and interest are calculated using the standard amortization formula M = P[r(1+r)^n]/[(1+r)^n - 1], where P is loan principal, r is monthly interest rate, and n is total payments. Extra principal payments directly reduce total interest.</p>
         <p className="text-xs text-amber-300/90 bg-amber-500/10 border border-amber-500/20 rounded-lg p-3"><strong>Not financial advice:</strong> Mortgage estimates are for educational planning only and exclude lender-specific fees, taxes, and insurance unless noted; consult a licensed mortgage advisor or lender. Formula: Standard fixed-rate monthly amortization M = P[i(1+i)^n]/[(1+i)^n - 1].</p>

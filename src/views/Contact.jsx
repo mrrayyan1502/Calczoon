@@ -150,7 +150,7 @@ const Contact = () => {
                         <option value="Calculator Feedback">Calculator Formula Question / Feedback</option>
                         <option value="Bug Report">Technical Bug Report / Error</option>
                         <option value="Tool Suggestion">Request a New Calculator</option>
-                        <option value="Editorial & Advertising">Editorial / Academic / Business Matter</option>
+                        <option value="General">General / Business Matter</option>
                       </select>
                     </div>
 
@@ -257,10 +257,10 @@ const Contact = () => {
           <div>
             <h2 className="text-2xl md:text-3xl font-bold text-white mb-3 flex items-center gap-2">
               <BookOpen className="w-6 h-6 text-emerald-400" />
-              Editorial Support, Formula Audits &amp; Error Reporting Guidelines
+              Formula Questions &amp; Error Reporting Guidelines
             </h2>
             <p className="text-sm md:text-base leading-relaxed">
-              CalcZoon maintains a rigorous commitment to mathematical precision, clinical accuracy, and consumer transparency for our readers across the United States and the United Kingdom. Whether you are a homeowner estimating a 30-year mortgage payment, a university student checking a Bessel-corrected standard deviation calculation, or a fitness coach comparing Mifflin-St Jeor and Katch-McArdle resting energy outputs, we welcome detailed feedback from our community.
+              CalcZoon is maintained by Muhammad Qureshi, an independent web developer — not a licensed doctor, dietitian or financial advisor. Formulas come from published equations, and health/finance results are educational estimates only. Whether you are a homeowner estimating a 30-year mortgage payment, a university student checking a Bessel-corrected standard deviation calculation, or a fitness coach comparing Mifflin-St Jeor and Katch-McArdle resting energy outputs, we welcome detailed feedback from our community.
             </p>
           </div>
 
@@ -275,7 +275,7 @@ const Contact = () => {
             <div className="bg-slate-800/40 border border-slate-700/60 rounded-xl p-5 space-y-2">
               <h3 className="text-lg font-bold text-white">2. Requesting New US or UK Calculators</h3>
               <p className="text-sm leading-relaxed">
-                We prioritize new calculator requests that address everyday financial, clinical, or STEM problems with transparent, published equations. When suggesting a new tool, tell us which region (US Customary, UK Imperial, or Metric), regulatory framework (such as IRS, HMRC, ACOG, or NIST), and specific output variables would make the calculator most useful in your workflow.
+                New calculator requests are welcome where a transparent, published equation exists. When suggesting a new tool, tell us which region (US Customary, UK Imperial, or Metric), regulatory framework (such as IRS, HMRC, ACOG, or NIST), and specific output variables would make the calculator most useful in your workflow.
               </p>
             </div>
 
