@@ -7,7 +7,7 @@ import {
   identifyAnByThread, fuelLineSize, identifyThread, inToMm,
 } from '@/lib/anFittings';
 
-const fmt = (n, d = 2) => (Number.isFinite(n) ? n.toFixed(d) : '—');
+const fmt = (n, d = 2) => (Number.isFinite(n) ? (Math.round((n + 1e-9) * 10 ** d) / 10 ** d).toFixed(d) : '—');
 
 function Shell({ title, intro, children }) {
   return (
